@@ -1,0 +1,452 @@
+{
+  "Home theater": [
+    {
+      "id": 1,
+      "name": "Tv Mount 32'",
+      "non_member_price": 129.99,
+      "member_price": 59.99,
+      "description": [
+        "Includes Basic Set-up and Updates",
+        "Includes up to 4 Devices to be connected to TV",
+        "Will need advanced mount when mounting to Brick or Tile."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Tv Mount 33\"-60\"",
+      "non_member_price": 149.99,
+      "member_price": 59.99,
+      "description": [
+        "Includes Basic Set-up and Updates",
+        "Includes up to 4 Devices to be connected to TV",
+        "Will need advanced mount when mounting to Brick or Tile."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Tv Mount 61'+",
+      "non_member_price": 179.99,
+      "member_price": 59.99,
+      "description": [
+        "Includes Basic Set-up and Updates",
+        "Includes up to 4 Devices to be connected to TV",
+        "Will need advanced mount when mounting to Brick or Tile."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Tv Low Voltage Concealment",
+      "non_member_price": 79.99,
+      "member_price": 39.99,
+      "notes": "Additional 19.99 charge if needing to dismount/remount TV.",
+      "description": [
+        "Includes the running of up to 4 Low Voltage cords (HDMI,Coax, Etc.) behind drywall to amps or devices.",
+        "The two cut-outs necessary for service will be covered by brush/blank plates."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "In-Wall Power Kit Install",
+      "non_member_price": 99.99,
+      "member_price": 49.99,
+      "notes": "Additional 19.99 charge if needing to dismount/remount TV. In-wall power kit not included."
+    },
+    {
+      "id": 6,
+      "name": "Tv Connect and Setup",
+      "non_member_price": 79.99,
+      "member_price": 39.99
+    },
+    {
+      "id": 7,
+      "name": "Projector Setup",
+      "non_member_price": 99.99,
+      "member_price": 49.99,
+      "description": [
+        "Includes Fitting to Screen",
+        "Includes Updating Software (if applicable)",
+        "Includes Connecting up to 4 devices to Projector."
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Projector Mount and Setup",
+      "non_member_price": 149.99,
+      "member_price": 59.99,
+      "description": [
+        "Includes Fitting to Screen",
+        "Includes Updating Software (if applicable)",
+        "Includes Connecting up to 4 devices to Projector."
+      ]
+    },
+    {
+      "id": 9,
+      "name": "HT Basic Audio Setup",
+      "non_member_price": 129.99,
+      "member_price": 49.99,
+      "notes": "Soundbars",
+      "description": [
+        "Includes Basic Setup and Updates of Basic Audio Devices if Applicable",
+        "Connectivity of HDMI or Other Audio Wires",
+        "Includes Basic Audio Calibration"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "HT Advanced Audio Setup",
+      "non_member_price": 159.99,
+      "member_price": 59.99,
+      "notes": "Audio Towers and Center",
+      "description": [
+        "Includes Basic Setup and Updates if Applicable",
+        "Connect HDMI or Other Audio Wires into Amp/Tv",
+        "Includes Basic Audio Calibration",
+        "Includes exposed wire runs from tower speakers to Amp"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "HT Amp Connect and Setup",
+      "non_member_price": 79.99,
+      "member_price": 39.99,
+      "description": [
+        "Includes Basic Setup and Updates",
+        "Includes Connecting Existing or Soundbar/Audio Devices or Cables",
+        "Includes Connecting up to 4 Video Devices",
+        "Includes Audio Calibration"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Video Device Setup",
+      "non_member_price": 79.99,
+      "member_price": 39.99,
+      "description": [
+        "Includes up to 2 devices to be connected to a amp/tv",
+        "Includes basic setup and calibration",
+        "Includes the installation of 4 apps the client requests.",
+        "Clients will need to know the username and passwords to their (apple id,amazon,etc.) accounts and the logins for their streaming apps before install date."
+      ]
+    },
+    {
+      "id": 13,
+      "name": "HT Troubleshoot",
+      "non_member_price": 129.99,
+      "member_price": "Included"
+    }
+  ],
+  "Home Wifi": [
+    {
+      "id": 14,
+      "name": "Wifi and Network Setup",
+      "non_member_price": 99.99,
+      "member_price": 49.99,
+      "description": [
+        "Includes the setup and configuration of new wifi or network",
+        "Adding extra nodes to a Mesh network also falls under this service",
+        "Includes up to 4 devices to be connected to the network."
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Wifi and Network Troubleshoot",
+      "non_member_price": 129.99,
+      "member_price": "Included"
+    }
+  ],
+  "Computer": [
+    {
+      "id": 16,
+      "name": "Basic Computer Setup",
+      "non_member_price": 89.99,
+      "member_price": 49.99,
+      "description": [
+        "Includes the Setup of the computer",
+        "Includes updating the PCs software to the latest software update",
+        "Includes installing up to 4 softwares client would prefer"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Software Install or Uninstall",
+      "non_member_price": 29.99,
+      "member_price": "Included"
+    },
+    {
+      "id": 18,
+      "name": "OS Install or Reinstall",
+      "non_member_price": 79.99,
+      "member_price": 39.99,
+      "description": [
+        "Includes installing OS or Reinstalling",
+        "Includes updating computer to latest Update"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "PC Troubleshoot",
+      "non_member_price": 79.99,
+      "member_price": "Included"
+    },
+    {
+      "id": 20,
+      "name": "PC Teachout 1 hour",
+      "non_member_price": 79.99,
+      "member_price": 39.99
+    },
+    {
+      "id": 21,
+      "name": "Data Back-Up or Transfer",
+      "non_member_price": 129.99,
+      "member_price": 59.99,
+      "description": [
+        "Includes backing up user data onto preferred device (preferred device not included)",
+        "Includes the transfer of user data from one device to another"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Virus Removal",
+      "non_member_price": 79.99,
+      "member_price": 39.99,
+      "description": [
+        "Includes using software to remove all potential viruses on clients PC"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "PC Tune-Up",
+      "non_member_price": 59.99,
+      "member_price": "Included",
+      "description": [
+        "Includes using software to optimize clients PC to improve performance"
+      ]
+    }
+  ],
+  "Mobile/Tablet": [
+    {
+      "id": 24,
+      "name": "Mobile Device Setup",
+      "non_member_price": 79.99,
+      "member_price": 39.99,
+      "description": [
+        "Includes the setup of a new mobile device",
+        "For apple phones if there is a data backup from icloud we will import the data",
+        "Includes installing latest update to mobile device"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Mobile Device Troubleshoot",
+      "non_member_price": 79.99,
+      "member_price": "Included"
+    }
+  ],
+  "Smart Home": [
+    {
+      "id": 26,
+      "name": "Smart Thermostat Installation",
+      "non_member_price": 99.99,
+      "member_price": 49.99,
+      "description": [
+        "Includes the installation of smart thermostat",
+        "Includes downloading app associated with thermostat onto clients smartphone/computer",
+        "Includes updating thermostat to current software update",
+        "Includes small teachout on how to use the device and app"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Video Doorbell Installation",
+      "non_member_price": 99.99,
+      "member_price": 49.99,
+      "description": [
+        "Includes the installation of doorbell",
+        "Includes downloading app associated with doorbell onto clients smartphone/computer",
+        "Includes updating doorbell to current software update",
+        "Includes small teachout on how to use the device and app"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Smart Hub or Speaker Setup",
+      "non_member_price": 99.99,
+      "member_price": 49.99,
+      "description": [
+        "Includes the setup of a smart HUB or Smart Speaker",
+        "Includes downloading app associated with smart Hub or Speaker onto clients smartphone/computer",
+        "Includes updating Smart HUB or Speaker to current software update",
+        "Includes small teachout on how to use the device and app"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Smart Light Install",
+      "non_member_price": 99.99,
+      "member_price": 49.99,
+      "notes": "Up to 6 Light Bulbs or 2 Light Strips",
+      "description": [
+        "Includes the installation of up to 6 smart lights",
+        "Includes downloading app associated with Smart lights onto clients smartphone/computer",
+        "Includes updating Smart lights to current software update",
+        "Includes teachout on how to use the lights and app"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Smart Device Troubleshoot",
+      "non_member_price": 129.99,
+      "member_price": 59.99
+    }
+  ],
+  "Home Security": [
+    {
+      "id": 31,
+      "name": "Security Camera Install Wireless",
+      "non_member_price": 129.99,
+      "member_price": 59.99,
+      "notes": "Up to 4 Cameras",
+      "description": [
+        "Includes the installation of up to 4 wireless cameras",
+        "Includes downloading app associated with cameras onto clients smartphone/computer",
+        "Includes updating cameras to current software update",
+        "Includes teachout on how to use the camera and app"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Alarm System Install and Setup",
+      "non_member_price": 99.99,
+      "member_price": 49.99,
+      "description": [
+        "Includes the installation of security alarm and any accessories that comes with the alarm",
+        "Includes downloading app associated with security alarm onto clients smartphone/computer",
+        "Includes updating alarm devices to current software update",
+        "Includes teachout on how to use the alarm devices and app"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Smart Lock Install and Setup",
+      "non_member_price": 99.99,
+      "member_price": 49.99,
+      "description": [
+        "Includes the installation of Smart lock",
+        "Includes downloading app associated with security alarm onto clients smartphone/computer",
+        "Includes updating smart lock to current software update",
+        "Includes teachout on how to use the smart lock and app"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Home Security Troubleshoot",
+      "non_member_price": 129.99,
+      "member_price": 59.99
+    }
+  ],
+  "Other Services": [
+    {
+      "id": 35,
+      "name": "Gaming Console Setup",
+      "non_member_price": 99.99,
+      "member_price": 49.99,
+      "description": [
+        "Includes connecting console to Video Device",
+        "Includes Setting up and updating console to latest Update"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Furniture Build",
+      "non_member_price": 129.99,
+      "member_price": 59.99
+    },
+    {
+      "id": 37,
+      "name": "VR setup",
+      "non_member_price": 150.0,
+      "member_price": 80.0,
+      "notes": "Includes 3 camera mounts",
+      "description": [
+        "Includes connecting VR Device to Video Device",
+        "Includes Setting up and updating VR Device to latest Update",
+        "Includes Calibration of VR Device"
+      ]
+    }
+  ],
+  "Advanced Services": [
+    {
+      "id": 38,
+      "name": "Advanced Tv Mount Brick/Tile",
+      "non_member_price": 249.99,
+      "member_price": "20% Off",
+      "description": [
+        "Includes Basic Set-up and Updates",
+        "Includes up to 4 Devices to be connected to TV",
+        "Does not Include Mount and any extra accessories needed for install"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "New PC Build",
+      "non_member_price": 199.99,
+      "member_price": "20% Off",
+      "description": [
+        "Includes the Installation of Hardware in a New Computer",
+        "Does not include installation of OS Software",
+        "Includes tests of Functionality once install is done"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Advanced Wire Run",
+      "non_member_price": "199.99+",
+      "member_price": "20% Off",
+      "notes": "Will need a consultation for quote on price",
+      "description": [
+        "Includes the concealment of Audio Wire/CAT6/Coax behind Drywall or Wiring a Framed House (Pre-Drywall)",
+        "Will need a Free Consultation before Install is scheduled"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "In-Ceiling Speaker Install",
+      "non_member_price": 199.99,
+      "member_price": "20% Off",
+      "notes": "Up to 4 Speakers",
+      "description": [
+        "Includes the cutting out and install of 4 In ceiling speakers in pre-wired locations.",
+        "Includes Connecting Speaker wire to Amp",
+        "Includes Audio Calibration"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Outdoor Audio Install",
+      "non_member_price": 149.99,
+      "member_price": "20% Off",
+      "notes": "Advanced Service only needed for Audio with Burial Cable",
+      "description": [
+        "Includes the mounting or setup of outdoor audio equipment.",
+        "Includes basic calibration and connecting speakers to amp (sonos, sonance, etc.)",
+        "Includes the placement of the burial cable but homeowner(s) will need to measure and pre-trench out the area where the burial cable will rest.",
+        "Will need a Free Consultation before Install is scheduled",
+        "Service is only needed if Device has a Burial Audio Cable"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Wired Camera Install",
+      "non_member_price": "199.99+",
+      "member_price": "20% Off",
+      "notes": "Up to 4 Cameras and will need a consultation for a quote on price.",
+      "description": [
+        "Includes the installation of up to 4 wired cameras",
+        "Includes downloading app associated with cameras onto clients smartphone/computer",
+        "Includes updating cameras to current software update",
+        "Includes teachout on how to use the camera and app",
+        "Will need a Free Consultation before install is scheduled"
+      ]
+    }
+  ]
+}
