@@ -1,9 +1,11 @@
 import Link from "next/link";
 import products from "../../../products.json";
-import { Product as ProductType } from "../types/productType";
 import { Products as ProductsTypes } from "../types/productsType";
+import CartIcon from "./CartIcon";
+import { Phone } from "lucide-react";
+import ProfileIcon from "./ProfileIcon";
 
-import LogoName from "../../../public/skyline-logo-name.svg"
+import LogoName from "../../../public/skyline-logo-name.svg";
 
 export default function Header() {
   const typedProducts: ProductsTypes = products;
@@ -12,7 +14,7 @@ export default function Header() {
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost">
-           <img src={LogoName.src} alt="" className="h-14" />
+            <img src={LogoName.src} alt="" className="h-10" />
           </div>
           <ul
             tabIndex={0}
@@ -31,30 +33,36 @@ export default function Header() {
             </li>
           </ul>
         </div>
-        
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">
           <li className="flex flex-row">
-            {Object.keys(typedProducts).map((category: string) => (
-              <details key={category}>
-                <summary>{category}</summary>
-                <ul className="p-2">
-                  {typedProducts[category].map((product: ProductType) => (
-                    <li>
-                      <Link href={`/product/${product.id}`} key={product.id}>
-                        {product.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ))}
+            <details>
+              <summary>Services</summary>
+              <ul className="p-2">
+                {Object.keys(typedProducts).map((category: string) => (
+                  <li key={category}>
+                    <Link href={`/product/${category}`}>{category}</Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+          <li>
+            <a>Consultation</a>
+          </li>
+          <li>
+            <a>Membership</a>
           </li>
         </ul>
       </div>
-      <div className="navbar-end">
-        <a className="btn">Login</a>
+      <div className="navbar-end gap-4 pr-4">
+        <div className="flex items-center gap-3">
+          <Phone />
+          <span>8012144083</span>
+        </div>
+        <CartIcon />
+        <ProfileIcon />
       </div>
     </div>
   );
