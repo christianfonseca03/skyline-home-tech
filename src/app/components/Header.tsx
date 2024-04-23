@@ -1,14 +1,14 @@
 import Link from "next/link";
 import products from "../../../products.json";
-import { Products as ProductsTypes } from "../types/productsType";
 import CartIcon from "./CartIcon";
 import { Phone } from "lucide-react";
 import ProfileIcon from "./ProfileIcon";
+import { Categories } from "../types/categoriesType";
 
 import LogoName from "../../../public/skyline-logo-name.svg";
 
 export default function Header() {
-  const typedProducts: ProductsTypes = products;
+  const categories: Categories = products;
   return (
     <div className="navbar bg-base-100">
       <div className="navbar-start">
@@ -40,9 +40,11 @@ export default function Header() {
             <details>
               <summary>Services</summary>
               <ul className="p-2">
-                {Object.keys(typedProducts).map((category: string) => (
+                {Object.keys(categories).map((category: string) => (
                   <li key={category}>
-                    <Link href={`/product/${category}`}>{category}</Link>
+                    <Link href={`/${category}`}>
+                      {categories[category].category_name}
+                    </Link>
                   </li>
                 ))}
               </ul>
