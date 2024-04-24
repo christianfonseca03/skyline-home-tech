@@ -12,9 +12,59 @@ export default function Header() {
   return (
     <div className="navbar bg-base-100">
       <div className="navbar-start">
+        <div className="dropdown">
+          <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M4 6h16M4 12h8m-8 6h16"
+              />
+            </svg>
+          </div>
+          <ul
+            tabIndex={0}
+            className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
+          >
+            <li>
+              <a>Services</a>
+              <ul className="p-2">
+                {Object.keys(categories).map((category: string) => (
+                  <li key={category}>
+                    <Link href={`/${category}`}>
+                      {categories[category].category_name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+            <li>
+              <a>Consultation</a>
+            </li>
+            <li>
+              <a>Membership</a>
+            </li>
+          </ul>
+        </div>
         <div tabIndex={0} role="button" className="btn btn-ghost">
           <Link href={"/"}>
-            <img src={LogoName.src} alt="" className="h-10" />
+            <img src={LogoName.src} alt="" className="hidden lg:flex lg:h-10" />
+          </Link>
+        </div>
+        <div tabIndex={0} role="button" className="btn btn-ghost">
+          <Link href={"/"}>
+            <img
+              src={LogoName.src}
+              alt=""
+              className="navbar-center h-6 md:h-9 lg:hidden"
+            />
           </Link>
         </div>
       </div>
@@ -43,7 +93,7 @@ export default function Header() {
         </ul>
       </div>
       <div className="navbar-end gap-4 pr-4">
-        <div className="flex items-center gap-3">
+        <div className="md:flex items-center gap-3 hidden">
           <Phone />
           <span>8012144083</span>
         </div>
