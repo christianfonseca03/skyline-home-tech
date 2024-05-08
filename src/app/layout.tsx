@@ -7,6 +7,9 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Skyline Home Tech",
   description: "",
+  icons: {
+    icon: "./favicon.ico",
+  },
 };
 
 export default function RootLayout({

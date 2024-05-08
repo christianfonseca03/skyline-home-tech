@@ -1,7 +1,7 @@
 {
   "Home-theater": {
     "category_name": "Home theater",
-    "description": "",
+    "description": [""],
     "products": [
       {
         "id": 1,
@@ -139,9 +139,12 @@
       }
     ]
   },
-  "Home-Wifi": {
-    "category_name": "Home Wifi",
-    "description": "",
+  "Home-Networking-Connectivity": {
+    "category_name": "Home Networking/Connectivity",
+    "description": [
+      "Slow Connection?",
+      "Book a Free Consultation to Turbocharge Your Wifi!"
+    ],
     "products": [
       {
         "id": 14,
@@ -164,7 +167,10 @@
   },
   "Computer": {
     "category_name": "Computer",
-    "description": "",
+    "description": [
+      "Tailored Tech Solutions:",
+      "From Cat Videos to Twitch Streams, We've Got You Covered!"
+    ],
     "products": [
       {
         "id": 16,
@@ -237,7 +243,7 @@
   },
   "Mobile-Tablet": {
     "category_name": "Mobile/Tablet",
-    "description": "",
+    "description": [""],
     "products": [
       {
         "id": 24,
@@ -317,7 +323,10 @@
   },
   "Home-Security": {
     "category_name": "Home Security",
-    "description": "",
+    "description": [
+      "Fortify Your Space:",
+      "Discover Security Solutions that Bring Peace of Mind!"
+    ],
     "products": [
       {
         "id": 31,
@@ -366,7 +375,7 @@
   },
   "Other-Services": {
     "category_name": "Other Services",
-    "description": "",
+    "description": [""],
     "products": [
       {
         "id": 35,
@@ -389,7 +398,7 @@
         "name": "VR setup",
         "non_member_price": 150.0,
         "member_price": 80.0,
-        "notes": "Includes 3 camera mounts",
+        "notes": "Includes up to 3 camera mounts",
         "description": [
           "Includes connecting VR Device to Video Device",
           "Includes Setting up and updating VR Device to latest Update",
@@ -400,7 +409,7 @@
   },
   "Advanced-Services": {
     "category_name": "Advanced Services",
-    "description": "",
+    "description": [""],
     "products": [
       {
         "id": 38,

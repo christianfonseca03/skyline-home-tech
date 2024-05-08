@@ -1,9 +1,18 @@
+"use client";
+
 import Link from "next/link";
 import products from "../../../products.json";
-import { Categories } from "../types/categoriesType";
 import Header from "../components/Header";
+import { Categories } from "../types/categoriesType";
 import { ArrowLeft } from "lucide-react";
-import { ArrowRight } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { FreeMode, Pagination } from "swiper/modules";
+import { useSwiper } from "swiper/react";
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
+import "swiper/css/free-mode";
+import { useRef } from "react";
 
 interface CategoryProps {
   params: {
@@ -14,19 +23,27 @@ interface CategoryProps {
 export default function CategoryPage(props: CategoryProps) {
   const categories: Categories = products;
   const selectedCategory = categories[props.params.slug];
+  const swiper = useSwiper();
+  const swiperRef = useRef<any>(null);
+
+  const swiperBtn = (slide: number) => {
+    swiperRef.current?.swiper.slideTo(slide);
+  };
 
   return (
     <>
       <Header />
-      <Link href={"/"} className="flex gap-1 mt-8 ml-2">
+      <Link href={"/"} className="flex gap-1 mt-8 ml-2 w-fit">
         <ArrowLeft />
         <span>Previous page</span>
       </Link>
-      <main className="flex justify-between mt-14">
-        <section className="flex flex-col ml-9">
+      <main className="flex flex-col justify-center items-center mt-14">
+        <section className="flex flex-col mb-14 text-center">
           <h1 className="text-5xl mb-8">{selectedCategory.category_name}</h1>
-          {selectedCategory.description.map((desc) => (
-            <p className="text-xl mb-1">{desc}</p>
+          {selectedCategory.description.map((desc, index) => (
+            <p key={index} className="text-xl mb-1">
+              {desc}
+            </p>
           ))}
           <span>
             Project in Doubt? Schedule a Consultation, We'll Deploy Advanced
@@ -34,17 +51,80 @@ export default function CategoryPage(props: CategoryProps) {
           </span>
         </section>
         <div className="flex flex-col w-2/4 items-center">
-          <h2 className="text-2xl mb-4">Our Services:</h2>
-          {selectedCategory.products.map((product) => (
-            <Link
-              href={`/${props.params.slug}/${product.id}`}
-              key={product.id}
-              className="flex gap-1 mt-2"
+          <h2 className="text-3xl mb-8">Our Services:</h2>
+          <div className="flex flex-col h-screen w-screen">
+            <div className="flex justify-center text-sm gap-4 px-[5%] mb-8">
+              {selectedCategory.products.map((product, index) => (
+                <button onClick={() => swiperBtn(index)} key={index}>
+                  {product.name}
+                </button>
+              ))}
+            </div>
+            <Swiper
+              breakpoints={{
+                340: {
+                  slidesPerView: 2,
+                  spaceBetween: 15,
+                },
+                700: {
+                  spaceBetween: 15,
+                  slidesPerView: 2,
+                },
+              }}
+              freeMode={true}
+              pagination={{
+                clickable: true,
+              }}
+              modules={[FreeMode, Pagination]}
+              loop={true}
+              ref={swiperRef}
+              className="max-w-[100%] lg:max-w-[90%]"
             >
-              <span className="hover:underline-offset-8"> {product.name}</span>
-              <ArrowRight />
-            </Link>
-          ))}
+              {selectedCategory.products.map((product) => (
+                <SwiperSlide key={product.id}>
+                  <div className="card w-full mb-14 bg-base-100 shadow-lg ">
+                    <div className="bg-primary h-64 rounded-t-lg text-white">
+                      <h2 className="text-center pt-2 text-xl mb-2">
+                        {product.name}
+                      </h2>
+                      <ul>
+                        {product.description?.map((product) => (
+                          <li className="text-sm ml-2 mt-1" key={product}>
+                            {product}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="card-body">
+                      <h2 className="card-title">Pricing</h2>
+                      <p>Members price: {product.member_price}</p>
+                      <p>Non-Members price: {product.non_member_price}</p>
+                      <div
+                        role="button"
+                        className="btn btn-primary btn-outline mt-8"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-5 w-5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
+                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                          />
+                        </svg>
+                        Add to Cart
+                      </div>
+                    </div>
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
         </div>
       </main>
     </>
