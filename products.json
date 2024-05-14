@@ -5,7 +5,7 @@
     "products": [
       {
         "id": 1,
-        "name": "Tv Mount 32'",
+        "name": "Tv Mount 32;",
         "non_member_price": 129.99,
         "member_price": 59.99,
         "description": [
@@ -27,7 +27,7 @@
       },
       {
         "id": 3,
-        "name": "Tv Mount 61'+",
+        "name": "Tv Mount 61+",
         "non_member_price": 179.99,
         "member_price": 59.99,
         "description": [
@@ -169,7 +169,7 @@
     "category_name": "Computer",
     "description": [
       "Tailored Tech Solutions:",
-      "From Cat Videos to Twitch Streams, We've Got You Covered!"
+      "From Cat Videos to Twitch Streams, We have Got You Covered!"
     ],
     "products": [
       {
