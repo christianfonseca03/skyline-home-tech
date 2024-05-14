@@ -37,18 +37,14 @@ export default function CategoryPage(props: CategoryProps) {
         <ArrowLeft />
         <span>Previous page</span>
       </Link>
-      <main className="flex flex-col justify-center items-center mt-14">
-        <section className="flex flex-col mb-14 text-center">
+      <main className="flex flex-col justify-center items-center">
+        <section className="flex flex-col text-center mb-16 lg:mt-4 mt-10">
           <h1 className="text-5xl mb-8">{selectedCategory.category_name}</h1>
           {selectedCategory.description.map((desc, index) => (
             <p key={index} className="text-xl mb-1">
               {desc}
             </p>
           ))}
-          <span>
-            Project in Doubt? Schedule a Consultation, We'll Deploy Advanced
-            Tech for You!
-          </span>
         </section>
         <div className="flex flex-col w-2/4 items-center">
           <h2 className="text-3xl mb-8">Our Services:</h2>
@@ -89,11 +85,14 @@ export default function CategoryPage(props: CategoryProps) {
                       </h2>
                       <ul>
                         {product.description?.map((product) => (
-                          <li className="text-sm ml-2 mt-1" key={product}>
+                          <li className="ml-2 mt-1 text-xs lg:text-base" key={product}>
                             {product}
                           </li>
                         ))}
                       </ul>
+                      {product.notes ? (
+                        <p className="lg:text-sm text-xs ml-2 mt-4">* {product.notes}</p>
+                      ) : null}
                     </div>
                     <div className="card-body">
                       <h2 className="card-title">Pricing</h2>
@@ -125,6 +124,18 @@ export default function CategoryPage(props: CategoryProps) {
               ))}
             </Swiper>
           </div>
+        </div>
+        <div className="flex flex-col items-center relative bottom-12">
+          <p>
+            Project in Doubt? Schedule a Consultation, We'll Deploy Advanced
+            Tech for You!
+          </p>
+          <button
+            role="button"
+            className="btn btn-outline btn-primary w-2/4 mt-4"
+          >
+            Consultation
+          </button>
         </div>
       </main>
     </>

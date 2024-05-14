@@ -6,6 +6,7 @@ import ProfileIcon from "./ProfileIcon";
 import { Categories } from "../types/categoriesType";
 
 import LogoName from "../../../public/skyline-logo-name.svg";
+import Image from "next/image";
 
 export default function Header() {
   const categories: Categories = products;
@@ -55,15 +56,23 @@ export default function Header() {
         </div>
         <div tabIndex={0} role="button" className="btn btn-ghost">
           <Link href={"/"}>
-            <img src={LogoName.src} alt="" className="hidden lg:flex lg:h-10" />
+            <Image
+              src={LogoName}
+              alt=""
+              className="hidden lg:flex lg:h-10"
+              height={40}
+              priority
+            />
           </Link>
         </div>
         <div tabIndex={0} role="button" className="btn btn-ghost">
           <Link href={"/"}>
-            <img
-              src={LogoName.src}
+            <Image
+              src={LogoName}
               alt=""
               className="navbar-center h-6 md:h-9 lg:hidden"
+              height={24}
+              priority
             />
           </Link>
         </div>
