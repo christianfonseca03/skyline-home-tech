@@ -85,13 +85,18 @@ export default function CategoryPage(props: CategoryProps) {
                       </h2>
                       <ul>
                         {product.description?.map((product) => (
-                          <li className="ml-2 mt-1 text-xs lg:text-base" key={product}>
+                          <li
+                            className="ml-2 mt-1 text-xs lg:text-base"
+                            key={product}
+                          >
                             {product}
                           </li>
                         ))}
                       </ul>
                       {product.notes ? (
-                        <p className="lg:text-sm text-xs ml-2 mt-4">* {product.notes}</p>
+                        <p className="lg:text-sm text-xs ml-2 mt-4">
+                          * {product.notes}
+                        </p>
                       ) : null}
                     </div>
                     <div className="card-body">
@@ -127,8 +132,8 @@ export default function CategoryPage(props: CategoryProps) {
         </div>
         <div className="flex flex-col items-center relative bottom-12">
           <p>
-            Project in Doubt? Schedule a Consultation, We'll Deploy Advanced
-            Tech for You!
+            Project in Doubt? Schedule a Consultation, We&apos;ll Deploy
+            Advanced Tech for You!
           </p>
           <button
             role="button"
