@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import products from "../../../products.json";
 import Header from "../components/Header";
 import { Categories } from "../types/categoriesType";
-import { ArrowLeft } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode, Pagination } from "swiper/modules";
 import { useSwiper } from "swiper/react";
@@ -33,13 +31,11 @@ export default function CategoryPage(props: CategoryProps) {
   return (
     <>
       <Header />
-      <Link href={"/"} className="flex gap-1 mt-8 ml-2 w-fit">
-        <ArrowLeft />
-        <span>Previous page</span>
-      </Link>
-      <main className="flex flex-col justify-center items-center">
+      <main className="flex flex-col justify-center items-center bg-gradient-to-b from-bgBlue-300 from-35% via-bgBlue-200 via-75%  to-bgBlue-100 text-white">
         <section className="flex flex-col text-center mb-16 lg:mt-4 mt-10">
-          <h1 className="text-5xl mb-8">{selectedCategory.category_name}</h1>
+          <h1 className="text-5xl mb-8 mt-8">
+            {selectedCategory.category_name}
+          </h1>
           {selectedCategory.description.map((desc, index) => (
             <p key={index} className="text-xl mb-1">
               {desc}
@@ -78,8 +74,8 @@ export default function CategoryPage(props: CategoryProps) {
             >
               {selectedCategory.products.map((product) => (
                 <SwiperSlide key={product.id}>
-                  <div className="card w-full mb-14 bg-base-100 shadow-lg ">
-                    <div className="bg-primary h-64 rounded-t-lg text-white">
+                  <div className="card w-full mb-14 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg">
+                    <div className=" h-64 rounded-t-lg text-white">
                       <h2 className="text-center pt-2 text-xl mb-2">
                         {product.name}
                       </h2>
@@ -105,7 +101,7 @@ export default function CategoryPage(props: CategoryProps) {
                       <p>Non-Members price: {product.non_member_price}</p>
                       <div
                         role="button"
-                        className="btn btn-primary btn-outline mt-8"
+                        className="btn btn-accent btn-outline mt-8 rounded-full"
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -137,7 +133,7 @@ export default function CategoryPage(props: CategoryProps) {
           </p>
           <button
             role="button"
-            className="btn btn-outline btn-primary w-2/4 mt-4"
+            className="btn btn-outline btn-accent w-2/4 mt-4 rounded-full"
           >
             Consultation
           </button>

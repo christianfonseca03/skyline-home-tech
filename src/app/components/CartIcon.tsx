@@ -22,13 +22,13 @@ export default function CartIcon() {
       </div>
       <div
         tabIndex={0}
-        className="mt-3 z-[1] card card-compact dropdown-content w-52 bg-base-100 shadow"
+        className="mt-3 z-[1] card card-compact dropdown-content w-52 bg-bgBlue-300 shadow"
       >
         <div className="card-body">
           <span className="font-bold text-lg">0 Items</span>
           <span className="text-info">Subtotal: $0</span>
           <div className="card-actions">
-            <button className="btn btn-primary btn-block">View cart</button>
+            <button className="btn btn-accent btn-block">View cart</button>
           </div>
         </div>
       </div>

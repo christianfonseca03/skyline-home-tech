@@ -4,14 +4,13 @@ import CartIcon from "./CartIcon";
 import { Phone } from "lucide-react";
 import ProfileIcon from "./ProfileIcon";
 import { Categories } from "../types/categoriesType";
-
-import LogoName from "../../../public/skyline-logo-name.svg";
+import LogoName from "../../../public/logoName.svg";
 import Image from "next/image";
 
 export default function Header() {
   const categories: Categories = products;
   return (
-    <div className="navbar bg-base-100">
+    <div className="navbar bg-bgBlue-300 text-white">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -32,7 +31,7 @@ export default function Header() {
           </div>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
+            className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow  rounded-box w-52 bg-bgBlue-300 text-white"
           >
             <li>
               <a>Services</a>
@@ -82,7 +81,7 @@ export default function Header() {
           <li className="flex flex-row">
             <details>
               <summary>Services</summary>
-              <ul className="p-2">
+              <ul className="p-2 bg-bgBlue-300 text-white">
                 {Object.keys(categories).map((category: string) => (
                   <li key={category}>
                     <Link href={`/${category}`}>

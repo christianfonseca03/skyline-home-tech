@@ -13,6 +13,16 @@ const config: Config = {
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
+      colors: {
+        bgBlue: {
+          100: "#3B4B5E",
+          200: "#2D3A48",
+          300: "#1D232A",
+        },
+        cardBlue: {
+          100: "#3B4B5E",
+        },
+      },
     },
   },
   plugins: [require("daisyui")],
