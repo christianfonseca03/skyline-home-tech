@@ -1,6 +1,7 @@
 {
   "Home-theater": {
     "category_name": "Home theater",
+    "img": "ht",
     "description": [""],
     "products": [
       {
@@ -155,6 +156,7 @@
   },
   "Home-Networking-Connectivity": {
     "category_name": "Home Networking/Connectivity",
+    "img": "hnc",
     "description": [
       "Slow Connection?",
       "Book a Free Consultation to Turbocharge Your Wifi!"
@@ -184,6 +186,7 @@
   },
   "Computer": {
     "category_name": "Computer",
+    "img": "comp",
     "description": [
       "Tailored Tech Solutions:",
       "From Cat Videos to Twitch Streams, We have Got You Covered!"
@@ -265,6 +268,7 @@
   },
   "Mobile-Tablet": {
     "category_name": "Mobile/Tablet",
+    "img": "mob",
     "description": [""],
     "products": [
       {
@@ -290,6 +294,7 @@
   },
   "Smart-Home": {
     "category_name": "Smart Home",
+    "img": "sh",
     "description": [""],
     "products": [
       {
@@ -349,6 +354,7 @@
   },
   "Home-Security": {
     "category_name": "Home Security",
+    "img": "hs",
     "description": [
       "Fortify Your Space:",
       "Discover Security Solutions that Bring Peace of Mind!"
@@ -400,6 +406,7 @@
   },
   "Other-Services": {
     "category_name": "Other Services",
+    "img": "os",
     "description": [""],
     "products": [
       {
@@ -435,6 +442,7 @@
   },
   "Advanced-Services": {
     "category_name": "Advanced Services",
+    "img": "as",
     "description": [""],
     "products": [
       {

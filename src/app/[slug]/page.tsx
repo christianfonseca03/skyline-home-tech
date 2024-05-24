@@ -11,6 +11,7 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import "swiper/css/free-mode";
 import { useRef } from "react";
+import Image from "next/image";
 
 interface CategoryProps {
   params: {
@@ -30,12 +31,20 @@ export default function CategoryPage(props: CategoryProps) {
 
   return (
     <>
-      <Header />
+      <Header/>
       <main className="flex flex-col justify-center items-center bg-gradient-to-b from-bgBlue-300 from-35% via-bgBlue-200 via-75%  to-bgBlue-100 text-white">
         <section className="flex flex-col text-center mb-16 lg:mt-4 mt-10">
           <h1 className="text-5xl mb-8 mt-8">
             {selectedCategory.category_name}
           </h1>
+          <div className="flex justify-center relative h-96 z-10">
+            <Image
+              src={`/assets/${selectedCategory.img}.svg`}
+              alt="img banner"
+              fill
+              priority
+            />
+          </div>
           {selectedCategory.description.map((desc, index) => (
             <p key={index} className="text-xl mb-1">
               {desc}
