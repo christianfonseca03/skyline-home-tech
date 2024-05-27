@@ -31,7 +31,7 @@ export default function Header() {
           </div>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content mt-3 z-20 p-2 shadow  rounded-box w-52 bg-bgBlue-300 text-white"
+            className="menu menu-sm dropdown-content mt-3 z-20 p-2 shadow rounded-box w-52 bg-bgBlue-300 text-white"
           >
             <li>
               <a>Services</a>
@@ -102,8 +102,8 @@ export default function Header() {
       </div>
       <div className="navbar-end gap-4 pr-4">
         <div className="md:flex items-center gap-3 hidden">
-          <Phone />
-          <span>8012144083</span>
+          <Phone className="h-5" />
+          <span className="text-sm">8012144083</span>
         </div>
         <CartIcon />
         <ProfileIcon />

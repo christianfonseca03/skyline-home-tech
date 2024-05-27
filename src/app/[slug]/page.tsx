@@ -12,7 +12,6 @@ import "swiper/css/navigation";
 import "swiper/css/free-mode";
 import { useRef } from "react";
 import Image from "next/image";
-
 interface CategoryProps {
   params: {
     slug: string;
@@ -31,13 +30,13 @@ export default function CategoryPage(props: CategoryProps) {
 
   return (
     <>
-      <Header/>
+      <Header />
       <main className="flex flex-col justify-center items-center bg-gradient-to-b from-bgBlue-300 from-35% via-bgBlue-200 via-75%  to-bgBlue-100 text-white">
         <section className="flex flex-col text-center mb-16 lg:mt-4 mt-10">
-          <h1 className="text-5xl mb-8 mt-8">
+          <h1 className="lg:text-5xl text-3xl mt-8">
             {selectedCategory.category_name}
           </h1>
-          <div className="flex justify-center relative h-96 z-10">
+          <div className="flex justify-center relative min-w-96 min-h-96 lg:min-h-[500px] lg:min-w-[500px] z-10">
             <Image
               src={`/assets/${selectedCategory.img}.svg`}
               alt="img banner"
@@ -46,15 +45,15 @@ export default function CategoryPage(props: CategoryProps) {
             />
           </div>
           {selectedCategory.description.map((desc, index) => (
-            <p key={index} className="text-xl mb-1">
+            <p key={index} className="text-xl mb-1 px-8 lg:px-0">
               {desc}
             </p>
           ))}
         </section>
-        <div className="flex flex-col w-2/4 items-center">
+        <div className="flex flex-col w-full items-center">
           <h2 className="text-3xl mb-8">Our Services:</h2>
-          <div className="flex flex-col h-screen w-screen">
-            <div className="flex justify-center text-sm gap-4 px-[5%] mb-8">
+          <div className="flex flex-col h-screen w-full">
+            <div className="grid-flow-row grid grid-cols-3 px-8 lg:flex lg:justify-center text-sm gap-4 lg:px-[5%] lg:mb-8 mb-16">
               {selectedCategory.products.map((product, index) => (
                 <button onClick={() => swiperBtn(index)} key={index}>
                   {product.name}
@@ -64,7 +63,7 @@ export default function CategoryPage(props: CategoryProps) {
             <Swiper
               breakpoints={{
                 340: {
-                  slidesPerView: 2,
+                  slidesPerView: 1,
                   spaceBetween: 15,
                 },
                 700: {
@@ -79,33 +78,30 @@ export default function CategoryPage(props: CategoryProps) {
               modules={[FreeMode, Pagination]}
               loop={true}
               ref={swiperRef}
-              className="max-w-[100%] lg:max-w-[90%]"
+              className="max-w-[95%] lg:max-w-[90%]"
             >
               {selectedCategory.products.map((product) => (
                 <SwiperSlide key={product.id}>
                   <div className="card w-full mb-14 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg">
-                    <div className=" h-64 rounded-t-lg text-white">
-                      <h2 className="text-center pt-2 text-xl mb-2">
+                    <div className="h-64 rounded-t-lg text-white">
+                      <h2 className="text-center pt-3 text-2xl lg:text-3xl mb-6">
                         {product.name}
                       </h2>
                       <ul>
                         {product.description?.map((product) => (
-                          <li
-                            className="ml-2 mt-1 text-xs lg:text-base"
-                            key={product}
-                          >
+                          <li className="lg:mt-2 mt-1 text-base pl-8" key={product}>
                             {product}
                           </li>
                         ))}
                       </ul>
                       {product.notes ? (
-                        <p className="lg:text-sm text-xs ml-2 mt-4">
+                        <p className="lg:text-sm text-xs ml-8 lg:mt-4 mt-2">
                           * {product.notes}
                         </p>
                       ) : null}
                     </div>
                     <div className="card-body">
-                      <h2 className="card-title">Pricing</h2>
+                      <h2 className="card-title lg:text-2xl">Pricing</h2>
                       <p>Members price: {product.member_price}</p>
                       <p>Non-Members price: {product.non_member_price}</p>
                       <div
@@ -135,14 +131,14 @@ export default function CategoryPage(props: CategoryProps) {
             </Swiper>
           </div>
         </div>
-        <div className="flex flex-col items-center relative bottom-12">
-          <p>
+        <div className="flex flex-col items-center lg:relative lg:bottom-12 mb-10 lg:mb-0">
+          <p className="text-center px-10">
             Project in Doubt? Schedule a Consultation, We&apos;ll Deploy
             Advanced Tech for You!
           </p>
           <button
             role="button"
-            className="btn btn-outline btn-accent w-2/4 mt-4 rounded-full"
+            className="btn btn-outline btn-accent w-2/4 mt-8 rounded-full text-lg"
           >
             Consultation
           </button>

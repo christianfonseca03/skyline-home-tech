@@ -1,19 +1,19 @@
-<svg width="801" height="805" viewBox="0 0 801 805" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<rect x="45" y="159" width="596" height="585" fill="url(#pattern0_138_12)"/>
-<path d="M568.865 194.659L530.1 671.576L129.687 379.099L568.865 194.659Z" fill="#6DBDC7"/>
-<mask id="mask0_138_12" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="117" y="171" width="442" height="473">
-<path d="M558.334 171.28L520.057 643.947L117.559 353.498L558.334 171.28Z" fill="#D9D9D9"/>
+<svg width="658" height="618" viewBox="0 0 658 618" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect y="33" width="596" height="585" fill="url(#pattern0_138_12)"/>
+<path d="M492.045 148.735L463.774 509.277L171.763 288.169L492.045 148.735Z" fill="#6DBDC7"/>
+<mask id="mask0_138_12" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="162" y="131" width="323" height="358">
+<path d="M484.364 131.06L456.45 488.39L162.918 268.814L484.364 131.06Z" fill="#D9D9D9"/>
 </mask>
 <g mask="url(#mask0_138_12)">
-<rect x="88.2664" y="159.356" width="648.924" height="483.597" transform="rotate(1 88.2664 159.356)" fill="url(#pattern1_138_12)"/>
+<rect width="333.942" height="365.588" transform="matrix(0.999836 0.0180914 -0.016836 0.999858 159.739 122.375)" fill="url(#pattern1_138_12)"/>
 </g>
-<rect x="59" y="413" width="332" height="238" fill="url(#pattern2_138_12)"/>
+<rect x="63" y="294" width="300" height="215" fill="url(#pattern2_138_12)"/>
 <defs>
 <pattern id="pattern0_138_12" patternContentUnits="objectBoundingBox" width="1" height="1">
 <use xlink:href="#image0_138_12" transform="matrix(0.000673519 0 0 0.000686183 -0.0122117 -0.211222)"/>
 </pattern>
 <pattern id="pattern1_138_12" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image1_138_12" transform="matrix(0.000833333 0 0 0.00111822 0 -0.0032011)"/>
+<use xlink:href="#image1_138_12" transform="matrix(0.00118097 0 0 0.00111822 -0.0544599 -0.0032011)"/>
 </pattern>
 <pattern id="pattern2_138_12" patternContentUnits="objectBoundingBox" width="1" height="1">
 <use xlink:href="#image2_138_12" transform="matrix(0.00148212 0 0 0.00206749 -0.393789 -0.214286)"/>
