@@ -134,7 +134,7 @@ export default function CategoryPage(props: CategoryProps) {
             </Swiper>
           </div>
         </div>
-        <div className="flex flex-col items-center mt-16 lg:mt-8 mb-10 lg:mb-12">
+        <div className="flex flex-col items-center mt-10 lg:mt-8 mb-10 lg:mb-12">
           <p className="text-center px-10">
             Project in Doubt? Schedule a Consultation, We&apos;ll Deploy
             Advanced Tech for You!
