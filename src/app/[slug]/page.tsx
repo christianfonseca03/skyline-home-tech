@@ -82,7 +82,7 @@ export default function CategoryPage(props: CategoryProps) {
             >
               {selectedCategory.products.map((product) => (
                 <SwiperSlide key={product.id}>
-                  <div className="card w-full mb-14 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg">
+                  <div className="card w-full lg:mb-14 mb-24 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg">
                     <div className="h-64 rounded-t-lg text-white">
                       <h2 className="text-center pt-3 text-2xl lg:text-3xl mb-6">
                         {product.name}
