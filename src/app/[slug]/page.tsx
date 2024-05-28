@@ -103,7 +103,7 @@ export default function CategoryPage(props: CategoryProps) {
                         </p>
                       ) : null}
                     </div>
-                    <div className="card-body">
+                    <div className="card-body lg:h-auto h-72">
                       <h2 className="card-title lg:text-2xl">Pricing</h2>
                       <p>Members price: {product.member_price}</p>
                       <p>Non-Members price: {product.non_member_price}</p>
