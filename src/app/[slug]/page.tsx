@@ -53,7 +53,7 @@ export default function CategoryPage(props: CategoryProps) {
         <div className="flex flex-col w-full items-center">
           <h2 className="text-3xl mb-8">Our Services:</h2>
           <div className="flex flex-col h-screen w-full">
-            <div className="grid-flow-row grid grid-cols-3 px-8 lg:flex lg:justify-center text-sm gap-4 lg:px-[5%] lg:mb-8 mb-16">
+            <div className="grid-flow-row grid grid-cols-4 px-8 lg:flex lg:justify-center text-xs lg:text-sm lg:gap-4 gap-2 lg:px-[5%] lg:mb-8 mb-16">
               {selectedCategory.products.map((product, index) => (
                 <button onClick={() => swiperBtn(index)} key={index}>
                   {product.name}
@@ -103,7 +103,7 @@ export default function CategoryPage(props: CategoryProps) {
                         </p>
                       ) : null}
                     </div>
-                    <div className="card-body lg:h-auto h-72">
+                    <div className="card-body">
                       <h2 className="card-title lg:text-2xl">Pricing</h2>
                       <p>Members price: {product.member_price}</p>
                       <p>Non-Members price: {product.non_member_price}</p>
