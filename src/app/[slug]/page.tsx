@@ -82,14 +82,17 @@ export default function CategoryPage(props: CategoryProps) {
             >
               {selectedCategory.products.map((product) => (
                 <SwiperSlide key={product.id}>
-                  <div className="card w-full lg:mb-14 mb-24 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg">
-                    <div className="h-64 rounded-t-lg text-white">
+                  <div className="card w-full lg:mb-14 mb-28 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg">
+                    <div className="lg:h-64 h-80 lg:rounded-t-lg rounded-lg text-white">
                       <h2 className="text-center pt-3 text-2xl lg:text-3xl mb-6">
                         {product.name}
                       </h2>
                       <ul>
                         {product.description?.map((product) => (
-                          <li className="lg:mt-2 mt-1 text-base pl-8" key={product}>
+                          <li
+                            className="lg:mt-2 mt-1 text-base pl-8"
+                            key={product}
+                          >
                             {product}
                           </li>
                         ))}
@@ -131,7 +134,7 @@ export default function CategoryPage(props: CategoryProps) {
             </Swiper>
           </div>
         </div>
-        <div className="flex flex-col items-center lg:relative lg:bottom-12 mb-10 lg:mb-0">
+        <div className="flex flex-col items-center lg:relative lg:bottom-12 mt-24 lg:mt-0 mb-10 lg:mb-0">
           <p className="text-center px-10">
             Project in Doubt? Schedule a Consultation, We&apos;ll Deploy
             Advanced Tech for You!
