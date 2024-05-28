@@ -52,7 +52,7 @@ export default function CategoryPage(props: CategoryProps) {
         </section>
         <div className="flex flex-col w-full items-center">
           <h2 className="text-3xl mb-8">Our Services:</h2>
-          <div className="flex flex-col h-screen w-full">
+          <div className="flex flex-col h-full w-full">
             <div className="grid-flow-row grid grid-cols-4 px-8 lg:flex lg:justify-center text-xs lg:text-sm lg:gap-4 gap-2 lg:px-[5%] lg:mb-8 mb-16">
               {selectedCategory.products.map((product, index) => (
                 <button onClick={() => swiperBtn(index)} key={index}>
@@ -134,7 +134,7 @@ export default function CategoryPage(props: CategoryProps) {
             </Swiper>
           </div>
         </div>
-        <div className="flex flex-col items-center lg:relative lg:bottom-12 mt-24 lg:mt-0 mb-10 lg:mb-0">
+        <div className="flex flex-col items-center mt-24 lg:mt-8 mb-10 lg:mb-12">
           <p className="text-center px-10">
             Project in Doubt? Schedule a Consultation, We&apos;ll Deploy
             Advanced Tech for You!
