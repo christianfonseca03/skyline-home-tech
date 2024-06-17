@@ -49,7 +49,7 @@ export default function Header() {
               <a>Consultation</a>
             </li>
             <li>
-              <a>Membership</a>
+              <Link href={"/membership"}>Membership</Link>
             </li>
           </ul>
         </div>

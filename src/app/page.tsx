@@ -39,7 +39,7 @@ export default function Home() {
             </h3>
             <button
               role="button"
-              className="btn btn-outline btn-accent w-2/4 mt-8 rounded-full text-lg"
+              className="btn btn-outline btn-accent w-2/4 mt-8 rounded-full lg:text-lg text-base"
             >
               More info here
             </button>
