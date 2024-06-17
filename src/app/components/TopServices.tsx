@@ -6,7 +6,7 @@ export default function TopServices() {
         <div className="card lg:w-3/12 w-4/5 h-96 mb-16 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg">
           <div className="lg:h-64 h-80 lg:rounded-t-lg rounded-lg text-white flex flex-col items-center">
             <h2 className="text-center pt-3 text-2xl lg:text-3xl mb-6">
-              TV Mount 61"+
+              TV Mount 61+
             </h2>
             <ul className="pl-8 list-disc pr-2">
               <li className="lg:mt-2 mt-1 text-base ">

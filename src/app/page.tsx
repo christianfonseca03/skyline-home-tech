@@ -46,7 +46,7 @@ export default function Home() {
           </div>
         </section>
         <div className="bg-[#637890] text-center text-3xl py-4">
-          The job doesn't end till your happy- 100% satisfaction guarantee
+          The job does not end till your happy- 100% satisfaction guarantee
         </div>
         <TopServices />
         <div className="bg-[#D9D9D9] flex flex-col items-center justify-center mt-16">

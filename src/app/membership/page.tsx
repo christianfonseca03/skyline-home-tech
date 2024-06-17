@@ -16,7 +16,7 @@ export default function Membership() {
         </h1>
         <p className="text-center w-3/4 lg:py-8 pt-8">
           At Home Tech Support, Everywhere You Need It. Your gadgets come from
-          all corners, but when it comes to service, we're your one-stop
+          all corners, but when it comes to service, we are your one-stop
           solution. Local expertise. Never Outsourced, Always Reliable.
         </p>
         <div className="relative h-96 lg:h-screen min-w-[400px] lg:w-[1450px]">
