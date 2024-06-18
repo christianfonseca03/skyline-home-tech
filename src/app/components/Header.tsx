@@ -10,7 +10,7 @@ import Image from "next/image";
 export default function Header() {
   const categories: Categories = products;
   return (
-    <div className="navbar bg-red-400 text-white z-50">
+    <div className="navbar bg-bgBlue-300 text-white z-50">
       <div className="lg:navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -92,7 +92,7 @@ export default function Header() {
           </li>
         </ul>
       </div>
-      <div className="navbar-end gap-4 pr-4">
+      <div className="navbar-end lg:gap-4 gap-2 pr-4">
         <div className="md:flex items-center gap-3 hidden">
           <Phone className="h-5" />
           <span className="text-sm">8012144083</span>
