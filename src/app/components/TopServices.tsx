@@ -41,7 +41,7 @@ export default function TopServices() {
             </div>
           </div>
         </div>
-        <div className="card lg:w-3/12 w-4/5 mb-16 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg">
+        <div className="card lg:w-3/12 w-4/5 h-96 mb-16 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg">
           <div className="lg:h-64 h-80 lg:rounded-t-lg rounded-lg text-white flex flex-col items-center">
             <h2 className="text-center pt-3 text-2xl lg:text-3xl mb-6">
               Virus Removal
@@ -73,7 +73,7 @@ export default function TopServices() {
             </div>
           </div>
         </div>
-        <div className="card lg:w-3/12 w-4/5 mb-16 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg">
+        <div className="card lg:w-3/12 w-4/5 h-96 mb-16 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg">
           <div className="lg:h-64 h-80 lg:rounded-t-lg rounded-lg text-white flex flex-col items-center">
             <h2 className="text-center pt-3 text-2xl lg:text-3xl mb-6">
               Smart Thermostat Install
