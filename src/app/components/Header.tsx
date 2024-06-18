@@ -10,8 +10,8 @@ import Image from "next/image";
 export default function Header() {
   const categories: Categories = products;
   return (
-    <div className="navbar bg-bgBlue-300 text-white z-50">
-      <div className="navbar-start">
+    <div className="navbar bg-red-400 text-white z-50">
+      <div className="lg:navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
             <svg
@@ -55,28 +55,20 @@ export default function Header() {
         </div>
         <div tabIndex={0} role="button" className="btn btn-ghost">
           <Link href={"/"}>
-            <Image
-              src={LogoName}
-              alt=""
-              className="hidden lg:flex lg:h-10"
-              height={40}
-              priority
-            />
+            <div className="relative hidden lg:flex lg:h-10 lg:w-56">
+              <Image src={LogoName} alt="logo" fill priority />
+            </div>
           </Link>
         </div>
         <div tabIndex={0} role="button" className="btn btn-ghost">
           <Link href={"/"}>
-            <Image
-              src={LogoName}
-              alt=""
-              className="navbar-center h-6 md:h-9 lg:hidden"
-              height={24}
-              priority
-            />
+            <div className="relative lg:hidden flex h-12 w-36">
+              <Image src={LogoName} alt="logo" fill priority />
+            </div>
           </Link>
         </div>
       </div>
-      <div className="navbar-center hidden lg:flex">
+      <div className="lg:navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 z-20">
           <li className="flex flex-row">
             <details>
