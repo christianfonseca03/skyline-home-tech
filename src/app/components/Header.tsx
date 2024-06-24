@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link";
 import products from "../../../products.json";
 import CartIcon from "./CartIcon";
