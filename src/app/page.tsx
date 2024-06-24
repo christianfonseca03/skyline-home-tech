@@ -41,7 +41,7 @@ export default function Home() {
               role="button"
               className="btn btn-outline btn-accent w-2/4 mt-8 rounded-full lg:text-lg text-base"
             >
-              More info here
+              <Link href={"/membership"}>More info here</Link>
             </button>
           </div>
         </section>
@@ -54,7 +54,7 @@ export default function Home() {
             role="button"
             className="btn btn-outline btn-accent rounded-full text-lg my-4"
           >
-            Login
+            <Link href={"/login"}>Login</Link>
           </button>
           <div className="bg-[#637890] w-full py-2 text-center">
             <Link href={"/"} className="text-lg">
