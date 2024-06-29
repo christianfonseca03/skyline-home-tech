@@ -12,6 +12,14 @@ import "swiper/css/navigation";
 import "swiper/css/free-mode";
 import { useRef } from "react";
 import Image from "next/image";
+import { useEffect, useState } from "react";
+
+type cartItem = {
+  id: number;
+  name: string;
+  price: number | string;
+};
+
 interface CategoryProps {
   params: {
     slug: string;
