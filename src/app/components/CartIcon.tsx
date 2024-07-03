@@ -1,4 +1,7 @@
+import { useCart } from "../components/utils/useCart";
+
 export default function CartIcon() {
+  const { cartItems, cartPrice } = useCart();
   return (
     <div className="dropdown dropdown-end">
       <div tabIndex={0} role="button" className="btn btn-ghost btn-circle">
@@ -17,7 +20,9 @@ export default function CartIcon() {
               d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
             />
           </svg>
-          <span className="badge badge-sm indicator-item">0</span>
+          <span className="badge badge-sm indicator-item">
+            {cartItems.length}
+          </span>
         </div>
       </div>
       <div
@@ -25,10 +30,15 @@ export default function CartIcon() {
         className="mt-3 z-[1] card card-compact dropdown-content w-52 bg-bgBlue-300 shadow"
       >
         <div className="card-body">
-          <span className="font-bold text-lg">0 Items</span>
-          <span className="text-info">Subtotal: $0</span>
+          <span className="font-bold text-lg">{cartItems.length} Items</span>
+          <span className="text-info">Subtotal: ${cartPrice}</span>
           <div className="card-actions">
-            <button className="btn btn-accent btn-block">View cart</button>
+            <button
+              className="btn btn-accent btn-block"
+              onClick={() => console.log(cartItems.length, "ue")}
+            >
+              View cart
+            </button>
           </div>
         </div>
       </div>

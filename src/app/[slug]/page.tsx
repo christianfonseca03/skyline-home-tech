@@ -12,13 +12,7 @@ import "swiper/css/navigation";
 import "swiper/css/free-mode";
 import { useRef } from "react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
-
-type cartItem = {
-  id: number;
-  name: string;
-  price: number | string;
-};
+import { useCart, CartProvider} from "../components/utils/useCart";
 
 interface CategoryProps {
   params: {
@@ -31,6 +25,7 @@ export default function CategoryPage(props: CategoryProps) {
   const selectedCategory = categories[props.params.slug];
   const swiper = useSwiper();
   const swiperRef = useRef<any>(null);
+  const { cartItems, addCartItem } = useCart();
 
   const swiperBtn = (slide: number) => {
     swiperRef.current?.swiper.slideTo(slide);
@@ -118,6 +113,16 @@ export default function CategoryPage(props: CategoryProps) {
                       <div
                         role="button"
                         className="btn btn-accent btn-outline mt-8 rounded-full"
+                        onClick={() => {
+                          addCartItem({
+                            id: product.id,
+                            name: product.name,
+                            price: product.non_member_price,
+                          });
+                          console.log(localStorage);
+                          console.log(cartItems);
+                          console.log(cartItems.length, "aqui");
+                        }}
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
