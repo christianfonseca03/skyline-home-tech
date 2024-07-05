@@ -12,7 +12,7 @@ export default function MyCart() {
         <h1 className="text-center text-4xl font-medium pb-8">My cart</h1>
         <ul className="flex flex-col justify-center">
           {cartItems.map((item) => (
-            <li className="grid grid-cols-5 gap-8 pb-2">
+            <li className="grid grid-cols-5 gap-8 pb-2" key={item.id}>
               <p className="col-span-3">{item.name}</p>
               <p className="col-span-">${item.price}</p>
               <button
