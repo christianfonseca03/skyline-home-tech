@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useCart } from "../components/utils/useCart";
 
 export default function CartIcon() {
@@ -33,11 +34,10 @@ export default function CartIcon() {
           <span className="font-bold text-lg">{cartItems.length} Items</span>
           <span className="text-info">Subtotal: ${cartPrice}</span>
           <div className="card-actions">
-            <button
-              className="btn btn-accent btn-block"
-              onClick={() => console.log(cartItems.length, "ue")}
-            >
-              View cart
+            <button className="btn btn-accent btn-block">
+              <Link href={"/myCart"} className="w-full">
+                View cart
+              </Link>
             </button>
           </div>
         </div>

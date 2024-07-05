@@ -20,6 +20,7 @@ type CartContextType = {
   cartItems: CartItem[];
   cartPrice: number;
   addCartItem: (newItem: Omit<CartItem, "quantity">) => void;
+  removeCartItem: (id: number) => void;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -46,7 +47,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
           typeof item.price === "string" ? parseFloat(item.price) : item.price;
         return total + itemPrice * item.quantity;
       }, 0);
-      setCartPrice(totalPrice);
+      setCartPrice(parseFloat(totalPrice.toFixed(2)));
     };
 
     calculateCartPrice();
@@ -62,8 +63,14 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     });
   };
 
+  const removeCartItem = (id: number) => {
+    setCartItems((items) => items.filter((item) => item.id !== id));
+  };
+
   return (
-    <CartContext.Provider value={{ cartItems, cartPrice, addCartItem }}>
+    <CartContext.Provider
+      value={{ cartItems, cartPrice, addCartItem, removeCartItem }}
+    >
       {children}
     </CartContext.Provider>
   );
