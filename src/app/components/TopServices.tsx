@@ -15,7 +15,6 @@ export default function TopServices() {
         "Includes Basic Set-up and Updates",
         "Includes up to 4 Devices to be Connected to TV",
         "Includes Mounting the TV in the Client-Specified Location",
-        "Will need Advanced Mount Service when Mounting to Brick or Tile.",
       ],
     },
     {
