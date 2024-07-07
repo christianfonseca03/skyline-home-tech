@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Link from "next/link";
 import products from "../../../products.json";
@@ -48,7 +48,12 @@ export default function Header() {
               </ul>
             </li>
             <li>
-              <a>Consultation</a>
+              <Link
+                href={"https://forms.gle/UMdJH9qnnAPMEp6B6"}
+                target="_blank"
+              >
+                Consultation
+              </Link>
             </li>
             <li>
               <Link href={"/membership"}>Membership</Link>
@@ -87,7 +92,9 @@ export default function Header() {
             </details>
           </li>
           <li>
-            <a>Consultation</a>
+            <Link href={"https://forms.gle/UMdJH9qnnAPMEp6B6"} target="_blank">
+              Consultation
+            </Link>
           </li>
           <li>
             <Link href={"/membership"}>Membership</Link>
