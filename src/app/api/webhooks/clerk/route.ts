@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 export async function POST(request: Request) {
   const payload: WebhookEvent = await request.json();
   if (payload.type !== "user.created")
-    return Response.json({ message: "not a new user" });
+    return new Response("not a new user", { status: 200 });
   const email = payload.data.email_addresses[0].email_address;
   await prisma.client.create({
     data: {
@@ -14,5 +14,5 @@ export async function POST(request: Request) {
       cellphone: payload.data.phone_numbers[0].phone_number,
     },
   });
-  return Response.json({ message: "user created" });
+  return new Response("user created", { status: 200 });
 }
