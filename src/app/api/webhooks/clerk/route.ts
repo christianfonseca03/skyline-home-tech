@@ -44,7 +44,10 @@ export async function POST(req: Request) {
   }
   const { id } = evt.data;
   const eventType = evt.type;
-
+  console.log("nome", payload.data.first_name);
+  console.log("email", payload.data.email_addresses[0].email_address);
+  console.log("id", payload.data.id);
+  console.log("celular", payload.data.phone_numbers[0].phone_number);
   if (eventType === "user.created") {
     try {
       await prisma.client.create({
