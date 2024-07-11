@@ -1,3 +1,5 @@
+"use client";
+
 import { WebhookEvent } from "@clerk/nextjs/server";
 import { prisma } from "../../../../lib/prisma";
 import { Webhook } from "svix";
