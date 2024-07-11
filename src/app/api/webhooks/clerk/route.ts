@@ -42,8 +42,6 @@ export async function POST(req: Request) {
   }
   const { id } = evt.data;
   const eventType = evt.type;
-  console.log("CLERK_WEBHOOK_SECRET:", process.env.CLERK_WEBHOOK_SECRET);
-  console.log("DATABASE_URL:", process.env.DATABASE_URL);
 
   if (eventType === "user.created") {
     try {
