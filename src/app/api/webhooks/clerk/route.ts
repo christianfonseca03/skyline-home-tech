@@ -2,6 +2,7 @@ import { WebhookEvent } from "@clerk/nextjs/server";
 import { prisma } from "../../../../lib/prisma";
 import { Webhook } from "svix";
 import { headers } from "next/headers";
+import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
   const WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET;
@@ -17,7 +18,7 @@ export async function POST(req: Request) {
   const svix_signature = headerPayload.get("svix-signature");
 
   if (!svix_id || !svix_timestamp || !svix_signature) {
-    return new Response("Error occured -- no svix headers", {
+    return new NextResponse("Error occured -- no svix headers", {
       status: 400,
     });
   }
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
     }) as WebhookEvent;
   } catch (err) {
     console.error("Error verifying webhook:", err);
-    return new Response("Error occured", {
+    return new NextResponse("Error occured", {
       status: 400,
     });
   }
@@ -55,11 +56,11 @@ export async function POST(req: Request) {
       console.log("New client created.");
     } catch (err) {
       console.error("Error creating client:", err);
-      return new Response("Error creating client", {
+      return new NextResponse("Error creating client", {
         status: 500,
       });
     }
   }
 
-  return new Response("user created", { status: 200 });
+  return new NextResponse("user created", { status: 200 });
 }
