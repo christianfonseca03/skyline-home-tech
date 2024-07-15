@@ -1,5 +1,5 @@
 import { WebhookEvent } from "@clerk/nextjs/server";
-import { prisma } from "@/lib/prisma"; 
+import { prisma } from "@/lib/prisma";
 import { Webhook } from "svix";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
@@ -65,7 +65,6 @@ export async function POST(req: Request) {
           clerk_user_id: payload.data.id,
           name: `${payload.data.first_name} ${payload.data.last_name}`,
           email: payload.data.email_addresses[0].email_address,
-          cellphone: payload.data.phone_numbers[0].phone_number,
         },
       });
       console.log("Novo cliente criado com sucesso.");
