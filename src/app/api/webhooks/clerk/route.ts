@@ -1,10 +1,9 @@
-"use client";
-
-import { WebhookEvent } from "@clerk/nextjs/server";
-import { prisma } from "../../../../lib/prisma";
-import { Webhook } from "svix";
-import { headers } from "next/headers";
-import { NextResponse } from "next/server";
+// import { WebhookEvent } from "@clerk/nextjs/server";
+const { WebhookEvent } = require("@clerk/nextjs/server");
+const { prisma } = require("../../../../lib/prisma");
+const { Webhook } = require("svix");
+const { headers } = require("next/headers");
+const { NextResponse } = require("next/server");
 
 export async function POST(req: Request) {
   console.log("aqui 1");
@@ -31,14 +30,14 @@ export async function POST(req: Request) {
   const body = JSON.stringify(payload);
   console.log("aqui 5");
   const wh = new Webhook(WEBHOOK_SECRET);
-  let evt: WebhookEvent;
+  let evt: typeof WebhookEvent;
   console.log("aqui 6");
   try {
     evt = wh.verify(body, {
       "svix-id": svix_id,
       "svix-timestamp": svix_timestamp,
       "svix-signature": svix_signature,
-    }) as WebhookEvent;
+    }) as typeof WebhookEvent;
     console.log("aqui 7");
   } catch (err) {
     console.error("Error verifying webhook:", err);
