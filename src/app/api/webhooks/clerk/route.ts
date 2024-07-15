@@ -1,5 +1,5 @@
 import { WebhookEvent } from "@clerk/nextjs/server";
-import { prisma } from "../../../../lib/prisma"; // Verifique se este caminho está correto
+import { prisma } from "@/lib/prisma"; 
 import { Webhook } from "svix";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
