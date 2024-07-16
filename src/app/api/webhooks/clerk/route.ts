@@ -1,4 +1,3 @@
-import { prisma } from "@/lib/prisma";
 import { WebhookEvent } from "@clerk/nextjs/server";
 import { headers } from "next/headers";
 import { Webhook } from "svix";
@@ -21,6 +20,7 @@ async function validateRequest(request: Request) {
 
 export async function POST(request: Request) {
   const { type, data } = await validateRequest(request);
+  const { prisma } = await import("@/lib/prisma");
 
   if (type === "user.created") {
     try {
