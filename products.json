@@ -6,7 +6,7 @@
     "products": [
       {
         "id": 1,
-        "name": "Tv Mount 32;",
+        "name": "Tv Mount 32 inch",
         "non_member_price": 129.99,
         "member_price": 59.99,
         "notes": "Does not include mount and any extra eccessories needed for install",
@@ -19,7 +19,7 @@
       },
       {
         "id": 2,
-        "name": "Tv Mount 33\"-60\"",
+        "name": "Tv Mount 33-60 inch",
         "non_member_price": 149.99,
         "member_price": 59.99,
         "notes": "Does not include mount and any extra eccessories needed for install",
@@ -32,7 +32,7 @@
       },
       {
         "id": 3,
-        "name": "Tv Mount 61+",
+        "name": "Tv Mount 61+ inch",
         "non_member_price": 179.99,
         "member_price": 59.99,
         "notes": "Does not include mount and any extra eccessories needed for install",
@@ -475,7 +475,8 @@
         "notes": "Will Need Free Consultation before Install is Scheduled (price quote will be given during consultation)",
         "description": [
           "Includes the Concealment of Audio Wire/CAT6/Coax behind drywall or Wiring a Framed House (Pre-Drywall)"
-        ]
+        ],
+        "consultation": true
       },
       {
         "id": 41,
@@ -498,7 +499,8 @@
         "description": [
           "Includes the Mounting or Setup of Outdoor Audio Equipment",
           "Includes Calibration and Connecting Speakers to Amp"
-        ]
+        ],
+        "consultation": true
       },
       {
         "id": 43,
@@ -510,7 +512,8 @@
           "Includes the Installation of up to 4 Wired Cameras",
           "Includes updating Cameras to Current Software Update",
           "Includes Teachout on How to use the Cameras and App"
-        ]
+        ],
+        "consultation": true
       }
     ]
   }

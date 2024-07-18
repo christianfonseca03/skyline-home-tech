@@ -13,6 +13,7 @@ import "swiper/css/free-mode";
 import { useRef } from "react";
 import Image from "next/image";
 import { useCart } from "../components/utils/useCart";
+import Link from "next/link";
 
 interface CategoryProps {
   params: {
@@ -110,33 +111,61 @@ export default function CategoryPage(props: CategoryProps) {
                       <h2 className="card-title lg:text-2xl">Pricing</h2>
                       <p>Members price: {product.member_price}</p>
                       <p>Non-Members price: {product.non_member_price}</p>
-                      <div
-                        role="button"
-                        className="btn btn-accent btn-outline mt-8 rounded-full"
-                        onClick={() => {
-                          addCartItem({
-                            id: product.id,
-                            name: product.name,
-                            price: product.non_member_price,
-                          });
-                        }}
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="h-5 w-5"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
+                      {product.consultation ? (
+                        <div
+                          role="button"
+                          className="btn btn-accent btn-outline mt-8 rounded-full"
                         >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
-                          />
-                        </svg>
-                        Add to Cart
-                      </div>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-5 w-5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                            />
+                          </svg>
+                          <Link
+                            href={"https://forms.gle/UMdJH9qnnAPMEp6B6"}
+                            target="_blank"
+                          >
+                            Consultation
+                          </Link>
+                        </div>
+                      ) : (
+                        <div
+                          role="button"
+                          className="btn btn-accent btn-outline mt-8 rounded-full"
+                          onClick={() => {
+                            addCartItem({
+                              id: product.id,
+                              name: product.name,
+                              price: product.non_member_price,
+                            });
+                          }}
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-5 w-5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                            />
+                          </svg>
+                          Add to Cart
+                        </div>
+                      )}
                     </div>
                   </div>
                 </SwiperSlide>

@@ -5,4 +5,5 @@ export interface Product {
   member_price: number | string;
   notes?: string;
   description?: string[];
+  consultation?: boolean
 }
