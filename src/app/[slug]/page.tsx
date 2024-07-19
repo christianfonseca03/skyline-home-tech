@@ -14,6 +14,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { useCart } from "../components/utils/useCart";
 import Link from "next/link";
+import { useIsMember } from "../components/utils/useIsMember";
 
 interface CategoryProps {
   params: {
@@ -27,6 +28,7 @@ export default function CategoryPage(props: CategoryProps) {
   const swiper = useSwiper();
   const swiperRef = useRef<any>(null);
   const { addCartItem } = useCart();
+  const isMember = useIsMember();
 
   const swiperBtn = (slide: number) => {
     swiperRef.current?.swiper.slideTo(slide);
