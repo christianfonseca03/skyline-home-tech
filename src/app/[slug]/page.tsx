@@ -39,6 +39,13 @@ export default function CategoryPage(props: CategoryProps) {
       <Header />
       <main className="flex flex-col justify-center items-center bg-gradient-to-b from-bgBlue-300 from-35% via-bgBlue-200 via-75%  to-bgBlue-100 text-white">
         <section className="flex flex-col text-center mb-16 lg:mt-4 mt-10">
+          {isMember ? (
+            <>
+              <h1>hahahhaha</h1>
+            </>
+          ) : (
+            <></>
+          )}
           <h1 className="lg:text-5xl text-3xl mt-8">
             {selectedCategory.category_name}
           </h1>
@@ -116,25 +123,12 @@ export default function CategoryPage(props: CategoryProps) {
                       {product.consultation ? (
                         <div
                           role="button"
-                          className="btn btn-accent btn-outline mt-8 rounded-full"
+                          className="btn btn-accent btn-outline mt-8 rounded-full flex"
                         >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className="h-5 w-5"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
-                            />
-                          </svg>
                           <Link
                             href={"https://forms.gle/UMdJH9qnnAPMEp6B6"}
                             target="_blank"
+                            className="w-full"
                           >
                             Consultation
                           </Link>
