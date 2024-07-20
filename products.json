@@ -449,7 +449,7 @@
         "id": 38,
         "name": "Advanced Tv Mount Brick/Tile",
         "non_member_price": 249.99,
-        "member_price": "20% Off",
+        "member_price": 199.99,
         "notes": "Does not include mount and any extra eccessories needed for install",
         "description": [
           "Includes the Basic Set-up Clients TV",
@@ -460,7 +460,7 @@
         "id": 39,
         "name": "New PC Build",
         "non_member_price": 199.99,
-        "member_price": "20% Off",
+        "member_price": 159.99,
         "notes": "Does not include installation of OS Software",
         "description": [
           "Includes the Installation of Hardware in a New Computer",
@@ -471,7 +471,7 @@
         "id": 40,
         "name": "Advanced Wire Run",
         "non_member_price": 149.99,
-        "member_price": "20% Off",
+        "member_price": 119.99,
         "notes": "Will Need Free Consultation before Install is Scheduled (price quote will be given during consultation)",
         "description": [
           "Includes the Concealment of Audio Wire/CAT6/Coax behind drywall or Wiring a Framed House (Pre-Drywall)"
@@ -482,7 +482,7 @@
         "id": 41,
         "name": "In-Ceiling Speaker Install",
         "non_member_price": 199.99,
-        "member_price": "20% Off",
+        "member_price": 159.99,
         "notes": "Up to 4 Speakers",
         "description": [
           "Includes the Cutting Out and Install of 4 In-Ceiling Spears in Pre-Wired Locations",
@@ -494,7 +494,7 @@
         "id": 42,
         "name": "Outdoor Audio Install",
         "non_member_price": 149.99,
-        "member_price": "20% Off",
+        "member_price": 119.99,
         "notes": "Will need a Free Consulation before install is Scheduled (Advanced service is only needed for audio with Burial Cable)",
         "description": [
           "Includes the Mounting or Setup of Outdoor Audio Equipment",
