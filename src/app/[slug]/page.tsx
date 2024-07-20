@@ -39,13 +39,6 @@ export default function CategoryPage(props: CategoryProps) {
       <Header />
       <main className="flex flex-col justify-center items-center bg-gradient-to-b from-bgBlue-300 from-35% via-bgBlue-200 via-75%  to-bgBlue-100 text-white">
         <section className="flex flex-col text-center mb-16 lg:mt-4 mt-10">
-          {isMember ? (
-            <>
-              <h1>hahahhaha</h1>
-            </>
-          ) : (
-            <></>
-          )}
           <h1 className="lg:text-5xl text-3xl mt-8">
             {selectedCategory.category_name}
           </h1>
