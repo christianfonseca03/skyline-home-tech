@@ -13,6 +13,6 @@ export const useIsMember = (): boolean => {
       .then((data) => {
         setIsMember(data.isMember);
       });
-  }, []);
+  }, [user?.id]);
   return isMember;
 };

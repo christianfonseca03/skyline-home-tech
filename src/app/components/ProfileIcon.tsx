@@ -38,7 +38,9 @@ export default function ProfileIcon() {
           className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-bgBlue-300 rounded-box w-52"
         >
           <li>
-            <a className="justify-between">My account</a>
+            <Link href={"/myAccount"} className="justify-between">
+              My account
+            </Link>
           </li>
           <li>
             <button onClick={handleLogout}>Logout</button>
