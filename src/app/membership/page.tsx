@@ -7,10 +7,10 @@ import { FaFacebook, FaInstagram, FaTiktok } from "react-icons/fa";
 import { MdOutlineEmail } from "react-icons/md";
 import { Phone } from "lucide-react";
 import Utah from "../../../public/utah.png";
-import { useIsMember } from "../components/utils/useIsMember";
+import { useDatabaseUser } from "../components/utils/useDatabaseUser";
 
 export default function Membership() {
-  const isMember = useIsMember();
+  const isMember = useDatabaseUser();
   return (
     <>
       <Header />
@@ -32,7 +32,7 @@ export default function Membership() {
         <p className="text-xl pt-2 text-center lg:text-start">
           Save up to 60% on your next service and get unlimited support!
         </p>
-        {isMember ? (
+        {isMember?.member ? (
           <div
             role="button"
             className="btn btn-accent btn-outline mt-8 mb-10 rounded-full h-16 w-56 text-base"
