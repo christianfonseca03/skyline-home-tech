@@ -147,7 +147,7 @@
         "id": 13,
         "name": "HT Troubleshoot",
         "non_member_price": 129.99,
-        "member_price": "Included",
+        "member_price": 0.00,
         "description": [
           "Includes The Troubleshooting and Resolving of Client Issue on Any Home Theater Devices."
         ]
@@ -177,7 +177,7 @@
         "id": 15,
         "name": "Wifi and Network Troubleshoot",
         "non_member_price": 129.99,
-        "member_price": "Included",
+        "member_price": 0.00,
         "description": [
           "Includes the Troubleshooting and Resolving of Clients Wi-fi and Networking Issues"
         ]
@@ -207,7 +207,7 @@
         "id": 17,
         "name": "Software Install or Uninstall",
         "non_member_price": 29.99,
-        "member_price": "Included",
+        "member_price": 0.00,
         "description": [
           "Includes Installing or Uninstall of up to 4 Client-Specified Software"
         ]
@@ -226,7 +226,7 @@
         "id": 19,
         "name": "PC Troubleshoot",
         "non_member_price": 79.99,
-        "member_price": "Included",
+        "member_price": 0.00,
         "description": [
           "Includes the Troubleshooting and Resolving of Clients Computer Issues"
         ]
@@ -261,7 +261,7 @@
         "id": 23,
         "name": "PC Tune-Up",
         "non_member_price": 59.99,
-        "member_price": "Included",
+        "member_price": 0.00,
         "description": ["Includes Optomizing Clients PC to Improve Performance"]
       }
     ]
@@ -285,7 +285,7 @@
         "id": 25,
         "name": "Mobile Device Troubleshoot",
         "non_member_price": 79.99,
-        "member_price": "Included",
+        "member_price": 0.00,
         "description": [
           "Includes the Troubleshooting and Resolving of Clients Mobile Device Issues"
         ]
