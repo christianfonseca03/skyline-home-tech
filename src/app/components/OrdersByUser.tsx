@@ -6,16 +6,18 @@ export default function OrdersByUser() {
   if (error) return <div>Error: {error.message}</div>;
   return (
     <section>
-      <h1>Orders:</h1>
-      {userOrders ? (
-        userOrders.map((order) => (
-          <ul>
-            <li>{order.status}</li>
-          </ul>
-        ))
-      ) : (
-        <p>You don't have any order yet!</p>
-      )}
+      <h1 className="text-center">Orders:</h1>
+      <ul>
+        {userOrders ? (
+          userOrders.map((order) => (
+            <div key={order.id}>
+              <li className="list-decimal">{order.status}</li>
+            </div>
+          ))
+        ) : (
+          <p>No orders to show</p>
+        )}
+      </ul>
     </section>
   );
 }
