@@ -1,8 +1,10 @@
 "use client";
 import { useCart } from "./utils/useCart";
+import { useDatabaseUser } from "./utils/useDatabaseUser";
 
 export default function TopServices() {
   const { addCartItem } = useCart();
+  const { databaseUser, isLoading, error } = useDatabaseUser();
   const topProducts = [
     {
       id: 3,
@@ -63,7 +65,9 @@ export default function TopServices() {
                   addCartItem({
                     id: product.id,
                     name: product.name,
-                    price: product.non_member_price,
+                    price: databaseUser?.member
+                      ? product.member_price
+                      : product.non_member_price,
                   });
                 }}
               >

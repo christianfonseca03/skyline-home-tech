@@ -14,7 +14,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { useCart } from "../components/utils/useCart";
 import Link from "next/link";
-
+import { useDatabaseUser } from "../components/utils/useDatabaseUser";
 
 interface CategoryProps {
   params: {
@@ -28,7 +28,7 @@ export default function CategoryPage(props: CategoryProps) {
   const swiper = useSwiper();
   const swiperRef = useRef<any>(null);
   const { addCartItem } = useCart();
-  
+  const { databaseUser, isLoading, error } = useDatabaseUser();
 
   const swiperBtn = (slide: number) => {
     swiperRef.current?.swiper.slideTo(slide);
@@ -134,7 +134,9 @@ export default function CategoryPage(props: CategoryProps) {
                             addCartItem({
                               id: product.id,
                               name: product.name,
-                              price: product.non_member_price,
+                              price: databaseUser?.member
+                                ? product.member_price
+                                : product.non_member_price,
                             });
                           }}
                         >
