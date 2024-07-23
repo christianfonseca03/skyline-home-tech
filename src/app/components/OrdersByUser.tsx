@@ -5,19 +5,36 @@ export default function OrdersByUser() {
   if (isLoading) return <h1>Orders loading</h1>;
   if (error) return <div>Error: {error.message}</div>;
   return (
-    <section>
-      <h1 className="text-center">Orders:</h1>
-      <ul>
-        {userOrders ? (
-          userOrders.map((order) => (
-            <div key={order.id}>
-              <li className="list-decimal">{order.status}</li>
-            </div>
-          ))
-        ) : (
-          <p>No orders to show</p>
-        )}
-      </ul>
+    <section className="mt-10">
+      <h1 className="text-center text-lg pb-4">My orders:</h1>
+      <div className="overflow-x-auto">
+        <table className="table">
+          <thead>
+            <tr className="text-white">
+              <th>Order</th>
+              <th>Items</th>
+              <th>Price</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {userOrders ? (
+              userOrders.map((order) => (
+                <tr key={order.id}>
+                  <th>{order.id}</th>
+                  <td>Items</td>
+                  <td>${order.total_value}</td>
+                  <td>{new Date(order.order_date).toLocaleDateString()}</td>
+                  <td>{order.status}</td>
+                </tr>
+              ))
+            ) : (
+              <p>No orders to show!</p>
+            )}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

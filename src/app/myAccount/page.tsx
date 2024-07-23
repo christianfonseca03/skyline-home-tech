@@ -25,7 +25,9 @@ export default function MyAccount() {
       <main className="pt-14 bg-bgBlue-200 h-screen text-white flex flex-col items-center">
         {databaseUser ? (
           <div className="bg-bgBlue-300 h-3/4 md:w-3/4 xl:px-80 md:px-20 lg:px-36 shadow-xl">
-            <h1 className="text-center pt-10">{databaseUser?.name} Account</h1>
+            <h1 className="text-center pt-10 text-xl">
+              {databaseUser?.name} Account
+            </h1>
             <div className="pt-4">
               <label htmlFor="" className="pr-2">
                 Address:
@@ -34,28 +36,26 @@ export default function MyAccount() {
             </div>
             <div className="pt-4">
               <label htmlFor="" className="pr-2">
-                Email:
+                Phone number:
               </label>
               <input type="text" name="" id="" />
             </div>
             <div className="pt-4">
               {databaseUser?.member ? (
-                <div>
-                  <h2>Membership status: </h2>
+                <div className="flex">
+                  <h2 className="mr-4">Membership status: </h2>
                   <span className="text-accent">Already a member!</span>
                 </div>
               ) : (
-                <div>
-                  <div>
-                    <h2>Membership status: </h2>
-                    <span className="text-red-500">Not a member! </span>
-                    <button
-                      role="button"
-                      className="btn btn-outline btn-accent w-2/4 mt-8 rounded-full lg:text-lg text-base"
-                    >
-                      <Link href={"/membership"}>Become a member!</Link>
-                    </button>
-                  </div>
+                <div className="flex items-center mt-4">
+                  <h2 className="mr-4">Membership status: </h2>
+                  <span className="text-red-500 mr-4">Not a member! </span>
+                  <button
+                    role="button"
+                    className="btn btn-sm btn-outline btn-accent rounded-2xl "
+                  >
+                    <Link href={"/membership"}>Become a member!</Link>
+                  </button>
                 </div>
               )}
               <OrdersByUser />

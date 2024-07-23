@@ -12,7 +12,7 @@ export async function GET(
 
   const orders = await prisma.order.findMany({
     where: {
-      id: user?.id,
+      client_id: user?.id,
     },
   });
   return Response.json(orders);
