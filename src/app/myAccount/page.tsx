@@ -3,9 +3,21 @@
 import Link from "next/link";
 import Header from "../components/Header";
 import { useDatabaseUser } from "../components/utils/useDatabaseUser";
+import OrdersByUser from "../components/OrdersByUser";
 
 export default function MyAccount() {
-  const databaseUser = useDatabaseUser();
+  const { databaseUser, isLoading, error } = useDatabaseUser();
+
+  if (isLoading)
+    return (
+      <>
+        <Header />
+        <main className="pt-14 bg-bgBlue-200 h-screen text-white flex flex-col items-center">
+          <h1>Loading...</h1>
+        </main>
+      </>
+    );
+  if (error) return <div>Error: {error.message}</div>;
 
   return (
     <>
@@ -46,6 +58,7 @@ export default function MyAccount() {
                   </div>
                 </div>
               )}
+              <OrdersByUser />
             </div>
           </div>
         ) : (

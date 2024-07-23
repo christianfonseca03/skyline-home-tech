@@ -1,9 +1,8 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useUser } from "@clerk/nextjs";
 
 interface DatabaseUser {
+  id: number;
   name: string;
   address: string;
   cellphone: string;
@@ -11,25 +10,29 @@ interface DatabaseUser {
   email: string;
 }
 
+const fetchDatabaseUser = async (userId: string): Promise<DatabaseUser> => {
+  const res = await fetch(`/api/databaseUser/${userId}`);
+  if (!res.ok) {
+    throw new Error("Network response was not ok");
+  }
+  return res.json();
+};
+
 export const useDatabaseUser = () => {
   const { user } = useUser();
-  const [databaseUser, setDatabaseUser] = useState<DatabaseUser | null>();
+  const userId = user?.id;
 
-  useEffect(() => {
-    if (!user?.id) return;
-    fetch(`api/databaseUser/${user?.id}`)
-      .then((res) => res.json())
-      .then((data) => {
-        console.log(data, "deu?");
-        const dataUser = {
-          name: data?.name,
-          address: data?.address,
-          cellphone: data?.cellphone,
-          member: data?.member,
-          email: data?.email,
-        };
-        setDatabaseUser(dataUser);
-      });
-  }, [user?.id]);
-  return databaseUser;
+  const queryFn = () => fetchDatabaseUser(userId as string);
+
+  const {
+    data: databaseUser,
+    error,
+    isLoading,
+  } = useQuery<DatabaseUser, Error>({
+    queryKey: ["databaseUser", userId],
+    queryFn,
+    enabled: !!userId,
+  });
+
+  return { databaseUser, error, isLoading };
 };

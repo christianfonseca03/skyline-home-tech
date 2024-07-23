@@ -10,7 +10,15 @@ import Utah from "../../../public/utah.png";
 import { useDatabaseUser } from "../components/utils/useDatabaseUser";
 
 export default function Membership() {
-  const isMember = useDatabaseUser();
+  const { databaseUser, isLoading, error } = useDatabaseUser();
+  if (isLoading)
+    return (
+      <div className="bg-bgBlue-300 text-white flex flex-col justify-center items-center pt-16 bg-gradient-to-b from-[#1D232A] to-[#2D3A48] h-screen">
+        Loading...
+      </div>
+    );
+  if (error) return <div>Error: {error.message}</div>;
+
   return (
     <>
       <Header />
@@ -32,7 +40,7 @@ export default function Membership() {
         <p className="text-xl pt-2 text-center lg:text-start">
           Save up to 60% on your next service and get unlimited support!
         </p>
-        {isMember?.member ? (
+        {databaseUser?.member ? (
           <div
             role="button"
             className="btn btn-accent btn-outline mt-8 mb-10 rounded-full h-16 w-56 text-base"
