@@ -30,7 +30,7 @@ export default function OrdersByUser() {
                 </tr>
               ))
             ) : (
-              <p>No orders to show!</p>
+              <></>
             )}
           </tbody>
         </table>
