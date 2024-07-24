@@ -24,25 +24,29 @@ export default function MyAccount() {
       <Header />
       <main className="pt-14 bg-bgBlue-200 h-screen text-white flex flex-col items-center">
         {databaseUser ? (
-          <div className="bg-bgBlue-300 h-3/4 md:w-3/4 xl:px-80 md:px-20 lg:px-36 shadow-xl">
+          <div className="bg-bgBlue-300 h-3/4 w-full md:w-3/4 xl:px-80 md:px-20 lg:px-36 shadow-xl">
             <h1 className="text-center pt-10 text-xl">
               {databaseUser?.name} Account
             </h1>
             <div className="pt-4">
-              <label htmlFor="" className="pr-2">
-                Address:
-              </label>
-              <input type="text" className="text-black" name="" id="" />
+              <input
+                type="text"
+                placeholder="Address:"
+                className="input input-ghost w-full max-w-xs mr-2"
+              />
+              <input type="submit" value="Submit" className="btn btn-outline btn-accent" />
             </div>
             <div className="pt-4">
-              <label htmlFor="" className="pr-2">
-                Phone number:
-              </label>
-              <input type="text" name="" id="" />
+              <input
+                type="number"
+                placeholder="Phone number:"
+                className="input input-ghost w-full max-w-xs mr-2"
+              />
+              <input type="submit" value="Submit" className="btn btn-outline btn-accent" />
             </div>
             <div className="pt-4">
               {databaseUser?.member ? (
-                <div className="flex">
+                <div className="flex w-full justify-center">
                   <h2 className="mr-4">Membership status: </h2>
                   <span className="text-accent">Already a member!</span>
                 </div>
