@@ -9,8 +9,10 @@ interface Orders {
   status: string;
 }
 
-const fetchOrders = async (userId: number | undefined): Promise<Orders[]> => {
-  const res = await fetch(`/api/orders/${userId}`);
+const fetchOrders = async (
+  clerkUserId: string | undefined
+): Promise<Orders[]> => {
+  const res = await fetch(`/api/orders/${clerkUserId}`);
   if (!res.ok) {
     throw new Error("Network response was not ok");
   }
@@ -19,18 +21,18 @@ const fetchOrders = async (userId: number | undefined): Promise<Orders[]> => {
 
 export const useOrders = () => {
   const user = useDatabaseUser();
-  const userId = user.databaseUser?.id;
+  const clerkUserId = user.databaseUser?.clerk_user_id;
 
-  const queryFn = () => fetchOrders(userId!);
+  const queryFn = () => fetchOrders(clerkUserId!);
 
   const {
     data: userOrders,
     isLoading,
     error,
   } = useQuery<Orders[], Error>({
-    queryKey: ["userOrders", userId],
+    queryKey: ["userOrders", clerkUserId],
     queryFn,
-    enabled: !!userId,
+    enabled: !!clerkUserId,
   });
 
   return { userOrders, isLoading, error };

@@ -8,6 +8,7 @@ interface DatabaseUser {
   cellphone: string;
   member: boolean;
   email: string;
+  clerk_user_id: string;
 }
 
 const fetchDatabaseUser = async (userId: string): Promise<DatabaseUser> => {
