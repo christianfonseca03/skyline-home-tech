@@ -21,6 +21,8 @@ type CartContextType = {
   cartItems: CartItem[];
   cartPrice: number;
   addCartItem: (newItem: Omit<CartItem, "quantity">) => void;
+  increaseCartItem: (id: number) => void;
+  decreaseCartItem: (id: number) => void;
   removeCartItem: (id: number) => void;
 };
 
@@ -56,12 +58,35 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   const addCartItem = (newItem: Omit<CartItem, "quantity">) => {
     setCartItems((items) => {
-      if (items.find((item) => item.id === newItem.id)) {
-        return items;
+      const existingItem = items.find((item) => item.id === newItem.id);
+      if (existingItem) {
+        return items.map((item) =>
+          item.id === newItem.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
       }
 
       return [...items, { ...newItem, quantity: 1 }];
     });
+  };
+
+  const increaseCartItem = (id: number) => {
+    setCartItems((items) =>
+      items.map((item) =>
+        item.id === id ? { ...item, quantity: item.quantity + 1 } : item
+      )
+    );
+  };
+
+  const decreaseCartItem = (id: number) => {
+    setCartItems((items) =>
+      items
+        .map((item) =>
+          item.id === id ? { ...item, quantity: item.quantity - 1 } : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
   };
 
   const removeCartItem = (id: number) => {
@@ -70,7 +95,14 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <CartContext.Provider
-      value={{ cartItems, cartPrice, addCartItem, removeCartItem }}
+      value={{
+        cartItems,
+        cartPrice,
+        addCartItem,
+        increaseCartItem,
+        decreaseCartItem,
+        removeCartItem,
+      }}
     >
       {children}
     </CartContext.Provider>

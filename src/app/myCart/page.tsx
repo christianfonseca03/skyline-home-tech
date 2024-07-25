@@ -2,9 +2,17 @@
 import Header from "../components/Header";
 import { useCart } from "../components/utils/useCart";
 import { X } from "lucide-react";
+import { Plus } from "lucide-react";
+import { Minus } from "lucide-react";
 
 export default function MyCart() {
-  const { cartItems, removeCartItem, cartPrice } = useCart();
+  const {
+    cartItems,
+    removeCartItem,
+    increaseCartItem,
+    decreaseCartItem,
+    cartPrice,
+  } = useCart();
   return (
     <>
       <Header />
@@ -19,16 +27,35 @@ export default function MyCart() {
                 className="grid grid-cols-5 gap-8 pb-2 pl-8 md:pl-0"
                 key={item.id}
               >
-                <p className="col-span-3">{item.name}</p>
-                <p className="col-span-">${item.price}</p>
-                <button
-                  className="col-span-1"
-                  onClick={() => {
-                    removeCartItem(item.id);
-                  }}
-                >
-                  <X className="text-red-500" />
-                </button>
+                <p className="col-span-2">{item.name}</p>
+                <p className="col-span-1">${item.price}</p>
+                <p className="col-span-1">{item.quantity}x</p>
+                <div className="flex justify-start items-start">
+                  <button
+                    className="col-span-1"
+                    onClick={() => {
+                      increaseCartItem(item.id);
+                    }}
+                  >
+                    <Plus className="text-white" />
+                  </button>
+                  <button
+                    className="col-span-1 px-4"
+                    onClick={() => {
+                      decreaseCartItem(item.id);
+                    }}
+                  >
+                    <Minus className="text-white" />
+                  </button>
+                  <button
+                    className="col-span-1"
+                    onClick={() => {
+                      removeCartItem(item.id);
+                    }}
+                  >
+                    <X className="text-red-500" />
+                  </button>
+                </div>
               </li>
             ))}
           </ul>
