@@ -12,7 +12,7 @@ interface Orders {
   order_date: Date;
   total_value: number;
   status: string;
-  items: OrderItem[];
+  items?: OrderItem[];
 }
 
 const fetchOrders = async (

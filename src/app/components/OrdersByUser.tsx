@@ -24,7 +24,7 @@ export default function OrdersByUser() {
                 <tr key={order.id}>
                   <th>{order.id}</th>
                   <td>
-                    {order.items.map(
+                    {order.items?.map(
                       (item) => `${item.quantity}x ${item.item} `
                     )}
                   </td>
