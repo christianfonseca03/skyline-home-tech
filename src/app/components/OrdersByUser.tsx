@@ -23,7 +23,11 @@ export default function OrdersByUser() {
               userOrders.map((order) => (
                 <tr key={order.id}>
                   <th>{order.id}</th>
-                  <td>Items</td>
+                  <td>
+                    {order.items.map(
+                      (item) => `${item.quantity}x ${item.item} `
+                    )}
+                  </td>
                   <td>${order.total_value}</td>
                   <td>{new Date(order.order_date).toLocaleDateString()}</td>
                   <td>{order.status}</td>

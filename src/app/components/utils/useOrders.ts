@@ -1,12 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
 import { useDatabaseUser } from "./useDatabaseUser";
 
+interface OrderItem {
+  item: string;
+  quantity: number;
+}
+
 interface Orders {
   id: number;
   client_id: number;
   order_date: Date;
   total_value: number;
   status: string;
+  items: OrderItem[];
 }
 
 const fetchOrders = async (
