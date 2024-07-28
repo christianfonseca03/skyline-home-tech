@@ -4,9 +4,40 @@ import Link from "next/link";
 import Header from "../components/Header";
 import { useDatabaseUser } from "../components/utils/useDatabaseUser";
 import OrdersByUser from "../components/OrdersByUser";
+import { useState } from "react";
 
 export default function MyAccount() {
   const { databaseUser, isLoading, error } = useDatabaseUser();
+  const [address, setAddress] = useState("");
+  const [message, setMessage] = useState("");
+  const [showSuccessAlert, setShowSuccessAlert] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch(
+        `/api/updateAddress/${databaseUser?.clerk_user_id}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ address }),
+        }
+      );
+
+      if (response.ok) {
+        setShowSuccessAlert(true);
+        setTimeout(() => setShowSuccessAlert(false), 5000);
+      } else {
+        const errorData = await response.json();
+        setMessage(errorData.error || "Erro ao atualizar usuário");
+      }
+    } catch (error) {
+      setMessage("Erro ao atualizar usuário");
+    }
+  };
 
   if (isLoading)
     return (
@@ -23,27 +54,66 @@ export default function MyAccount() {
     <>
       <Header />
       <main className="pt-14 bg-bgBlue-200 h-screen text-white flex flex-col items-center">
+        {showSuccessAlert && (
+          <div
+            role="alert"
+            className="alert alert-success fixed top-0 left-0 right-0 mx-auto max-w-screen-md mt-4 bg-accent"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6 shrink-0 stroke-current"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            <span>Address updated!</span>
+          </div>
+        )}
         {databaseUser ? (
           <div className="bg-bgBlue-300 h-3/4 w-full md:w-3/4 xl:px-80 md:px-20 lg:px-36 shadow-xl">
             <h1 className="text-center pt-10 text-xl">
               {databaseUser?.name} Account
             </h1>
-            <div className="pt-4">
+            <form className="pt-4" onSubmit={handleSubmit}>
               <input
                 type="text"
-                placeholder="Address:"
+                placeholder={
+                  databaseUser.address
+                    ? `Addr: ${databaseUser.address}`
+                    : "Address"
+                }
                 className="input input-ghost w-full max-w-xs mr-2"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
               />
-              <input type="submit" value="Submit" className="btn btn-outline btn-accent" />
-            </div>
-            <div className="pt-4">
+              <input
+                type="submit"
+                value="Submit"
+                className="btn btn-outline btn-accent"
+              />
+            </form>
+            <form className="pt-4">
               <input
                 type="number"
-                placeholder="Phone number:"
+                placeholder={
+                  databaseUser.cellphone
+                    ? `Phone: ${databaseUser.cellphone}`
+                    : "Phone number"
+                }
                 className="input input-ghost w-full max-w-xs mr-2"
               />
-              <input type="submit" value="Submit" className="btn btn-outline btn-accent" />
-            </div>
+              <input
+                type="submit"
+                value="Submit"
+                className="btn btn-outline btn-accent"
+              />
+            </form>
             <div className="pt-4">
               {databaseUser?.member ? (
                 <div className="flex w-full justify-center">
