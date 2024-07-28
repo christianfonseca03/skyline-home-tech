@@ -9,10 +9,12 @@ import { useState } from "react";
 export default function MyAccount() {
   const { databaseUser, isLoading, error } = useDatabaseUser();
   const [address, setAddress] = useState("");
+  const [cellphone, setCellphone] = useState("");
   const [message, setMessage] = useState("");
   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
+  const [showSuccessPhoneAlert, setShowSuccessPhoneAlert] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmitAddress = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     try {
@@ -29,7 +31,36 @@ export default function MyAccount() {
 
       if (response.ok) {
         setShowSuccessAlert(true);
-        setTimeout(() => setShowSuccessAlert(false), 5000);
+        setTimeout(() => setShowSuccessAlert(false), 3500);
+      } else {
+        const errorData = await response.json();
+        setMessage(errorData.error || "Erro ao atualizar usuário");
+      }
+    } catch (error) {
+      setMessage("Erro ao atualizar usuário");
+    }
+  };
+
+  const handleSubmitPhoneNumber = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch(
+        `/api/updatePhoneNumber/${databaseUser?.clerk_user_id}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ cellphone }),
+        }
+      );
+
+      if (response.ok) {
+        setShowSuccessPhoneAlert(true);
+        setTimeout(() => setShowSuccessPhoneAlert(false), 3500);
       } else {
         const errorData = await response.json();
         setMessage(errorData.error || "Erro ao atualizar usuário");
@@ -75,12 +106,33 @@ export default function MyAccount() {
             <span>Address updated!</span>
           </div>
         )}
+        {showSuccessPhoneAlert && (
+          <div
+            role="alert"
+            className="alert alert-success fixed top-0 left-0 right-0 mx-auto max-w-screen-md mt-4 bg-accent"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6 shrink-0 stroke-current"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            <span>Phone number updated!</span>
+          </div>
+        )}
         {databaseUser ? (
           <div className="bg-bgBlue-300 h-3/4 w-full md:w-3/4 xl:px-80 md:px-20 lg:px-36 shadow-xl">
             <h1 className="text-center pt-10 text-xl">
               {databaseUser?.name} Account
             </h1>
-            <form className="pt-4" onSubmit={handleSubmit}>
+            <form className="pt-4" onSubmit={handleSubmitAddress}>
               <input
                 type="text"
                 placeholder={
@@ -98,7 +150,7 @@ export default function MyAccount() {
                 className="btn btn-outline btn-accent"
               />
             </form>
-            <form className="pt-4">
+            <form className="pt-4" onSubmit={handleSubmitPhoneNumber}>
               <input
                 type="number"
                 placeholder={
@@ -107,6 +159,8 @@ export default function MyAccount() {
                     : "Phone number"
                 }
                 className="input input-ghost w-full max-w-xs mr-2"
+                value={cellphone}
+                onChange={(e) => setCellphone(e.target.value)}
               />
               <input
                 type="submit"
