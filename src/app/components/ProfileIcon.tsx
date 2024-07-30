@@ -11,7 +11,9 @@ export default function ProfileIcon() {
 
   const handleLogout = async () => {
     await signOut();
+    localStorage.clear();
     setLogoutCompleted(true);
+    window.location.reload();
   };
   useEffect(() => {
     if (logoutCompleted) {
