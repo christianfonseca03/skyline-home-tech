@@ -13,11 +13,12 @@ export default function MyCart() {
     decreaseCartItem,
     cartPrice,
   } = useCart();
+  console.log(cartItems);
   return (
     <>
       <Header />
       <main className="pt-14 bg-bgBlue-200 h-screen text-white flex flex-col items-center">
-        <div className="bg-bgBlue-300 h-3/4 md:w-3/4 xl:px-80 md:px-20 lg:px-36 shadow-xl">
+        <div className="bg-bgBlue-300 h-3/4 md:w-3/4 w-full xl:px-80 md:px-20 lg:px-36 shadow-xl">
           <h1 className="text-center text-4xl font-medium pb-8 pt-8">
             My cart
           </h1>
@@ -30,7 +31,7 @@ export default function MyCart() {
                 <p className="col-span-2">{item.name}</p>
                 <p className="col-span-1">${item.price}</p>
                 <p className="col-span-1">{item.quantity}x</p>
-                <div className="flex justify-start items-start">
+                <div className="flex md:flex-row flex-col justify-start items-start">
                   <button
                     className="col-span-1"
                     onClick={() => {
@@ -40,7 +41,7 @@ export default function MyCart() {
                     <Plus className="text-white" />
                   </button>
                   <button
-                    className="col-span-1 px-4"
+                    className="col-span-1 py-2 md:py-0 px-0 md:px-4"
                     onClick={() => {
                       decreaseCartItem(item.id);
                     }}
