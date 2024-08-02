@@ -4,6 +4,9 @@ import { useCart } from "../components/utils/useCart";
 import { X } from "lucide-react";
 import { Plus } from "lucide-react";
 import { Minus } from "lucide-react";
+import Link from "next/link";
+import { useDatabaseUser } from "../components/utils/useDatabaseUser";
+import { useState } from "react";
 
 export default function MyCart() {
   const {
@@ -13,7 +16,11 @@ export default function MyCart() {
     decreaseCartItem,
     cartPrice,
   } = useCart();
+  const { databaseUser } = useDatabaseUser();
+  const [message, setMessage] = useState(false);
+  const handleMessageTrue = () => setMessage(true);
   console.log(cartItems);
+  console.log(databaseUser, "user");
   return (
     <>
       <Header />
@@ -62,12 +69,29 @@ export default function MyCart() {
           </ul>
           <h2 className="pt-4 text-xl text-center">Total: ${cartPrice}</h2>
           <div className="flex justify-center">
-            <button
-              role="button"
-              className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
-            >
-              Checkout
-            </button>
+            {databaseUser ? (
+              <button
+                role="button"
+                className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
+              >
+                {" "}
+                {cartItems.length >= 1 ? (
+                  <Link href={"/cartCheckout"}>Checkout</Link>
+                ) : (
+                  "Add items to checkout"
+                )}
+              </button>
+            ) : (
+              <>
+                <button
+                  role="button"
+                  className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
+                  onClick={handleMessageTrue}
+                >
+                  {message ? "Please login first" : "Checkout"}
+                </button>
+              </>
+            )}
           </div>
         </div>
       </main>
