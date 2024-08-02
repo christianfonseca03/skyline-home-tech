@@ -11,6 +11,19 @@ export default function Membership() {
   const { databaseUser, isLoading, error } = useDatabaseUser();
   const [message, setMessage] = useState(false);
   const handleMessageTrue = () => setMessage(true);
+  const handlePayment = async (id: string) => {
+    try {
+      const response = await fetch(`api/membershipPayment/${id}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({}),
+      });
+      const body = await response.json();
+      window.open(body.url, "_self");
+    } catch (error) {}
+  };
   if (isLoading)
     return (
       <div className="bg-bgBlue-300 text-white flex flex-col justify-center items-center pt-16 bg-gradient-to-b from-[#1D232A] to-[#2D3A48] h-screen">
@@ -31,7 +44,7 @@ export default function Membership() {
           all corners, but when it comes to service, we are your one-stop
           solution. Local expertise. Never Outsourced, Always Reliable.
         </p>
-        <div className="relative h-96 lg:h-screen min-w-[400px] lg:w-[1450px]">
+        <div className="relative h-96 lg:h-screen min-w-[400px] lg:w-full">
           <Image src={memberTable} fill alt="membership table" />
         </div>
         <h3 className="text-3xl lg:pt-8 pt-0">
@@ -53,6 +66,9 @@ export default function Membership() {
               <div
                 role="button"
                 className="btn btn-accent btn-outline mt-8 mb-10 rounded-full h-16 w-56 text-base"
+                onClick={() => {
+                  handlePayment(databaseUser.clerk_user_id);
+                }}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
