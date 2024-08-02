@@ -17,15 +17,15 @@ export default function MyCart() {
   return (
     <>
       <Header />
-      <main className="pt-14 bg-bgBlue-200 h-screen text-white flex flex-col items-center">
-        <div className="bg-bgBlue-300 h-3/4 md:w-3/4 w-full xl:px-80 md:px-20 lg:px-36 shadow-xl">
+      <main className="pt-14 bg-bgBlue-200  min-h-screen text-white flex flex-col items-center">
+        <div className="bg-bgBlue-300 h-min md:w-3/4 w-full xl:px-80 md:px-20 lg:px-36 shadow-xl">
           <h1 className="text-center text-4xl font-medium pb-8 pt-8">
             My cart
           </h1>
           <ul className="flex flex-col justify-center">
             {cartItems.map((item) => (
               <li
-                className="grid grid-cols-5 gap-8 pb-2 pl-8 md:pl-0"
+                className="grid grid-cols-5 md:gap-8 pb-2 py-4 md:py2 pl-8 md:pl-0"
                 key={item.id}
               >
                 <p className="col-span-2">{item.name}</p>
@@ -64,7 +64,7 @@ export default function MyCart() {
           <div className="flex justify-center">
             <button
               role="button"
-              className="btn btn-outline btn-accent mt-8 rounded-full lg:text-lg text-base"
+              className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
             >
               Checkout
             </button>
