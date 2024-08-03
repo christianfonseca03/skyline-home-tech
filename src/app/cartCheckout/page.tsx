@@ -15,9 +15,7 @@ export default function CheckoutPage() {
         },
         body: JSON.stringify({ cartItems, cartPrice }),
       });
-      console.log(response, "o bode hahahah");
       const body = await response.json();
-      console.log(body, "body");
       window.open(body.url, "_self");
     } catch (error) {}
   };

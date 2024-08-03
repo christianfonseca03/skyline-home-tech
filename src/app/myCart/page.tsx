@@ -19,8 +19,7 @@ export default function MyCart() {
   const { databaseUser } = useDatabaseUser();
   const [message, setMessage] = useState(false);
   const handleMessageTrue = () => setMessage(true);
-  console.log(cartItems);
-  console.log(databaseUser, "user");
+  
   return (
     <>
       <Header />
