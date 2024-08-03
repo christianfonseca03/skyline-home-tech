@@ -84,7 +84,7 @@ export default function MyAccount() {
   return (
     <>
       <Header />
-      <main className="pt-14 bg-bgBlue-200 h-screen text-white flex flex-col items-center">
+      <main className="pt-14 bg-bgBlue-200 min-h-screen text-white flex flex-col items-center">
         {showSuccessAlert && (
           <div
             role="alert"
@@ -128,11 +128,11 @@ export default function MyAccount() {
           </div>
         )}
         {databaseUser ? (
-          <div className="bg-bgBlue-300 h-3/4 w-full md:w-3/4 xl:px-80 md:px-20 lg:px-36 shadow-xl">
+          <div className="bg-bgBlue-300 h-3/4 w-full md:w-4/5 xl:px-80 md:px-20 lg:px-36 shadow-xl flex flex-col justify-center items-center">
             <h1 className="text-center pt-10 text-xl">
               {databaseUser?.name} Account
             </h1>
-            <form className="pt-4" onSubmit={handleSubmitAddress}>
+            <form className="pt-4 flex" onSubmit={handleSubmitAddress}>
               <input
                 type="text"
                 placeholder={
@@ -150,7 +150,7 @@ export default function MyAccount() {
                 className="btn btn-outline btn-accent"
               />
             </form>
-            <form className="pt-4" onSubmit={handleSubmitPhoneNumber}>
+            <form className="pt-4 flex" onSubmit={handleSubmitPhoneNumber}>
               <input
                 type="number"
                 placeholder={

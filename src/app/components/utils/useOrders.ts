@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useDatabaseUser } from "./useDatabaseUser";
 
 interface OrderItem {
-  item: string;
+  name: string;
   quantity: number;
 }
 

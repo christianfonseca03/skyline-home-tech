@@ -1,3 +1,4 @@
+import React from "react";
 import { useOrders } from "./utils/useOrders";
 
 export default function OrdersByUser() {
@@ -24,9 +25,11 @@ export default function OrdersByUser() {
                 <tr key={order.id}>
                   <th>{order.id}</th>
                   <td>
-                    {order.items?.map(
-                      (item) => `${item.quantity}x ${item.item} `
-                    )}
+                    {order.items?.map((item, index) => (
+                      <React.Fragment key={index}>
+                        {item.quantity}x {item.name} <br />
+                      </React.Fragment>
+                    ))}
                   </td>
                   <td>${order.total_value}</td>
                   <td>{new Date(order.order_date).toLocaleDateString()}</td>

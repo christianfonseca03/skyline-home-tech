@@ -1,5 +1,4 @@
 import Stripe from "stripe";
-import { headers } from "next/headers";
 import { buffer } from "stream/consumers";
 
 const endpointSecret =
@@ -33,6 +32,24 @@ export async function POST(req: any) {
             },
             data: {
               member: true,
+            },
+          });
+        } else if (
+          event.data.object.mode === "payment" &&
+          event.data.object.payment_status === "paid" &&
+          event.data.object.metadata
+        ) {
+          const clientId = event.data.object.metadata.client_id;
+          const price = event.data.object.metadata.fullPrice;
+          const items = event.data.object.metadata.items;
+          const parsedItems = JSON.parse(items);
+          await prisma.order.create({
+            data: {
+              client_id: Number(clientId),
+              order_date: new Date(),
+              total_value: Number(price),
+              items: parsedItems,
+              status: "Pending",
             },
           });
         }
