@@ -72,7 +72,7 @@ export default function Home() {
         <div className="text-[#D9D9D9] flex justify-center flex-col lg:flex-row items-center gap-4 pb-8">
           <div className="flex justify-center items-center">
             <MdOutlineEmail size={24} />
-            <span className="ml-2">contact@skylinehometechnologies.com</span>
+            <span className="ml-2">contact@skylinehometech.com</span>
           </div>
           <div className="flex justify-center items-center">
             <Phone />

@@ -151,6 +151,23 @@
         "description": [
           "Includes The Troubleshooting and Resolving of Client Issue on Any Home Theater Devices."
         ]
+      },
+      {
+        "id": 14,
+        "name": "Soundbar Mount",
+        "non_member_price": 99.99,
+        "member_price": 49.99,
+        "description": [
+          "Includes The Troubleshooting and Resolving of Client Issue on Any Home Theater Devices.",
+          "Includes Basic Set-Up and Updates."
+        ]
+      },
+      {
+        "id": 15,
+        "name": "Soundbar Setup",
+        "non_member_price": 79.99,
+        "member_price": 39.99,
+        "description": ["Includes Basic Set-Up and Update."]
       }
     ]
   },
@@ -163,7 +180,7 @@
     ],
     "products": [
       {
-        "id": 14,
+        "id": 15,
         "name": "Wifi and Network Setup",
         "non_member_price": 99.99,
         "member_price": 49.99,
@@ -174,7 +191,7 @@
         ]
       },
       {
-        "id": 15,
+        "id": 16,
         "name": "Wifi and Network Troubleshoot",
         "non_member_price": 129.99,
         "member_price": 0.0,
@@ -193,7 +210,7 @@
     ],
     "products": [
       {
-        "id": 16,
+        "id": 17,
         "name": "Basic Computer Setup",
         "non_member_price": 89.99,
         "member_price": 49.99,
@@ -204,7 +221,7 @@
         ]
       },
       {
-        "id": 17,
+        "id": 18,
         "name": "Software Install or Uninstall",
         "non_member_price": 29.99,
         "member_price": 0.0,
@@ -213,7 +230,7 @@
         ]
       },
       {
-        "id": 18,
+        "id": 19,
         "name": "OS Install or Reinstall",
         "non_member_price": 79.99,
         "member_price": 39.99,
@@ -223,7 +240,7 @@
         ]
       },
       {
-        "id": 19,
+        "id": 20,
         "name": "PC Troubleshoot",
         "non_member_price": 79.99,
         "member_price": 0.0,
@@ -232,7 +249,7 @@
         ]
       },
       {
-        "id": 20,
+        "id": 21,
         "name": "PC Teachout 1 hour",
         "non_member_price": 79.99,
         "member_price": 39.99,
@@ -241,7 +258,7 @@
         ]
       },
       {
-        "id": 21,
+        "id": 22,
         "name": "Data Back-Up or Transfer",
         "non_member_price": 129.99,
         "member_price": 59.99,
@@ -251,14 +268,14 @@
         ]
       },
       {
-        "id": 22,
+        "id": 23,
         "name": "Virus Removal",
         "non_member_price": 79.99,
         "member_price": 39.99,
         "description": ["Includes the Removal of All Viruses on Clients PC"]
       },
       {
-        "id": 23,
+        "id": 24,
         "name": "PC Tune-Up",
         "non_member_price": 59.99,
         "member_price": 0.0,
@@ -272,7 +289,7 @@
     "description": [""],
     "products": [
       {
-        "id": 24,
+        "id": 25,
         "name": "Mobile Device Setup",
         "non_member_price": 79.99,
         "member_price": 39.99,
@@ -282,7 +299,7 @@
         ]
       },
       {
-        "id": 25,
+        "id": 26,
         "name": "Mobile Device Troubleshoot",
         "non_member_price": 79.99,
         "member_price": 0.0,
@@ -298,7 +315,7 @@
     "description": [""],
     "products": [
       {
-        "id": 26,
+        "id": 27,
         "name": "Smart Thermostat Installation",
         "non_member_price": 99.99,
         "member_price": 49.99,
@@ -442,7 +459,8 @@
         "notes": "Does not include mount and any extra eccessories needed for install",
         "description": [
           "Includes the Basic Set-up Clients TV",
-          "Includes Updating TV to the Latest Software Update"
+          "Includes Updating TV to the Latest Software Update",
+          "Includes Mounting the TV in the Client-Specified Location"
         ]
       },
       {

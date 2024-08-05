@@ -169,12 +169,15 @@ export default function CategoryPage(props: CategoryProps) {
             Project in Doubt? Schedule a Consultation, We&apos;ll Deploy
             Advanced Tech for You!
           </p>
-          <button
-            role="button"
-            className="btn btn-outline btn-accent w-2/4 mt-8 rounded-full text-lg"
-          >
-            Consultation
-          </button>
+
+          <Link href={"https://forms.gle/UMdJH9qnnAPMEp6B6"} target="_blank">
+            <button
+              role="button"
+              className="btn btn-outline btn-accent mt-8 rounded-full text-lg"
+            >
+              Consultation
+            </button>
+          </Link>
         </div>
       </main>
     </>
