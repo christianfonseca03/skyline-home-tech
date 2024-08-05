@@ -6,7 +6,7 @@ export default function OrdersByUser() {
   if (isLoading) return <h1>Orders loading</h1>;
   if (error) return <div>Error: {error.message}</div>;
   return (
-    <section className="mt-10 w-screen md:w-auto">
+    <section className="mt-10 w-screen md:w-auto mb-4">
       <h1 className="text-center text-lg pb-4">My orders:</h1>
       <div className="overflow-x-auto">
         <table className="table">

@@ -5,6 +5,7 @@ export async function POST(
   const { prisma } = await import("@/lib/prisma");
   try {
     const { address } = await request.json();
+    console.log(address, "endereçooo");
 
     const user = await prisma.client.findUnique({
       where: {

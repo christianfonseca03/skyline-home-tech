@@ -8,9 +8,13 @@ import { useState } from "react";
 
 export default function MyAccount() {
   const { databaseUser, isLoading, error } = useDatabaseUser();
-  const [address, setAddress] = useState("");
+  const [street, setStreet] = useState("");
+  const [city, setCity] = useState("");
+  const [state, setState] = useState("");
+  const [zipCode, setZipCode] = useState("");
   const [cellphone, setCellphone] = useState("");
   const [message, setMessage] = useState("");
+  const [address, setAddress] = useState("");
   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
   const [showSuccessPhoneAlert, setShowSuccessPhoneAlert] = useState(false);
 
@@ -18,6 +22,7 @@ export default function MyAccount() {
     e.preventDefault();
 
     try {
+      console.log(address, "endereço de merda");
       const response = await fetch(
         `/api/updateAddress/${databaseUser?.clerk_user_id}`,
         {
@@ -32,6 +37,7 @@ export default function MyAccount() {
       if (response.ok) {
         setShowSuccessAlert(true);
         setTimeout(() => setShowSuccessAlert(false), 3500);
+        window.location.reload();
       } else {
         const errorData = await response.json();
         setMessage(errorData.error || "Erro ao atualizar usuário");
@@ -132,22 +138,59 @@ export default function MyAccount() {
             <h1 className="text-center pt-10 text-xl">
               {databaseUser?.name} Account
             </h1>
-            <form className="pt-4 flex" onSubmit={handleSubmitAddress}>
+            <form
+              className="grid grid-cols-2 gap-4 pt-4 md:w-full w-5/6"
+              onSubmit={handleSubmitAddress}
+            >
               <input
                 type="text"
-                placeholder={
-                  databaseUser.address
-                    ? `Addr: ${databaseUser.address}`
-                    : "Address"
-                }
+                placeholder="Street"
                 className="input input-ghost w-full max-w-xs mr-2"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
+                value={street}
+                onChange={(e) => setStreet(e.target.value)}
+                required
               />
               <input
+                type="text"
+                placeholder="City"
+                className="input input-ghost w-full max-w-xs mr-2"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                required
+              />
+              <input
+                type="text"
+                placeholder="State"
+                className="input input-ghost w-full max-w-xs mr-2"
+                value={state}
+                onChange={(e) => setState(e.target.value)}
+                required
+              />
+              <input
+                type="number"
+                placeholder="ZIP Code"
+                className="input input-ghost w-full max-w-xs mr-2"
+                value={zipCode}
+                onChange={(e) => setZipCode(e.target.value)}
+                required
+              />
+              {databaseUser.address ? (
+                <input
+                  type="number"
+                  placeholder={databaseUser.address}
+                  className="input  input-ghost text-sm col-span-2"
+                  readOnly
+                />
+              ) : (
+                <></>
+              )}
+              <input
+                onClick={() =>
+                  setAddress(`${street}, ${city}, ${state}, ${zipCode}`)
+                }
                 type="submit"
                 value="Submit"
-                className="btn btn-outline btn-accent"
+                className="btn btn-outline btn-accent col-span-2"
               />
             </form>
             <form className="pt-4 flex" onSubmit={handleSubmitPhoneNumber}>
