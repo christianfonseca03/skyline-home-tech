@@ -65,9 +65,28 @@ export default function Home() {
       </main>
       <footer className="w-full pt-16 bg-bgBlue-300 flex flex-col items-center justify-center">
         <div className="text-[#D9D9D9] flex justify-center items-center gap-6 pb-8">
-          <FaTiktok size={24} />
-          <FaInstagram size={24} />
-          <FaFacebook size={24} />
+          <Link
+            href={"https://www.tiktok.com/@skylinehometech?_t=8od0rORlq3T&_r=1"}
+            target="_blank"
+          >
+            <FaTiktok size={24} />
+          </Link>
+          <Link
+            href={
+              "https://www.instagram.com/skylinehometech?igsh=azN3emVvY2dvczVz&utm_source=qr"
+            }
+            target="_blank"
+          >
+            <FaInstagram size={24} />
+          </Link>
+          <Link
+            href={
+              "https://www.facebook.com/profile.php?id=61563977696607&mibextid=LQQJ4d"
+            }
+            target="_blank"
+          >
+            <FaFacebook size={24} />
+          </Link>
         </div>
         <div className="text-[#D9D9D9] flex justify-center flex-col lg:flex-row items-center gap-4 pb-8">
           <div className="flex justify-center items-center">
