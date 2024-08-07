@@ -2,10 +2,9 @@ import Link from "next/link";
 import Header from "./components/Header";
 import TopServices from "./components/TopServices";
 import Footer from "./components/Footer";
+import CutTheCord from "./components/CutTheCord";
 
 export default function Home() {
-  const message =
-    "THE JOB DOES NOT END TILL YOU'RE HAPPY - 100% SATISFACTION GUARANTEE";
   return (
     <>
       <Header />
@@ -42,18 +41,16 @@ export default function Home() {
             </button>
           </div>
         </section>
-        <div className="bg-[#637890] text-center text-3xl py-4 font-extralight">
-          {message}
-        </div>
+        <CutTheCord />
         <TopServices />
-        <div className="bg-[#D9D9D9] flex flex-col items-center justify-center mt-16">
+        <div className="bg-bgBlue-100 flex flex-col items-center justify-center mt-16 drop-shadow-xl">
           <button
             role="button"
             className="btn btn-outline btn-accent rounded-full text-lg my-4"
           >
             <Link href={"/login"}>Login</Link>
           </button>
-          <div className="bg-[#637890] w-full py-2 text-center">
+          <div className="bg-bgBlue-200 w-full py-2 text-center">
             <Link href={"/"} className="text-lg">
               Back to top
             </Link>
