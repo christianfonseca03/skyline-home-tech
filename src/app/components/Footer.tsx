@@ -46,6 +46,22 @@ export default function Footer() {
         <Image src={Utah} height={30} width={34} alt="Utah flag" />
         <span>Salt Lake Valley, Utah, USA</span>
       </div>
+      <div className="flex gap-2 py-2">
+        <Link
+          href={"/PrivacyPolicy.pdf"}
+          target="_blank"
+          className="text-white text-xs"
+        >
+          Privacy Policy
+        </Link>
+        <Link
+          href={"/TermsandServices.pdf"}
+          target="_blank"
+          className="text-white text-xs"
+        >
+          Terms and Conditions
+        </Link>
+      </div>
       <span className="text-white text-xs py-2">
         @ 2024 Skyline Home Technologies LLC. All rights reserved.
       </span>

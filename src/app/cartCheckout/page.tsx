@@ -3,10 +3,17 @@ import Link from "next/link";
 import Header from "../components/Header";
 import { useCart } from "../components/utils/useCart";
 import { useDatabaseUser } from "../components/utils/useDatabaseUser";
+import { useState } from "react";
 
 export default function CheckoutPage() {
   const { cartItems, cartPrice } = useCart();
   const { databaseUser } = useDatabaseUser();
+  const [terms, setTerms] = useState(false);
+
+  const handleSetTerms = () => {
+    setTerms(!terms);
+  };
+
   const handlePayment = async (id: number) => {
     try {
       const response = await fetch(`api/cartPayment/${id}`, {
@@ -49,14 +56,39 @@ export default function CheckoutPage() {
                   After the payment is done you will be redirected to the
                   scheduling page. Please do not close your window.
                 </span>
-
-                <button
-                  role="button"
-                  className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
-                  onClick={() => handlePayment(databaseUser.id)}
-                >
-                  Payment
-                </button>
+                <div className="form-control">
+                  <label className="cursor-pointer label pt-4">
+                    <span className="label-text text-white">
+                      I agree with the{" "}
+                      <Link href={"/TermsandServices.pdf"} target="_blank">
+                        <span className="hover:text-accent">
+                          terms and conditions
+                        </span>
+                      </Link>
+                    </span>
+                    <input
+                      type="checkbox"
+                      className="checkbox checkbox-accent"
+                      onClick={handleSetTerms}
+                    />
+                  </label>
+                </div>
+                {terms ? (
+                  <button
+                    role="button"
+                    className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
+                    onClick={() => handlePayment(databaseUser.id)}
+                  >
+                    Payment
+                  </button>
+                ) : (
+                  <button
+                    role="button"
+                    className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
+                  >
+                    Check terms
+                  </button>
+                )}
               </div>
             ) : (
               <></>
