@@ -2,7 +2,7 @@ export async function POST(
   request: Request,
   { params }: { params: { id: number } }
 ) {
-  const stripe = require("stripe")(process.env.STRIPE_SECRET_TEST_KEY);
+  const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
   const { cartItems, cartPrice }: { cartItems: any[]; cartPrice: number } =
     await request.json();
 

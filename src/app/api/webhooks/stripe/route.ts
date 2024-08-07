@@ -1,10 +1,7 @@
 import Stripe from "stripe";
 import { buffer } from "stream/consumers";
 
-const endpointSecret =
-  "whsec_c3ba29b30420f1a01d2470f830d4db045da2302fd94d9e71d6efeb7f30714635"!;
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_TEST_KEY!);
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 export async function POST(req: any) {
   const { prisma } = await import("@/lib/prisma");
@@ -14,7 +11,7 @@ export async function POST(req: any) {
   try {
     let event;
     try {
-      event = stripe.webhooks.constructEvent(rawBody, sig!, endpointSecret);
+      event = stripe.webhooks.constructEvent(rawBody, sig!, process.env.STRIPE_WEBHOOK_SECRET!);
     } catch (err: any) {
       return Response.json({ error: "Webhook Error" });
     }
