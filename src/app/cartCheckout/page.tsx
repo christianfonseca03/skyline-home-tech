@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import Header from "../components/Header";
 import { useCart } from "../components/utils/useCart";
 import { useDatabaseUser } from "../components/utils/useDatabaseUser";
@@ -41,14 +42,39 @@ export default function CheckoutPage() {
           </ul>
           <h2 className="pt-4 text-xl text-center">Total: ${cartPrice}</h2>
           <div className="flex justify-center">
-            {databaseUser ? (
-              <button
-                role="button"
-                className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
-                onClick={() => handlePayment(databaseUser.id)}
+            {databaseUser && cartPrice > 0 ? (
+              <div className="flex flex-col justify-center mt-8 px-8 md:px-0">
+                <span className="text-red-500 text-center">Warning:</span>
+                <span>
+                  After the payment is done you will be redirected to the
+                  scheduling page. Please do not close your window.
+                </span>
+
+                <button
+                  role="button"
+                  className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
+                  onClick={() => handlePayment(databaseUser.id)}
+                >
+                  Payment
+                </button>
+              </div>
+            ) : (
+              <></>
+            )}
+            {databaseUser && cartPrice === 0 && cartItems.length > 0 ? (
+              <Link
+                href={
+                  "https://calendly.com/skylinehometech/skylinehtappointment"
+                }
               >
-                Payment
-              </button>
+                {" "}
+                <button
+                  role="button"
+                  className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
+                >
+                  Schedule{" "}
+                </button>
+              </Link>
             ) : (
               <></>
             )}

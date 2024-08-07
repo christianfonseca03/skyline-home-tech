@@ -19,7 +19,7 @@ export async function POST(
     })
   );
   const session = await stripe.checkout.sessions.create({
-    success_url: "http://localhost:3000/myAccount",
+    success_url: "https://calendly.com/skylinehometech/skylinehtappointment",
     line_items: lineItems,
     mode: "payment",
     payment_method_types: ["card"],
