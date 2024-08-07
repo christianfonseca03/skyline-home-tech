@@ -34,4 +34,5 @@ model Order {
   total_value Float
   status      String   @default("Pendent")
   client      Client   @relation(fields: [client_id], references: [id])
+  agreedOnTerms  Boolean  @default(true)
 }
