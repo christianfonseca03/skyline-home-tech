@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Skyline Home Tech",
-  description: "",
+  description: "Unlimited In-Home Tech Services",
   icons: {
     icon: "./favicon.ico",
   },
