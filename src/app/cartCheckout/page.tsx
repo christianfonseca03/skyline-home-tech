@@ -94,19 +94,47 @@ export default function CheckoutPage() {
               <></>
             )}
             {databaseUser && cartPrice === 0 && cartItems.length > 0 ? (
-              <Link
-                href={
-                  "https://calendly.com/skylinehometech/skylinehtappointment"
-                }
-              >
-                {" "}
-                <button
-                  role="button"
-                  className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
-                >
-                  Schedule{" "}
-                </button>
-              </Link>
+              <div className="flex flex-col justify-center mt-8 px-8 md:px-0">
+                <div className="form-control">
+                  <label className="cursor-pointer label pt-4">
+                    <span className="label-text text-white">
+                      I agree with the{" "}
+                      <Link href={"/TermsandServices.pdf"} target="_blank">
+                        <span className="hover:text-accent pr-8">
+                          terms and conditions
+                        </span>
+                      </Link>
+                    </span>
+                    <input
+                      type="checkbox"
+                      className="checkbox checkbox-accent"
+                      onClick={handleSetTerms}
+                    />
+                  </label>
+                </div>
+                {terms ? (
+                  <Link
+                    href={
+                      "https://calendly.com/skylinehometech/skylinehtappointment"
+                    }
+                  >
+                    {" "}
+                    <button
+                      role="button"
+                      className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base w-full"
+                    >
+                      Schedule{" "}
+                    </button>
+                  </Link>
+                ) : (
+                  <button
+                    role="button"
+                    className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
+                  >
+                    Check terms
+                  </button>
+                )}
+              </div>
             ) : (
               <></>
             )}
