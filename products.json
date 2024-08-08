@@ -477,8 +477,8 @@
       {
         "id": 40,
         "name": "Advanced Wire Run",
-        "non_member_price": 149.99,
-        "member_price": 119.99,
+        "non_member_price": "149.99+",
+        "member_price": "20% Off",
         "notes": "Will Need Free Consultation before Install is Scheduled (price quote will be given during consultation)",
         "description": [
           "Includes the Concealment of Audio Wire/CAT6/Coax behind drywall or Wiring a Framed House (Pre-Drywall)"
