@@ -99,18 +99,6 @@
       },
       {
         "id": 9,
-        "name": "HT Basic Audio Setup",
-        "non_member_price": 129.99,
-        "member_price": 49.99,
-        "notes": "Soundbars only",
-        "description": [
-          "Includes Basic Setup and Updates of Basic Audio Devices if Applicable",
-          "Connectivity of HDMI or Other Audio Wires",
-          "Includes Basic Audio Calibration"
-        ]
-      },
-      {
-        "id": 10,
         "name": "HT Advanced Audio Setup",
         "non_member_price": 159.99,
         "member_price": 59.99,
@@ -121,7 +109,7 @@
         ]
       },
       {
-        "id": 11,
+        "id": 10,
         "name": "HT Amp Connect and Setup",
         "non_member_price": 79.99,
         "member_price": 39.99,
@@ -133,7 +121,7 @@
         ]
       },
       {
-        "id": 12,
+        "id": 11,
         "name": "Video Device Setup",
         "non_member_price": 79.99,
         "member_price": 39.99,
@@ -144,7 +132,7 @@
         ]
       },
       {
-        "id": 13,
+        "id": 12,
         "name": "HT Troubleshoot",
         "non_member_price": 129.99,
         "member_price": 0.0,
@@ -153,7 +141,7 @@
         ]
       },
       {
-        "id": 14,
+        "id": 13,
         "name": "Soundbar Mount",
         "non_member_price": 99.99,
         "member_price": 49.99,
@@ -163,7 +151,7 @@
         ]
       },
       {
-        "id": 15,
+        "id": 14,
         "name": "Soundbar Setup",
         "non_member_price": 79.99,
         "member_price": 39.99,
