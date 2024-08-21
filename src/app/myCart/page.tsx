@@ -19,7 +19,7 @@ export default function MyCart() {
   const { databaseUser } = useDatabaseUser();
   const [message, setMessage] = useState(false);
   const handleMessageTrue = () => setMessage(true);
-  
+
   return (
     <>
       <Header />
@@ -87,7 +87,7 @@ export default function MyCart() {
                   className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
                   onClick={handleMessageTrue}
                 >
-                  {message ? "Please login first" : "Checkout"}
+                  {message ? <Link href={"/login"}>Sign Up</Link> : "Checkout"}
                 </button>
               </>
             )}
