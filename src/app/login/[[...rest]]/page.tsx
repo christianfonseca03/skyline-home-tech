@@ -5,11 +5,7 @@ export default function loginPage() {
     <main className="bg-bgBlue-300 h-screen w-screen flex justify-center items-center">
       <SignIn
         fallbackRedirectUrl={"/"}
-        appearance={{
-          elements: {
-            footer: "hidden",
-          },
-        }}
+        
       />
     </main>
   );
