@@ -26,7 +26,7 @@ export default function MyCart() {
       <main className="pt-14 bg-bgBlue-200  min-h-screen text-white flex flex-col items-center">
         <div className="bg-bgBlue-300 h-min md:w-3/4 w-full xl:px-80 md:px-20 lg:px-36 shadow-xl">
           <h1 className="text-center text-4xl font-medium pb-8 pt-8">
-            My cart
+            MY CART
           </h1>
           <ul className="flex flex-col justify-center">
             {cartItems.map((item) => (
