@@ -15,24 +15,25 @@ generator client {
 }
 
 model Client {
-  id            Int      @id @default(autoincrement())
+  id            Int       @id @default(autoincrement())
   name          String
-  email         String   @unique
+  email         String    @unique
   cellphone     String?
   address       String?
-  member        Boolean  @default(false)
-  register_date DateTime @default(now())
-  clerk_user_id String   @unique
+  member        Boolean   @default(false)
+  became_member DateTime?
+  register_date DateTime  @default(now())
+  clerk_user_id String    @unique
   orders        Order[]
 }
 
 model Order {
-  id          Int      @id @default(autoincrement())
-  client_id   Int
-  items       Json     @default("[]")
-  order_date  DateTime @default(now())
-  total_value Float
-  status      String   @default("Pendent")
-  client      Client   @relation(fields: [client_id], references: [id])
-  agreedOnTerms  Boolean  @default(true)
+  id            Int      @id @default(autoincrement())
+  client_id     Int
+  items         Json     @default("[]")
+  order_date    DateTime @default(now())
+  total_value   Float
+  status        String   @default("Pendent")
+  client        Client   @relation(fields: [client_id], references: [id])
+  agreedOnTerms Boolean  @default(true)
 }
