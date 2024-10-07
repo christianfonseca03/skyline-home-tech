@@ -7,7 +7,7 @@ export async function POST(
     success_url: "https://www.skylinehometech.com/membership",
     line_items: [
       {
-        price: "price_1Q7MPKRtu34R8IRXfbJYPwPj",
+        price: "price_1PicaWRtu34R8IRXIFB947ys",
         quantity: 1,
       },
     ],
