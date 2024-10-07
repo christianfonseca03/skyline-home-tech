@@ -4,10 +4,10 @@ export async function POST(
 ) {
   const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
   const session = await stripe.checkout.sessions.create({
-    success_url: "http://localhost:3000/membership",
+    success_url: "https://www.skylinehometech.com/membership",
     line_items: [
       {
-        price: "price_1PicaWRtu34R8IRXIFB947ys",
+        price: "price_1Q7MPKRtu34R8IRXfbJYPwPj",
         quantity: 1,
       },
     ],
