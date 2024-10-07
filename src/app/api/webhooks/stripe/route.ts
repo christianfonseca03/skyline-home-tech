@@ -11,7 +11,11 @@ export async function POST(req: any) {
   try {
     let event;
     try {
-      event = stripe.webhooks.constructEvent(rawBody, sig!, process.env.STRIPE_WEBHOOK_SECRET!);
+      event = stripe.webhooks.constructEvent(
+        rawBody,
+        sig!,
+        process.env.STRIPE_WEBHOOK_SECRET!
+      );
     } catch (err: any) {
       return Response.json({ error: "Webhook Error" });
     }
@@ -29,6 +33,7 @@ export async function POST(req: any) {
             },
             data: {
               member: true,
+              became_member: new Date(),
             },
           });
         } else if (
