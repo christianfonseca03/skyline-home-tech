@@ -391,7 +391,7 @@
         "id": 34,
         "name": "Home Security Troubleshoot",
         "non_member_price": 129.99,
-        "member_price": 59.99,
+        "member_price": 0.0,
         "description": [
           "Includes the Troubleshooting and Resolving of Clients Home Security Device Issues."
         ]
@@ -509,14 +509,6 @@
           "Includes Teachout on How to use the Cameras and App"
         ],
         "consultation": true
-      },
-      {
-        "id": 44,
-        "name": "Test product",
-        "non_member_price": 1.0,
-        "member_price": 1.0,
-        "notes": "Test product",
-        "description": ["TEST"]
       }
     ]
   }
