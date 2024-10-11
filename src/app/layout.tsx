@@ -4,6 +4,7 @@ import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { CartProvider } from "./components/utils/useCart";
 import QueryProvider from "./components/utils/QueryProvider";
+import AnalyticsProvider from "./components/utils/AnalyticsProvider";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -25,7 +26,10 @@ export default function RootLayout({
       <ClerkProvider>
         <html lang="en">
           <body className={inter.className}>
-            <QueryProvider>{children}</QueryProvider>
+            <QueryProvider>
+              <AnalyticsProvider />
+              {children}
+            </QueryProvider>
           </body>
         </html>
       </ClerkProvider>
