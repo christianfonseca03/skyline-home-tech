@@ -23,6 +23,9 @@ export async function POST(
     line_items: lineItems,
     mode: "payment",
     payment_method_types: ["card"],
+    consent_collection: {
+      promotions: "auto",
+    },
     metadata: {
       client_id: params.id,
       items: JSON.stringify(cartItems),
