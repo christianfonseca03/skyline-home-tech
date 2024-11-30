@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import TopServices from "./components/TopServices";
 import Footer from "./components/Footer";
 import CutTheCord from "./components/CutTheCord";
+import SearchBar from "./components/SearchBar";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
               <span className="text-accent">efficiency</span> in each <br />{" "}
               service.
             </h2>
+            <SearchBar />
           </div>
           <div className="flex flex-col justify-center items-center border-4 rounded-3xl border-accent shadow-2xl shadow-gray-500 px-6 py-24">
             <h2 className="text-3xl font-semibold mb-8 text-center">
