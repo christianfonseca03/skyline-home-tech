@@ -12,7 +12,7 @@ export async function POST(
       },
     });
 
-    if (!user) {
+    if (!user || !user.clerk_user_id) {
       return new Response(JSON.stringify({ error: "Usuário não encontrado" }), {
         status: 404,
         headers: { "Content-Type": "application/json" },
