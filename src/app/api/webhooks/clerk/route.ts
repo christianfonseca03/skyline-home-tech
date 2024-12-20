@@ -23,26 +23,35 @@ export async function POST(request: Request) {
   const { prisma } = await import("@/lib/prisma");
 
   if (type === "user.created") {
+    const email = data.email_addresses[0].email_address;
+    const clerkUserId = data.id;
+
     try {
-      await prisma.client.upsert({
-        where: { email: data.email_addresses[0].email_address },
-        update: {
-          clerk_user_id: data.id,
-        },
-        create: {
-          clerk_user_id: data.id,
-          name: `${data.first_name} ${data.last_name}`,
-          email: data.email_addresses[0].email_address,
-          cellphone: data.phone_numbers[0]?.phone_number,
-        },
+      const existingClient = await prisma.client.findUnique({
+        where: { email },
       });
-      return Response.json({
-        message: "User successfully created or updated.",
-      });
+
+      if (existingClient) {
+        await prisma.client.update({
+          where: { email },
+          data: { clerk_user_id: clerkUserId },
+        });
+        return Response.json({ message: "User updated successfully." });
+      } else {
+        await prisma.client.create({
+          data: {
+            clerk_user_id: clerkUserId,
+            name: `${data.first_name} ${data.last_name}`,
+            email: data.email_addresses[0].email_address,
+            cellphone: data.phone_numbers[0]?.phone_number,
+          },
+        });
+        return Response.json({ message: "User created successfully." });
+      }
     } catch (err) {
-      console.error("Error in user creation/updating:", err);
+      console.error("Error handling user.created event:", err);
       return Response.json(
-        { message: "User creation/updating failed." },
+        { message: "User creation/update failed." },
         { status: 500 }
       );
     }
