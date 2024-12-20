@@ -24,18 +24,29 @@ export async function POST(request: Request) {
 
   if (type === "user.created") {
     try {
-      await prisma.client.create({
-        data: {
+      await prisma.client.upsert({
+        where: { email: data.email_addresses[0].email_address },
+        update: {
+          clerk_user_id: data.id,
+        },
+        create: {
           clerk_user_id: data.id,
           name: `${data.first_name} ${data.last_name}`,
           email: data.email_addresses[0].email_address,
           cellphone: data.phone_numbers[0]?.phone_number,
         },
       });
+      return Response.json({
+        message: "User successfully created or updated.",
+      });
     } catch (err) {
-      return Response.json({ message: "User creation failed." });
+      console.error("Error in user creation/updating:", err);
+      return Response.json(
+        { message: "User creation/updating failed." },
+        { status: 500 }
+      );
     }
   }
 
-  return Response.json({ message: "User sucessfully created." });
+  return Response.json({ message: "Event type not handled." });
 }

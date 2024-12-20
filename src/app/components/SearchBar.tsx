@@ -1,15 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import services from "../../../products.json";
-import { Categories } from "../types/categoriesType";
 
 export default function SearchBar() {
   const [input, setInput] = useState("");
-  const categories: Categories = services;
+  const router = useRouter();
 
-  const filteredProducts = Object.values(categories)
-    .flatMap((category) => category.products)
+  const handleSelect = (product: any, categorySlug: string) => {
+    router.push(`/${categorySlug}#product-${product.id}`);
+    console.log(product.id, "o id ta aqui")
+  };
+
+  const filteredProducts = Object.entries(services)
+    .flatMap(([slug, category]) =>
+      category.products.map((product) => ({ ...product, categorySlug: slug }))
+    )
     .filter((product) =>
       product.name.toLowerCase().includes(input.toLowerCase())
     );
@@ -19,7 +26,7 @@ export default function SearchBar() {
       <div className="relative w-3/5">
         <input
           type="search"
-          placeholder="Search products"
+          placeholder="Search service"
           className="w-full rounded p-1 pl-2 border-2 border-accent bg-bgBlue-300"
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -30,7 +37,7 @@ export default function SearchBar() {
               <li
                 key={product.id}
                 className="px-4 py-2 cursor-pointer hover:bg-bgBlue-200"
-                onClick={() => alert(`selected: ${product.name}`)} // Substitua com redirecionamento, se necessário
+                onClick={() => handleSelect(product, product.categorySlug)}
               >
                 {product.name}
               </li>
@@ -38,7 +45,7 @@ export default function SearchBar() {
           </ul>
         )}
         {input && filteredProducts.length === 0 && (
-          <p className="mt-2 text-sm text-gray-500">No products found.</p>
+          <p className="mt-2 text-sm text-gray-500">No service found.</p>
         )}
       </div>
     </div>

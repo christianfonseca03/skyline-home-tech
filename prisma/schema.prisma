@@ -23,7 +23,7 @@ model Client {
   member        Boolean   @default(false)
   became_member DateTime?
   register_date DateTime  @default(now())
-  clerk_user_id String    @unique
+  clerk_user_id String?    @unique
   orders        Order[]
 }
 
