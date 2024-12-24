@@ -1,0 +1,40 @@
+export async function POST(
+  request: Request,
+  { params }: { params: { id: string } }
+) {
+  const { prisma } = await import("@/lib/prisma");
+
+  try {
+    const { name, email, phone } = await request.json();
+    console.log(name, email, phone, "dados do novo usuário");
+
+    if (!name || !email || !phone) {
+      return new Response(
+        JSON.stringify({ error: "Name, email, and phone are required" }),
+        {
+          status: 400,
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+    }
+    const newUser = await prisma.client.create({
+      data: {
+        name,
+        email,
+        cellphone: phone,
+      },
+    });
+
+    return new Response(JSON.stringify(newUser), {
+      status: 201,
+      headers: { "Content-Type": "application/json" },
+    });
+  } catch (error) {
+    console.error("Erro ao criar usuário:", error);
+
+    return new Response(JSON.stringify({ error: "Erro ao criar usuário" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+}

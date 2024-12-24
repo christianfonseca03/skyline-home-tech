@@ -3,8 +3,10 @@ import { useCheckSession } from "./utils/useCheckSession";
 import Link from "next/link";
 import { useClerk } from "@clerk/nextjs";
 import { useEffect, useState } from "react";
+import { useDatabaseUser } from "./utils/useDatabaseUser";
 
 export default function ProfileIcon() {
+  const { databaseUser } = useDatabaseUser();
   const sessionExists = useCheckSession();
   const { signOut } = useClerk();
   const [logoutCompleted, setLogoutCompleted] = useState(false);
@@ -40,8 +42,11 @@ export default function ProfileIcon() {
           className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-bgBlue-300 rounded-box w-52"
         >
           <li>
-            <Link href={"/myAccount"} className="justify-between">
-              My account
+            <Link
+              href={databaseUser?.isAdmin ? "/adminPage" : "/myAccount"}
+              className="justify-between"
+            >
+              {databaseUser?.isAdmin ? "Admin" : "My Account"}
             </Link>
           </li>
           <li>

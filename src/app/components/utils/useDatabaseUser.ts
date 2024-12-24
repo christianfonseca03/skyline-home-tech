@@ -9,6 +9,7 @@ interface DatabaseUser {
   member: boolean;
   email: string;
   clerk_user_id: string;
+  isAdmin: boolean;
 }
 
 const fetchDatabaseUser = async (userId: string): Promise<DatabaseUser> => {
