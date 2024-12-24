@@ -3,6 +3,8 @@ export async function POST(
   { params }: { params: { id: string } }
 ) {
   const { prisma } = await import("@/lib/prisma");
+  const memberExpireDate = new Date();
+  memberExpireDate.setMonth(memberExpireDate.getMonth() + 6);
 
   try {
     const { name, email, phone } = await request.json();
@@ -22,6 +24,8 @@ export async function POST(
         name,
         email,
         cellphone: phone,
+        became_member: new Date(),
+        member_expire_date: memberExpireDate,
       },
     });
 
