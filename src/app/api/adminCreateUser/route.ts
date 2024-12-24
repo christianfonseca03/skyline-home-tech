@@ -25,7 +25,7 @@ export async function POST(
         email,
         cellphone: phone,
         became_member: new Date(),
-       
+        member_expire_date: memberExpireDate,
       },
     });
 
