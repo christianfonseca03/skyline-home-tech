@@ -20,6 +20,8 @@ model Client {
   became_member      DateTime?
   isAdmin            Boolean?  @default(false)
   member_expire_date DateTime? @db.Timestamp(6)
+  promotion          Boolean?  @default(false)
+  xfinityTV          Boolean?  @default(false)
   orders             Order[]
 }
 
