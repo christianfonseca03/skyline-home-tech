@@ -7,7 +7,7 @@ export async function POST(
   memberExpireDate.setMonth(memberExpireDate.getMonth() + 6);
 
   try {
-    const { name, email, phone, hasXfinity, allowContact } =
+    const { name, email, phone, hasXfinity, allowContact, address } =
       await request.json();
     console.log(
       name,
@@ -15,6 +15,7 @@ export async function POST(
       phone,
       hasXfinity,
       allowContact,
+      address,
       "dados do novo usuário"
     );
 
@@ -31,7 +32,9 @@ export async function POST(
       data: {
         name,
         email,
+        address: address,
         cellphone: phone,
+        member: true,
         promotion: allowContact,
         xfinityTV: hasXfinity,
         became_member: new Date(),

@@ -7,6 +7,7 @@ import { useDatabaseUser } from "../components/utils/useDatabaseUser";
 export default function AdminPage() {
   const { databaseUser } = useDatabaseUser();
   const [name, setName] = useState("");
+  const [address, setAddress] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
@@ -29,7 +30,7 @@ export default function AdminPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ name, email, phone, hasXfinity, allowContact }),
+        body: JSON.stringify({ name, email, phone, hasXfinity, allowContact, address }),
       });
 
       if (response.ok) {
@@ -85,6 +86,14 @@ export default function AdminPage() {
               className="input input-ghost w-full max-w-xs mr-2"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
+              required
+            />
+            <input
+              type="text"
+              placeholder="Address"
+              className="input input-ghost w-full max-w-xs mr-2"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
               required
             />
             <div className="form-control row-start-3 w-full col-span-2">
