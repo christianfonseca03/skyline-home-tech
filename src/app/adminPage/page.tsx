@@ -54,7 +54,7 @@ export default function AdminPage() {
       <main className="pt-14 bg-bgBlue-200 min-h-screen text-white flex flex-col items-center">
         <div className="bg-bgBlue-300 h-3/4 w-full md:w-4/5 xl:px-80 md:px-20 lg:px-36 shadow-xl flex flex-col justify-center items-center">
           <h1 className="text-center pt-10 text-xl">
-            6 Month Membership Sign Up
+            3 Month Membership Sign Up
           </h1>
           {showSuccessAlert && (
             <p className="text-green-500">User created successfully!</p>
