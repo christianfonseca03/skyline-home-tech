@@ -4,7 +4,7 @@ export async function POST(
 ) {
   const { prisma } = await import("@/lib/prisma");
   const memberExpireDate = new Date();
-  memberExpireDate.setMonth(memberExpireDate.getMonth() + 6);
+  memberExpireDate.setMonth(memberExpireDate.getMonth() + 3);
 
   try {
     const { name, email, phone, hasXfinity, allowContact, address } =
