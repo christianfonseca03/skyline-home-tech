@@ -8,11 +8,16 @@ import { useOrders } from "../components/utils/useOrders";
 export default function Appointment() {
   const { userOrders } = useOrders();
 
-  const orderWithMaxId = userOrders?.reduce((maxOrder, currentOrder) => {
-    return currentOrder.id > maxOrder.id ? currentOrder : maxOrder;
-  }, userOrders[0]);
-
-  const orderDuration = orderWithMaxId ? orderWithMaxId.duration : 0;
+  let biggestId = 0;
+  if (userOrders && Array.isArray(userOrders)) {
+    for (const order of userOrders) {
+      if (order.id > biggestId) {
+        biggestId = order.id;
+      }
+    }
+  }
+  const newestOrder = userOrders?.find((order) => order.id === biggestId);
+  const orderDuration = newestOrder?.duration
 
   useEffect(() => {
     (async function () {
