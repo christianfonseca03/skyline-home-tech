@@ -44,6 +44,7 @@ export async function POST(req: any) {
           const clientId = event.data.object.metadata.client_id;
           const price = event.data.object.metadata.fullPrice;
           const items = event.data.object.metadata.items;
+          const duration = event.data.object.metadata.duration;
           const parsedItems = JSON.parse(items);
           await prisma.order.create({
             data: {
@@ -52,6 +53,7 @@ export async function POST(req: any) {
               total_value: Number(price),
               items: parsedItems,
               status: "Pending",
+              ...(duration ? { duration: Number(duration) } : {}),
             },
           });
         }

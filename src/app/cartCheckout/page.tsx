@@ -6,7 +6,7 @@ import { useDatabaseUser } from "../components/utils/useDatabaseUser";
 import { useState } from "react";
 
 export default function CheckoutPage() {
-  const { cartItems, cartPrice } = useCart();
+  const { cartItems, cartPrice, cartDuration } = useCart();
   const { databaseUser } = useDatabaseUser();
   const [terms, setTerms] = useState(false);
 
@@ -21,7 +21,7 @@ export default function CheckoutPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ cartItems, cartPrice }),
+        body: JSON.stringify({ cartItems, cartPrice, cartDuration }),
       });
       const body = await response.json();
       window.open(body.url, "_self");

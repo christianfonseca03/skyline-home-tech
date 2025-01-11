@@ -3,7 +3,7 @@ export async function POST(
   { params }: { params: { id: number } }
 ) {
   const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
-  const { cartItems, cartPrice }: { cartItems: any[]; cartPrice: number } =
+  const { cartItems, cartPrice, cartDuration }: { cartItems: any[]; cartPrice: number, cartDuration: number } =
     await request.json();
 
   const lineItems = cartItems.map(
@@ -30,6 +30,7 @@ export async function POST(
       client_id: params.id,
       items: JSON.stringify(cartItems),
       fullPrice: cartPrice,
+      duration: cartDuration
     },
   });
   return new Response(JSON.stringify(session));
