@@ -548,7 +548,7 @@
         "name": "Test",
         "non_member_price": "0.5",
         "member_price": "0.5",
-        "duration": 0
+        "duration": 2
       }
     ]
   }

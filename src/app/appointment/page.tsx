@@ -3,14 +3,21 @@
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { useEffect } from "react";
 import Header from "../components/Header";
-import { useCart } from "../components/utils/useCart";
+import { useOrders } from "../components/utils/useOrders";
 
 export default function Appointment() {
-  const { cartDuration } = useCart();
+  const { userOrders } = useOrders();
+
+  const orderWithMaxId = userOrders?.reduce((maxOrder, currentOrder) => {
+    return currentOrder.id > maxOrder.id ? currentOrder : maxOrder;
+  }, userOrders[0]);
+
+  const orderDuration = orderWithMaxId ? orderWithMaxId.duration : 0;
+
   useEffect(() => {
     (async function () {
       const cal = await getCalApi({
-        namespace: `${cartDuration} Hour Appointment`,
+        namespace: `${orderDuration} Hour Appointment`,
       });
       cal("ui", {
         cssVarsPerTheme: {
@@ -28,8 +35,8 @@ export default function Appointment() {
       <Header />
       <h1 className="my-4 text-lg">Set Up Appointment Date</h1>
       <Cal
-        namespace={`${cartDuration} Hour Appointment`}
-        calLink={`skyline-home-tech/${cartDuration}-hour-appointment`}
+        namespace={`${orderDuration} Hour Appointment`}
+        calLink={`skyline-home-tech/${orderDuration}-hour-appointment`}
         style={{ width: "100%", height: "100%", overflow: "scroll" }}
         config={{ layout: "month_view", className: "cal" }}
       />
