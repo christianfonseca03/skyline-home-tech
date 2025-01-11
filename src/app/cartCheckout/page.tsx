@@ -115,7 +115,7 @@ export default function CheckoutPage() {
                 {terms ? (
                   <Link
                     href={
-                      "https://calendly.com/skylinehometech/skylinehtappointment"
+                      "https://www.skylinehometech.com/appointment"
                     }
                   >
                     {" "}

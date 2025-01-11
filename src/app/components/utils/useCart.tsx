@@ -13,6 +13,7 @@ type CartItem = {
   name: string;
   price: number | string;
   quantity: number;
+  duration: number;
 };
 
 const CART_STORAGE_KEY = "@skyline_cart_items";
@@ -20,6 +21,7 @@ const CART_STORAGE_KEY = "@skyline_cart_items";
 type CartContextType = {
   cartItems: CartItem[];
   cartPrice: number;
+  cartDuration: number;
   addCartItem: (newItem: Omit<CartItem, "quantity">) => void;
   increaseCartItem: (id: number) => void;
   decreaseCartItem: (id: number) => void;
@@ -31,6 +33,7 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [cartPrice, setCartPrice] = useState(0);
+  const [cartDuration, setCartDuration] = useState(0);
 
   useEffect(() => {
     const localStorageItems = window.localStorage.getItem(CART_STORAGE_KEY);
@@ -54,6 +57,26 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     };
 
     calculateCartPrice();
+  }, [cartItems]);
+
+  useEffect(() => {
+    const calculateTotalDuration = () => {
+      if (!cartItems || cartItems.length === 0) {
+        setCartDuration(0);
+        return;
+      }
+
+      const total = cartItems.reduce((sum, item) => {
+        const duration = item.duration ? Math.ceil(item.duration) : 0;
+        const itemTotalDuration = duration * item.quantity;
+        return sum + itemTotalDuration;
+      }, 0);
+
+      console.log("Calculated cart duration:", total);
+      setCartDuration(total);
+    };
+
+    calculateTotalDuration();
   }, [cartItems]);
 
   const addCartItem = (newItem: Omit<CartItem, "quantity">) => {
@@ -102,6 +125,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         increaseCartItem,
         decreaseCartItem,
         removeCartItem,
+        cartDuration,
       }}
     >
       {children}

@@ -148,6 +148,7 @@ export default function CategoryPage({ params }: CategoryProps) {
                           addCartItem({
                             id: product.id,
                             name: product.name,
+                            duration: product.duration,
                             price: databaseUser?.member
                               ? product.member_price
                               : product.non_member_price,

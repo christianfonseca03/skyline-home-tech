@@ -15,7 +15,8 @@
           "Includes up to 4 Devices to be Connected to TV",
           "Includes Mounting the TV in the Client-Specified Location",
           "Will need Advanced Mount Service when Mounting to Brick or Tile."
-        ]
+        ],
+        "duration": 1.5
       },
       {
         "id": 2,
@@ -28,7 +29,8 @@
           "Includes up to 4 Devices to be Connected to TV",
           "Includes Mounting the TV in the Client-Specified Location",
           "Will need Advanced Mount Service when Mounting to Brick or Tile."
-        ]
+        ],
+        "duration": 1.5
       },
       {
         "id": 3,
@@ -41,7 +43,8 @@
           "Includes up to 4 Devices to be Connected to TV",
           "Includes Mounting the TV in the Client-Specified Location",
           "Will need Advanced Mount Service when Mounting to Brick or Tile."
-        ]
+        ],
+        "duration": 1.5
       },
       {
         "id": 4,
@@ -51,7 +54,8 @@
         "notes": "Additional 19.99 charge if needing to dismount/remount TV.",
         "description": [
           "Includes the Running of up to 4 Low Voltage Cords (HDMI, Coax, Etc.) Behind Drywall."
-        ]
+        ],
+        "duration": 1.5
       },
       {
         "id": 5,
@@ -61,7 +65,8 @@
         "description": [
           "Includes Installing and Routing of In-Wall Rated Power Cable to the Client-Specified Location."
         ],
-        "notes": "Additional 19.99 charge if needing to dismount/remount TV. In-wall power kit not included."
+        "notes": "Additional 19.99 charge if needing to dismount/remount TV. In-wall power kit not included.",
+        "duration": 2
       },
       {
         "id": 6,
@@ -71,7 +76,8 @@
         "description": [
           "Includes Basic Install of TV",
           "Includes Updates and Set-Up of TV"
-        ]
+        ],
+        "duration": 1
       },
       {
         "id": 7,
@@ -82,7 +88,8 @@
           "Includes Fitting Projector Image to Screen",
           "Includes Updating Software (if applicable)",
           "Includes Connecting up to 4 Devices to Projector."
-        ]
+        ],
+        "duration": 1
       },
       {
         "id": 8,
@@ -95,7 +102,8 @@
           "Includes Updating Software (if applicable)",
           "Includes Connecting up to 4 devices to Projector",
           "Includes Mounting of Projector to Client-Specified Location."
-        ]
+        ],
+        "duration": 2
       },
       {
         "id": 9,
@@ -106,7 +114,8 @@
           "Includes Basic Setup and Updates if Applicable",
           "Connect HDMI or Other Audio Wires into Amp/Tv",
           "Includes Basic Audio Calibration"
-        ]
+        ],
+        "duration": 2
       },
       {
         "id": 10,
@@ -118,7 +127,8 @@
           "Includes Connecting Existing Soundbar/Audio Devices or Cables",
           "Includes Connecting up to 4 Video Devices",
           "Includes Audio Calibration"
-        ]
+        ],
+        "duration": 2
       },
       {
         "id": 11,
@@ -129,7 +139,8 @@
           "Includes Connecting up to 2 Devices to Amp/TV",
           "Includes Basic Setup and Calibration",
           "Includes the Installation of 4 Client-Requested Apps to Device."
-        ]
+        ],
+        "duration": 1
       },
       {
         "id": 12,
@@ -138,7 +149,8 @@
         "member_price": 0.0,
         "description": [
           "Includes The Troubleshooting and Resolving of Client Issue on Any Home Theater Devices."
-        ]
+        ],
+        "duration": 2
       },
       {
         "id": 13,
@@ -148,14 +160,16 @@
         "description": [
           "Includes The Troubleshooting and Resolving of Client Issue on Any Home Theater Devices.",
           "Includes Basic Set-Up and Updates."
-        ]
+        ],
+        "duration": 1.5
       },
       {
         "id": 14,
         "name": "Soundbar Setup",
         "non_member_price": 79.99,
         "member_price": 39.99,
-        "description": ["Includes Basic Set-Up and Update."]
+        "description": ["Includes Basic Set-Up and Update."],
+        "duration": 1
       }
     ]
   },
@@ -176,7 +190,8 @@
         "description": [
           "Includes the Setup and Configuration of Clients Wi-Fi and Network",
           "Includes up to 4 Devices to be Connected to the Network"
-        ]
+        ],
+        "duration": 1.5
       },
       {
         "id": 16,
@@ -185,7 +200,8 @@
         "member_price": 0.0,
         "description": [
           "Includes the Troubleshooting and Resolving of Clients Wi-fi and Networking Issues"
-        ]
+        ],
+        "duration": 2
       }
     ]
   },
@@ -206,7 +222,8 @@
           "Includes  the Setup of Clients New Computer",
           "Includes Updated the PCs Software to the Latest Update",
           "Includes Installing of up to 4 Client-Specified Software"
-        ]
+        ],
+        "duration": 1.5
       },
       {
         "id": 18,
@@ -215,7 +232,8 @@
         "member_price": 0.0,
         "description": [
           "Includes Installing or Uninstall of up to 4 Client-Specified Software"
-        ]
+        ],
+        "duration": 1
       },
       {
         "id": 19,
@@ -225,7 +243,8 @@
         "description": [
           "Includes Installation or Reinstallation of Operating System to Clients Computer",
           "Includes updated Computer to the Latest Update"
-        ]
+        ],
+        "duration": 2
       },
       {
         "id": 20,
@@ -234,7 +253,8 @@
         "member_price": 0.0,
         "description": [
           "Includes the Troubleshooting and Resolving of Clients Computer Issues"
-        ]
+        ],
+        "duration": 2
       },
       {
         "id": 21,
@@ -243,7 +263,8 @@
         "member_price": 39.99,
         "description": [
           "Includes a 1 Hour Extensive One-on-One Teachout To Better Learn your Computer"
-        ]
+        ],
+        "duration": 1
       },
       {
         "id": 22,
@@ -253,21 +274,26 @@
         "description": [
           "Includes Backing Up User Data onto Client Provided Data Device",
           "Includes the Transfer of User Data from One Device to Another"
-        ]
+        ],
+        "duration": 3
       },
       {
         "id": 23,
         "name": "Virus Removal",
         "non_member_price": 79.99,
         "member_price": 39.99,
-        "description": ["Includes the Removal of All Viruses on Clients PC"]
+        "description": ["Includes the Removal of All Viruses on Clients PC"],
+        "duration": 1
       },
       {
         "id": 24,
         "name": "PC Tune-Up",
         "non_member_price": 59.99,
         "member_price": 0.0,
-        "description": ["Includes Optomizing Clients PC to Improve Performance"]
+        "description": [
+          "Includes Optomizing Clients PC to Improve Performance"
+        ],
+        "duration": 1
       }
     ]
   },
@@ -284,7 +310,8 @@
         "description": [
           "Includes the Setup of Clients New Mobile Device",
           "Includes the Installation of Lastest Update to Mobile Device"
-        ]
+        ],
+        "duration": 1
       },
       {
         "id": 26,
@@ -293,7 +320,8 @@
         "member_price": 0.0,
         "description": [
           "Includes the Troubleshooting and Resolving of Clients Mobile Device Issues"
-        ]
+        ],
+        "duration": 2
       }
     ]
   },
@@ -311,7 +339,8 @@
           "Includes the Installation of Smart Thermostat",
           "Includes updating Thermostat to Current Sofware Update",
           "Includes Teachout on How to use the Device and App"
-        ]
+        ],
+        "duration": 2
       },
       {
         "id": 28,
@@ -322,7 +351,8 @@
           "Includes the Setup of Smart HUB or Smart Speaker",
           "Includes Updating Smart HUB or Speaker to Current Software Update",
           "Includes Teachout on How to use the Device and App"
-        ]
+        ],
+        "duration": 1
       },
       {
         "id": 29,
@@ -333,7 +363,8 @@
           "Includes the Installation of up to 6 Smart Lights or 1 Smart Light Strip",
           "Includes Updating Smart Lights to Current Software Update",
           "Includes Teachout on How to use the Device and App"
-        ]
+        ],
+        "duration": 2
       },
       {
         "id": 30,
@@ -342,7 +373,8 @@
         "member_price": 0.0,
         "description": [
           "Includes the Troubleshooting and Resolving of Clients Smart Device Issues"
-        ]
+        ],
+        "duration": 2
       }
     ]
   },
@@ -363,18 +395,20 @@
           "Includes the Installation/Mounting of up 4 Wireless Cameras",
           "Includes updating Cameras to Current Software Update",
           "Includes Teachout on How to use the Cameras and App"
-        ]
+        ],
+        "duration": 4
       },
       {
         "id": 32,
         "name": "Alarm System Install and Setup",
-        "non_member_price": 99.99,
-        "member_price": 49.99,
+        "non_member_price": 149.99,
+        "member_price": 119.99,
         "description": [
           "Includes the Installation of Security System and Any Accessories Associated",
           "Includes Updating Devices to Current Software Update",
           "Includes Teachout on How to use the Security System and App"
-        ]
+        ],
+        "duration": 4
       },
       {
         "id": 33,
@@ -385,7 +419,8 @@
           "Includes Installation of Smart Lock",
           "Includes updating Smart Lock to Current Software Update",
           "Includes Teachout on How to use the Smart Lock and App"
-        ]
+        ],
+        "duration": 1.5
       },
       {
         "id": 34,
@@ -394,7 +429,8 @@
         "member_price": 0.0,
         "description": [
           "Includes the Troubleshooting and Resolving of Clients Home Security Device Issues."
-        ]
+        ],
+        "duration": 2
       }
     ]
   },
@@ -411,14 +447,16 @@
         "description": [
           "Includes Connecting Console to TV/Projector/Amp",
           "Includes Setting Up and Updating Console to Latest Update"
-        ]
+        ],
+        "duration": 1
       },
       {
         "id": 36,
         "name": "Media Console Build",
         "non_member_price": 129.99,
         "member_price": 59.99,
-        "description": ["Includes the Assembly of One Media Console"]
+        "description": ["Includes the Assembly of One Media Console"],
+        "duration": 4
       },
       {
         "id": 37,
@@ -430,7 +468,8 @@
           "Includes the Connecting Clients VR Device",
           "Includes Setting up and Updating VR Device to Latest Update",
           "Includes Calibration of VR Device"
-        ]
+        ],
+        "duration": 2
       }
     ]
   },
@@ -449,21 +488,11 @@
           "Includes the Basic Set-up Clients TV",
           "Includes Updating TV to the Latest Software Update",
           "Includes Mounting the TV in the Client-Specified Location"
-        ]
+        ],
+        "duration": 3
       },
       {
         "id": 39,
-        "name": "New PC Build",
-        "non_member_price": 199.99,
-        "member_price": 159.99,
-        "notes": "Does not include installation of OS Software",
-        "description": [
-          "Includes the Installation of Hardware in a New Computer",
-          "Includes Testing Fuctionality once install is done"
-        ]
-      },
-      {
-        "id": 40,
         "name": "Advanced Wire Run",
         "non_member_price": "149.99+",
         "member_price": "20% Off",
@@ -471,10 +500,11 @@
         "description": [
           "Includes the Concealment of Audio Wire/CAT6/Coax behind drywall or Wiring a Framed House (Pre-Drywall)"
         ],
-        "consultation": true
+        "consultation": true,
+        "duration": 6
       },
       {
-        "id": 41,
+        "id": 40,
         "name": "In-Ceiling Speaker Install",
         "non_member_price": 199.99,
         "member_price": 159.99,
@@ -483,10 +513,11 @@
           "Includes the Cutting Out and Install of 4 In-Ceiling Spears in Pre-Wired Locations",
           "Includes Connecting Speaker Wire to Amp",
           "Includes Audio Calibration"
-        ]
+        ],
+        "duration": 6
       },
       {
-        "id": 42,
+        "id": 41,
         "name": "Outdoor Audio Install",
         "non_member_price": 149.99,
         "member_price": 119.99,
@@ -495,10 +526,11 @@
           "Includes the Mounting or Setup of Outdoor Audio Equipment",
           "Includes Calibration and Connecting Speakers to Amp"
         ],
-        "consultation": true
+        "consultation": true,
+        "duration": 6
       },
       {
-        "id": 43,
+        "id": 42,
         "name": "Wired Camera Install",
         "non_member_price": "199.99+",
         "member_price": "20% Off",
@@ -508,7 +540,15 @@
           "Includes updating Cameras to Current Software Update",
           "Includes Teachout on How to use the Cameras and App"
         ],
-        "consultation": true
+        "consultation": true,
+        "duration": 6
+      },
+      {
+        "id": 43,
+        "name": "Test",
+        "non_member_price": "0.5",
+        "member_price": "0.5",
+        "duration": 2
       }
     ]
   }

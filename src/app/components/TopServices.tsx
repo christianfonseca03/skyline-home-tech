@@ -18,6 +18,7 @@ export default function TopServices() {
         "Includes up to 4 Devices to be Connected to TV",
         "Includes Mounting the TV in the Client-Specified Location",
       ],
+      duration: 1.5,
     },
     {
       id: 22,
@@ -25,6 +26,7 @@ export default function TopServices() {
       non_member_price: 79.99,
       member_price: 39.99,
       description: ["Includes the Removal of All Viruses on Clients PC"],
+      duration: 1,
     },
     {
       id: 26,
@@ -36,6 +38,7 @@ export default function TopServices() {
         "Includes updating Thermostat to Current Sofware Update",
         "Includes Teachout on How to use the Device and App",
       ],
+      duration: 2,
     },
   ];
   return (
@@ -64,6 +67,7 @@ export default function TopServices() {
                 onClick={() => {
                   addCartItem({
                     id: product.id,
+                    duration: product.duration,
                     name: product.name,
                     price: databaseUser?.member
                       ? product.member_price
