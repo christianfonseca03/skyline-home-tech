@@ -3,7 +3,7 @@ import { buffer } from "stream/consumers";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
-export const config = {
+export const runtime = {
   api: {
     bodyParser: false,
   },
