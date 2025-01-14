@@ -1,40 +1,49 @@
 "use client";
 
 import Cal, { getCalApi } from "@calcom/embed-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import { useOrders } from "../components/utils/useOrders";
 
 export default function Appointment() {
-  const { userOrders } = useOrders();
-
-  let biggestId = 0;
-  if (userOrders && Array.isArray(userOrders)) {
-    for (const order of userOrders) {
-      if (order.id > biggestId) {
-        biggestId = order.id;
-      }
-    }
-  }
-  const newestOrder = userOrders?.find((order) => order.id === biggestId);
-  const orderDuration = newestOrder?.duration
+  const { userOrders, isLoading, error } = useOrders();
+  const [orderDuration, setOrderDuration] = useState<number | null>(null);
+  const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    (async function () {
-      const cal = await getCalApi({
-        namespace: `${orderDuration} Hour Appointment`,
+    if (userOrders && Array.isArray(userOrders)) {
+      let biggestId = 0;
+      userOrders.forEach((order) => {
+        if (order.id > biggestId) {
+          biggestId = order.id;
+        }
       });
-      cal("ui", {
-        cssVarsPerTheme: {
-          light: { "cal-brand": "#292929" },
-          dark: { "cal-brand": "#1ce3b5" },
-        },
-        hideEventTypeDetails: false,
-        layout: "month_view",
-      });
-    })();
-  }, []);
 
+      const newestOrder = userOrders.find((order) => order.id === biggestId);
+
+      if (newestOrder?.duration) {
+        setOrderDuration(newestOrder.duration);
+      }
+    }
+  }, [userOrders]);
+
+  useEffect(() => {
+    if (orderDuration !== null) {
+      setIsReady(true);
+    }
+  }, [orderDuration]);
+
+  if (isLoading || !isReady) {
+    return (
+      <h1 className="bg-bgBlue-300 text-white min-h-screen min-w-screen text-center text-xl pt-4">
+        Loading Calendar avaiability...
+      </h1>
+    );
+  }
+
+  if (error) {
+    return <div>Error: {error.message}</div>;
+  }
   return (
     <div className="bg-bgBlue-300 text-white min-h-screen flex flex-col items-center">
       <Header />
