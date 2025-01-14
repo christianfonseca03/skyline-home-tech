@@ -3,11 +3,7 @@ import { buffer } from "stream/consumers";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
-export const runtime = {
-  api: {
-    bodyParser: false,
-  },
-};
+export const runtime = 'nodejs'
 
 export async function POST(req: any) {
   const { prisma } = await import("@/lib/prisma");
