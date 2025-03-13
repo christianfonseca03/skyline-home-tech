@@ -31,7 +31,7 @@ model Order {
   items         Json     @default("[]")
   order_date    DateTime @default(now())
   total_value   Float
-  status        String   @default("Pendent")
+  status        String   @default("Cart")
   agreedOnTerms Boolean  @default(true)
   duration      Int?     @default(0)
   client        Client   @relation(fields: [client_id], references: [id])
