@@ -4,10 +4,12 @@ export async function POST(
 ) {
   const { prisma } = await import("@/lib/prisma");
   const memberExpireDate = new Date();
-  memberExpireDate.setMonth(memberExpireDate.getMonth() + 3);
+  memberExpireDate.setMonth(memberExpireDate.getMonth() + 12);
+  const freeTrialExpireDate = new Date();
+  freeTrialExpireDate.setMonth(freeTrialExpireDate.getMonth() + 3);
 
   try {
-    const { name, email, phone, hasXfinity, allowContact, address } =
+    const { name, email, phone, hasXfinity, allowContact, address, freeTrial } =
       await request.json();
     console.log(
       name,
@@ -16,6 +18,7 @@ export async function POST(
       hasXfinity,
       allowContact,
       address,
+      freeTrial,
       "dados do novo usuário"
     );
 
@@ -38,7 +41,7 @@ export async function POST(
         promotion: allowContact,
         xfinityTV: hasXfinity,
         became_member: new Date(),
-        member_expire_date: memberExpireDate,
+        member_expire_date: freeTrial ? freeTrialExpireDate : memberExpireDate,
       },
     });
 

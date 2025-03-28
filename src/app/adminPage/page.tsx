@@ -14,6 +14,7 @@ export default function AdminPage() {
   const [errorMessage, setErrorMessage] = useState("");
   const [allowContact, setAllowContact] = useState(false);
   const [hasXfinity, setHasXfinity] = useState(false);
+  const [freeTrial, setFreeTrial] = useState(false);
 
   useEffect(() => {
     if (!databaseUser?.isAdmin) {
@@ -30,7 +31,15 @@ export default function AdminPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ name, email, phone, hasXfinity, allowContact, address }),
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          hasXfinity,
+          allowContact,
+          address,
+          freeTrial
+        }),
       });
 
       if (response.ok) {
@@ -53,9 +62,7 @@ export default function AdminPage() {
       <Header />
       <main className="pt-14 bg-bgBlue-200 min-h-screen text-white flex flex-col items-center">
         <div className="bg-bgBlue-300 h-3/4 w-full md:w-4/5 xl:px-80 md:px-20 lg:px-36 shadow-xl flex flex-col justify-center items-center">
-          <h1 className="text-center pt-10 text-xl">
-            3 Month Membership Sign Up
-          </h1>
+          <h1 className="text-center pt-10 text-xl">Membership Sign Up</h1>
           {showSuccessAlert && (
             <p className="text-green-500">User created successfully!</p>
           )}
@@ -124,6 +131,19 @@ export default function AdminPage() {
               </label>
             </div>
             <div className="form-control row-start-5 w-full col-span-2">
+              <label className="label cursor-pointer">
+                <span className="label-text text-white">
+                  3 month free trial?
+                </span>
+                <input
+                  type="checkbox"
+                  className="checkbox checkbox-accent"
+                  checked={freeTrial}
+                  onChange={(e) => setFreeTrial(e.target.checked)}
+                />
+              </label>
+            </div>
+            <div className="form-control row-start-6 w-full col-span-2">
               <label className="label cursor-pointer">
                 <span className="label-text text-white">
                   I, the client, agree to Skyline Home Technologies terms and
