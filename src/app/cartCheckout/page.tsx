@@ -14,19 +14,20 @@ export default function CheckoutPage() {
     setTerms(!terms);
   };
 
-  const handlePayment = async (id: number) => {
-    try {
-      const response = await fetch(`api/cartPayment/${id}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ cartItems, cartPrice, cartDuration }),
-      });
-      const body = await response.json();
-      window.open(body.url, "_self");
-    } catch (error) {}
-  };
+  // const handlePayment = async (id: number) => {
+  //   try {
+  //     const response = await fetch(`api/cartPayment/${id}`, {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify({ cartItems, cartPrice, cartDuration }),
+  //     });
+  //     const body = await response.json();
+  //     window.open(body.url, "_self");
+  //   } catch (error) {}
+  // };
+
   return (
     <>
       <Header />
@@ -53,8 +54,9 @@ export default function CheckoutPage() {
               <div className="flex flex-col justify-center mt-8 px-8 md:px-0">
                 <span className="text-red-500 text-center">Warning:</span>
                 <span>
-                  After the payment is done you will be redirected to the
-                  scheduling page. Please do not close your window.
+                  You will be redirected to the scheduling page. Please do not
+                  close your window. <br />
+                  The payment will be done at our appointment.
                 </span>
                 <div className="form-control">
                   <label className="cursor-pointer label pt-4">
@@ -77,9 +79,10 @@ export default function CheckoutPage() {
                   <button
                     role="button"
                     className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
-                    onClick={() => handlePayment(databaseUser.id)}
                   >
-                    Payment
+                    <Link href={"/appointment"} className="w-full ">
+                      Schedule
+                    </Link>
                   </button>
                 ) : (
                   <button
@@ -113,11 +116,7 @@ export default function CheckoutPage() {
                   </label>
                 </div>
                 {terms ? (
-                  <Link
-                    href={
-                      "https://www.skylinehometech.com/appointment"
-                    }
-                  >
+                  <Link href={"https://www.skylinehometech.com/appointment"}>
                     {" "}
                     <button
                       role="button"
