@@ -9,7 +9,6 @@ export default function CheckoutPage() {
   const { cartItems, cartPrice, cartDuration } = useCart();
   const { databaseUser } = useDatabaseUser();
   const [terms, setTerms] = useState(false);
-
   const handleSetTerms = () => {
     setTerms(!terms);
   };
@@ -27,6 +26,20 @@ export default function CheckoutPage() {
   //     window.open(body.url, "_self");
   //   } catch (error) {}
   // };
+
+  const handleScheduling = async (id: number) => {
+    try {
+      const response = await fetch(`api/scheduleAppointment/${id}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ cartItems, cartPrice, cartDuration, id }),
+      });
+      const body = await response.json();
+      window.open(body.url, "_self");
+    } catch (error) {}
+  };
 
   return (
     <>
@@ -56,7 +69,7 @@ export default function CheckoutPage() {
                 <span>
                   You will be redirected to the scheduling page. Please do not
                   close your window. <br />
-                  The payment will be done at our appointment.
+                  The payment will be done at your appointment.
                 </span>
                 <div className="form-control">
                   <label className="cursor-pointer label pt-4">
@@ -79,8 +92,9 @@ export default function CheckoutPage() {
                   <button
                     role="button"
                     className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
+                    onClick={() => handleScheduling(databaseUser.id)}
                   >
-                    <Link href={"/appointment"} className="w-full ">
+                    <Link href={"https://www.skylinehometech.com/appointment"} className="w-full">
                       Schedule
                     </Link>
                   </button>
