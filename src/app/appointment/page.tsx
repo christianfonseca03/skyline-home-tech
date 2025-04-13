@@ -13,19 +13,16 @@ export default function Appointment() {
   const { clearCart } = useCart();
 
   useEffect(() => {
-    clearCart(); 
+    clearCart();
   }, []);
 
   useEffect(() => {
     if (userOrders && Array.isArray(userOrders)) {
-      let biggestId = 0;
-      userOrders.forEach((order) => {
-        if (order.id > biggestId) {
-          biggestId = order.id;
-        }
-      });
-
-      const newestOrder = userOrders.find((order) => order.id === biggestId);
+      const sorted = [...userOrders].sort(
+        (a, b) =>
+          new Date(b.order_date).getTime() - new Date(a.order_date).getTime()
+      );
+      const newestOrder = sorted[0];
 
       if (newestOrder?.duration) {
         setOrderDuration(newestOrder.duration);
