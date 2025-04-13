@@ -94,7 +94,10 @@ export default function CheckoutPage() {
                     className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
                     onClick={() => handleScheduling(databaseUser.id)}
                   >
-                    <Link href={"https://www.skylinehometech.com/appointment"} className="w-full">
+                    <Link
+                      href={"https://www.skylinehometech.com/appointment"}
+                      className="w-full"
+                    >
                       Schedule
                     </Link>
                   </button>

@@ -26,6 +26,7 @@ type CartContextType = {
   increaseCartItem: (id: number) => void;
   decreaseCartItem: (id: number) => void;
   removeCartItem: (id: number) => void;
+  clearCart: () => void;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -116,6 +117,13 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     setCartItems((items) => items.filter((item) => item.id !== id));
   };
 
+  const clearCart = () => {
+    setCartItems([]);
+    setCartPrice(0);
+    setCartDuration(0);
+    window.localStorage.removeItem(CART_STORAGE_KEY);
+  };
+
   return (
     <CartContext.Provider
       value={{
@@ -126,6 +134,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         decreaseCartItem,
         removeCartItem,
         cartDuration,
+        clearCart
       }}
     >
       {children}

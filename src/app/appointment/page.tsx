@@ -4,11 +4,17 @@ import Cal, { getCalApi } from "@calcom/embed-react";
 import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import { useOrders } from "../components/utils/useOrders";
+import { useCart } from "../components/utils/useCart";
 
 export default function Appointment() {
   const { userOrders, isLoading, error } = useOrders();
   const [orderDuration, setOrderDuration] = useState<number | null>(null);
   const [isReady, setIsReady] = useState(false);
+  const { clearCart } = useCart();
+
+  useEffect(() => {
+    clearCart(); 
+  }, []);
 
   useEffect(() => {
     if (userOrders && Array.isArray(userOrders)) {
