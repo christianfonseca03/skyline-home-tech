@@ -4,13 +4,14 @@ import TopServices from "./components/TopServices";
 import Footer from "./components/Footer";
 import CutTheCord from "./components/CutTheCord";
 import SearchBar from "./components/SearchBar";
+import PayLater from "./components/PayLater";
 
 export default function Home() {
   return (
     <>
       <Header />
       <main className="pt-20 bg-bgBlue-300 text-white">
-        <section className="flex lg:flex-row flex-col lg:justify-around lg:items-start items-center mb-16">
+      <section className="lg:h-[calc(100vh-5rem)] flex lg:flex-row flex-col lg:justify-around lg:items-center items-center mb-16">
           <div className="flex flex-col items-start justify-start">
             <h1 className="lg:text-7xl text-5xl leading-snug lg:text-start text-center font-semibold mb-4">
               Unlimited <br /> In-Home <br />
@@ -24,7 +25,7 @@ export default function Home() {
             </h2>
             <SearchBar />
           </div>
-          <div className="flex flex-col justify-center items-center border-4 rounded-3xl border-accent shadow-2xl shadow-gray-500 px-6 py-24">
+          <div className="flex flex-col justify-center items-center border-4 rounded-3xl border-accent shadow-2xl shadow-gray-500 px-6 py-24 ">
             <h2 className="text-3xl font-semibold mb-8 text-center">
               Membership
             </h2>
@@ -43,6 +44,7 @@ export default function Home() {
             </button>
           </div>
         </section>
+        <PayLater />
         <CutTheCord />
         <TopServices />
         <div className="bg-bgBlue-100 flex flex-col items-center justify-center mt-16 drop-shadow-xl">

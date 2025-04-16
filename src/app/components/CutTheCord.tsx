@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function CutTheCord() {
   const message = 'Schedule a Free "Cutting The Cord" Consultation Today!';
   return (
-    <section className="flex flex-col justify-center items-center mt-32 px-4 py-8 drop-shadow-xl md:px-0 bg-bgBlue-200">
+    <section className="flex flex-col justify-center items-center px-4 py-8 drop-shadow-xl md:px-0 bg-bgBlue-200">
       <span className="md:text-3xl text-2xl text-center pb-2">
         Wanting to get away from Cable? We can Help!{" "}
       </span>
