@@ -58,7 +58,7 @@ export default function CategoryPage({ params }: CategoryProps) {
   return (
     <>
       <Header />
-      <main className="flex flex-col justify-center items-center bg-gradient-to-b from-bgBlue-300 via-bgBlue-200 to-bgBlue-100 text-white">
+      <main className="pt-20 flex flex-col justify-center items-center bg-gradient-to-b from-bgBlue-300 via-bgBlue-200 to-bgBlue-100 text-white">
         <section className="flex flex-col text-center mb-16 lg:mt-4 mt-10">
           <h1 className="lg:text-5xl text-3xl mt-8">
             {selectedCategory.category_name}

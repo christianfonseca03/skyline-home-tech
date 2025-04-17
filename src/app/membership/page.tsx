@@ -35,7 +35,7 @@ export default function Membership() {
   return (
     <>
       <Header />
-      <main className="bg-bgBlue-300 text-white flex flex-col justify-center items-center pt-16 bg-gradient-to-b from-[#1D232A] to-[#2D3A48]">
+      <main className="bg-bgBlue-300 text-white flex flex-col justify-center items-center pt-28 bg-gradient-to-b from-[#1D232A] to-[#2D3A48]">
         <h1 className="text-accent lg:text-5xl text-3xl bg-[#2D3A48] w-full text-center py-4 font-semibold">
           Membership
         </h1>

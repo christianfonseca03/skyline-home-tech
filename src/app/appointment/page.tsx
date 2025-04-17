@@ -33,7 +33,7 @@ export default function Appointment() {
   return (
     <div className="bg-bgBlue-300 text-white min-h-screen flex flex-col items-center">
       <Header />
-      <h1 className="my-4 text-lg">Set Up Appointment Date</h1>
+      <h1 className="my-4 text-lg pt-28">Set Up Appointment Date</h1>
       <Cal
         key={orderDuration}
         namespace={`${orderDuration} Hour Appointment`}

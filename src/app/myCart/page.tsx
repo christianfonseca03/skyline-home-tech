@@ -23,7 +23,7 @@ export default function MyCart() {
   return (
     <>
       <Header />
-      <main className="pt-14 bg-bgBlue-200  min-h-screen text-white flex flex-col items-center">
+      <main className="pt-28 bg-bgBlue-200  min-h-screen text-white flex flex-col items-center">
         <div className="bg-bgBlue-300 h-min md:w-3/4 w-full xl:px-80 md:px-20 lg:px-36 shadow-xl">
           <h1 className="text-center text-4xl font-medium pb-8 pt-8">
             MY CART
