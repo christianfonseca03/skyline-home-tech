@@ -49,7 +49,7 @@ export default function Home() {
         <CutTheCord />
         <TopServices />
         <GoogleReviews />
-        <div className="bg-bgBlue-100 flex flex-col items-center justify-center mt-16 drop-shadow-xl">
+        <div className="bg-bgBlue-100 flex flex-col items-center justify-center drop-shadow-xl">
           <button
             role="button"
             className="btn btn-outline btn-accent rounded-full text-lg my-4"
