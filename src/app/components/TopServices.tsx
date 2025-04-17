@@ -7,16 +7,14 @@ export default function TopServices() {
   const { databaseUser, isLoading, error } = useDatabaseUser();
   const topProducts = [
     {
-      id: 3,
-      name: "Tv Mount 61+",
-      non_member_price: 179.99,
-      member_price: 59.99,
-      notes:
-        "Does not include mount and any extra eccessories needed for install",
+      id: 28,
+      name: "Smart Hub or Speaker Setup",
+      non_member_price: 119.99,
+      member_price: 79.99,
       description: [
-        "Includes Basic Set-up and Updates",
-        "Includes up to 4 Devices to be Connected to TV",
-        "Includes Mounting the TV in the Client-Specified Location",
+        "Includes the Setup of Smart HUB or Smart Speaker",
+        "Includes Updating Smart HUB or Speaker to Current Software Update",
+        "Includes Teachout on How to use the Device and App",
       ],
       duration: 1.5,
     },
@@ -51,7 +49,7 @@ export default function TopServices() {
             className="card lg:w-3/12 w-4/5 h-96 mb-16 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg"
           >
             <div className="lg:h-64 h-80 lg:rounded-t-lg rounded-lg text-white flex flex-col items-center">
-              <h2 className="text-center pt-3 text-2xl lg:text-3xl mb-6">
+              <h2 className="text-center pt-3 text-2xl lg:text-2xl mb-6">
                 {product.name}
               </h2>
               <ul className="pl-8 list-disc pr-2">

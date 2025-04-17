@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import CutTheCord from "./components/CutTheCord";
 import SearchBar from "./components/SearchBar";
 import PayLater from "./components/PayLater";
+import GoogleReviews from "./components/GoogleReviews";
 
 export default function Home() {
   return (
@@ -47,6 +48,7 @@ export default function Home() {
         <PayLater />
         <CutTheCord />
         <TopServices />
+        <GoogleReviews />
         <div className="bg-bgBlue-100 flex flex-col items-center justify-center mt-16 drop-shadow-xl">
           <button
             role="button"
