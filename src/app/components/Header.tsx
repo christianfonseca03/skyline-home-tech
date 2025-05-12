@@ -8,11 +8,13 @@ import ProfileIcon from "./ProfileIcon";
 import { Categories } from "../types/categoriesType";
 import LogoName from "../../../public/logoName.svg";
 import Image from "next/image";
+import { useCheckSession } from "./utils/useCheckSession";
 
 export default function Header() {
   const categories: Categories = products;
+  const sessionExists = useCheckSession();
   return (
-    <div className="fixed top-0 left-0 w-full navbar bg-bgBlue-300 text-white z-50 shadow-md h-20">
+    <div className="fixed top-0 left-0 w-full navbar bg-newBlue-100 text-white z-50 shadow-md h-20">
       <div className="lg:navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -58,6 +60,9 @@ export default function Header() {
             <li>
               <Link href={"/membership"}>Membership</Link>
             </li>
+            <li>
+              <Link href={"/membership"}>About us</Link>
+            </li>
           </ul>
         </div>
         <div tabIndex={0} role="button" className="btn btn-ghost">
@@ -99,16 +104,29 @@ export default function Header() {
           <li>
             <Link href={"/membership"}>Membership</Link>
           </li>
+          <li>
+            <Link href={"/"}>About us</Link>
+          </li>
         </ul>
       </div>
-      <div className="navbar-end lg:gap-4 gap-2 pr-4">
-        <div className="md:flex items-center gap-3 hidden">
-          <Phone className="h-5" />
-          <span className="text-sm">8012144083</span>
+      {sessionExists ? (
+        <div className="navbar-end lg:gap-4 gap-2 pr-4">
+          <div className="md:flex items-center gap-3 hidden">
+            <Phone className="h-5" />
+            <span className="text-sm">8012144083</span>
+          </div>
+          <CartIcon />
+          <ProfileIcon />
         </div>
-        <CartIcon />
-        <ProfileIcon />
-      </div>
+      ) : (
+        <div className="navbar-end lg:gap-4 gap-2 pr-4">
+          <div className="md:flex items-center gap-3 hidden">
+            <Phone className="h-5" />
+            <span className="text-sm">8012144083</span>
+          </div>
+          <ProfileIcon />
+        </div>
+      )}
     </div>
   );
 }

@@ -19,6 +19,12 @@ const config: Config = {
           200: "#2D3A48",
           300: "#1D232A",
         },
+        newBlue: {
+          100: "#1F2937",
+        },
+        buttonBlue: {
+          100: "#1E40AF",
+        },
         cardBlue: {
           100: "#3B4B5E",
         },
@@ -26,5 +32,25 @@ const config: Config = {
     },
   },
   plugins: [require("daisyui")],
+  daisyui: {
+    themes: [
+      {
+        mytheme: {
+          // 👇 FAÇA ASSIM:
+          primary: "#1E40AF",
+          secondary: "#3B4B5E",
+          accent: "#1E40AF",
+          neutral: "#1D232A",
+          "base-100": "#FFFFFF",
+          info: "#2563eb", // <- aqui você muda o alert-info
+          success: "#22c55e",
+          warning: "#facc15",
+          error: "#ef4444",
+        },
+      },
+    ],
+  },
 };
+
 export default config;
+
