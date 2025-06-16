@@ -20,6 +20,9 @@ const config: Config = {
           300: "#1D232A",
         },
         newBlue: {
+          100: "#111827",
+        },
+        homePageGray: {
           100: "#1F2937",
         },
         buttonBlue: {
@@ -39,7 +42,7 @@ const config: Config = {
           // 👇 FAÇA ASSIM:
           primary: "#1E40AF",
           secondary: "#3B4B5E",
-          accent: "#1E40AF",
+          accent: "#1D4ED8",
           neutral: "#1D232A",
           "base-100": "#FFFFFF",
           info: "#2563eb", // <- aqui você muda o alert-info
@@ -53,4 +56,3 @@ const config: Config = {
 };
 
 export default config;
-
