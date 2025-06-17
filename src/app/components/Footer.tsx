@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full pb-2 pt-12 bg-bgBlue-300 flex flex-col items-center justify-center">
+    <footer className="w-full pb-2 pt-12 bg-bgBlue-500 flex flex-col items-center justify-center">
       <div className="text-[#D9D9D9] flex justify-center items-center gap-6 pb-8">
         <Link
           href={"https://www.tiktok.com/@skylinehometech?_t=8od0rORlq3T&_r=1"}

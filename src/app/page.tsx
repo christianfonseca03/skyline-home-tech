@@ -11,7 +11,7 @@ export default function Home() {
     <>
       <Header />
       <main className="pt-20 bg-newBlue-100 text-white">
-      <section className="lg:h-[calc(100vh-5rem)] flex lg:flex-row flex-col lg:justify-around lg:items-center items-center mb-16">
+        <section className="lg:h-[calc(100vh-5rem)] flex lg:flex-row flex-col lg:justify-around lg:items-center items-center mb-16">
           <div className="flex flex-col items-start justify-start">
             <h1 className="lg:text-7xl text-5xl leading-snug lg:text-start text-center font-extralight mb-4">
               Unlimited <br /> In-Home <br />
@@ -47,18 +47,16 @@ export default function Home() {
         <PayLater />
         <TopServices />
         <GoogleReviews />
-        <div className="bg-bgBlue-100 flex flex-col items-center justify-center drop-shadow-xl">
+        <div className="bg-homePageGray-100 flex flex-col justify-center items-center pb-16">
+          <h2 className="text-3xl font-extralight text-newBlue-300 text-center">
+            Ready to manage your services?
+          </h2>
           <button
             role="button"
-            className="btn btn-outline btn-accent rounded-full text-lg my-4"
+            className="btn btn-outline rounded-full text-lg my-4 lg:w-2/12 w-5/12 text-white hover:bg-newBlue-200 hover:text-white"
           >
             <Link href={"/login"}>Login</Link>
           </button>
-          <div className="bg-bgBlue-200 w-full py-2 text-center">
-            <Link href={"/"} className="text-lg">
-              Back to top
-            </Link>
-          </div>
         </div>
       </main>
       <Footer />

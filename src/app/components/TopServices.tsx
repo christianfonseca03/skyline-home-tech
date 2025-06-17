@@ -40,15 +40,15 @@ export default function TopServices() {
     },
   ];
   return (
-    <section className="pt-16">
-      <h1 className="text-center text-5xl pb-16 font-semibold">Top Services</h1>
-      <div className="flex lg:justify-around items-center flex-col lg:flex-row">
+    <section className="pt-16 bg-homePageGray-100 flex flex-col items-center justify-center">
+      <h1 className="text-center text-5xl pb-16 font-extralight bg-newBlue-200 w-11/12 pt-8 rounded-t-lg">Top Services</h1>
+      <div className="flex lg:justify-around items-center flex-col lg:flex-row bg-newBlue-200 w-11/12 rounded-b-lg">
         {topProducts.map((product) => (
           <div
             key={product.id}
-            className="card lg:w-3/12 w-4/5 h-96 mb-16 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg"
+            className="card lg:w-3/12 w-4/5 h-96 mb-16 bg-homePageGray-100 shadow-lg"
           >
-            <div className="lg:h-64 h-80 lg:rounded-t-lg rounded-lg text-white flex flex-col items-center">
+            <div className="lg:h-64 h-80 lg:rounded-t-lg rounded-lg text-white flex flex-col items-center font-extralight">
               <h2 className="text-center pt-3 text-2xl lg:text-2xl mb-6">
                 {product.name}
               </h2>
@@ -61,7 +61,7 @@ export default function TopServices() {
               </ul>
               <div
                 role="button"
-                className="btn btn-accent btn-outline mt-8 rounded-full"
+                className="btn btn-success mt-8 rounded-full text-white"
                 onClick={() => {
                   addCartItem({
                     id: product.id,
