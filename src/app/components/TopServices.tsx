@@ -1,6 +1,7 @@
 "use client";
 import { useCart } from "./utils/useCart";
 import { useDatabaseUser } from "./utils/useDatabaseUser";
+import Check from "../../../public/assets/check.png";
 
 export default function TopServices() {
   const { addCartItem } = useCart();
@@ -41,7 +42,9 @@ export default function TopServices() {
   ];
   return (
     <section className="pt-16 bg-homePageGray-100 flex flex-col items-center justify-center">
-      <h1 className="text-center text-5xl pb-16 font-extralight bg-newBlue-200 w-11/12 pt-8 rounded-t-lg">Top Services</h1>
+      <h1 className="text-center text-5xl pb-16 font-extralight bg-newBlue-200 w-11/12 pt-8 rounded-t-lg">
+        Top Services
+      </h1>
       <div className="flex lg:justify-around items-center flex-col lg:flex-row bg-newBlue-200 w-11/12 rounded-b-lg">
         {topProducts.map((product) => (
           <div
@@ -52,9 +55,14 @@ export default function TopServices() {
               <h2 className="text-center pt-3 text-2xl lg:text-2xl mb-6">
                 {product.name}
               </h2>
-              <ul className="pl-8 list-disc pr-2">
+              <ul className="pl-8  pr-2">
                 {product.description.map((desc, index) => (
                   <li key={index} className="lg:mt-2 mt-1 text-base">
+                    <img
+                      src={Check.src}
+                      alt="Check"
+                      className="inline-block w-4 h-4 mr-2"
+                    />
                     {desc}
                   </li>
                 ))}
