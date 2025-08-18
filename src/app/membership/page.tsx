@@ -35,8 +35,8 @@ export default function Membership() {
   return (
     <>
       <Header />
-      <main className="bg-bgBlue-300 text-white flex flex-col justify-center items-center pt-28 bg-gradient-to-b from-[#1D232A] to-[#2D3A48]">
-        <h1 className="text-accent lg:text-5xl text-3xl bg-[#2D3A48] w-full text-center py-4 font-semibold">
+      <main className="text-white flex flex-col justify-center items-center pt-28 bg-newBlue-100">
+        <h1 className="text-white lg:text-5xl text-3xl w-full text-center py-4 font-semibold">
           Membership
         </h1>
         <p className="text-center w-3/4 lg:py-8 pt-8">
@@ -58,14 +58,14 @@ export default function Membership() {
             {databaseUser?.member ? (
               <div
                 role="button"
-                className="btn btn-accent btn-outline mt-8 mb-10 rounded-full h-16 w-56 text-base"
+                className="btn btn-accent mt-8 mb-10 rounded-full h-16 w-56 text-base"
               >
                 Already a member!
               </div>
             ) : (
               <div
                 role="button"
-                className="btn btn-accent btn-outline mt-8 mb-10 rounded-full h-16 w-56 text-base"
+                className="btn btn-accent mt-8 mb-10 rounded-full h-16 w-56 text-base"
                 onClick={() => {
                   handlePayment(databaseUser.clerk_user_id);
                 }}
@@ -92,7 +92,7 @@ export default function Membership() {
           <>
             <div
               role="button"
-              className="btn btn-accent btn-outline mt-8 mb-10 rounded-full h-16 w-56 text-base"
+              className="btn btn-accent mt-8 mb-10 rounded-full h-16 w-56 text-base"
               onClick={handleMessageTrue}
             >
               <svg
