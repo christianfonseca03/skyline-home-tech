@@ -14,6 +14,7 @@ import { useCart } from "../components/utils/useCart";
 import Link from "next/link";
 import { useDatabaseUser } from "../components/utils/useDatabaseUser";
 import { useRouter } from "next/navigation";
+import Check from "../../../public/assets/check.png";
 
 interface CategoryProps {
   params: {
@@ -58,7 +59,7 @@ export default function CategoryPage({ params }: CategoryProps) {
   return (
     <>
       <Header />
-      <main className="pt-20 flex flex-col justify-center items-center bg-gradient-to-b from-bgBlue-300 via-bgBlue-200 to-bgBlue-100 text-white">
+      <main className="pt-20 flex flex-col justify-center items-center bg-gradient-to-b bg-newBlue-100 text-white">
         <section className="flex flex-col text-center mb-16 lg:mt-4 mt-10">
           <h1 className="lg:text-5xl text-3xl mt-8">
             {selectedCategory.category_name}
@@ -105,7 +106,7 @@ export default function CategoryPage({ params }: CategoryProps) {
           >
             {selectedCategory.products.map((product) => (
               <SwiperSlide key={product.id} id={`product-${product.id}`}>
-                <div className="card w-full mb-16 bg-gradient-to-b from-cardBlue-100 to-bgBlue-300 shadow-lg">
+                <div className="card w-full mb-16 bg-homePageGray-100 shadow-lg">
                   <div className="lg:h-64 h-80 lg:rounded-t-lg rounded-lg text-white">
                     <h2 className="text-center pt-3 text-2xl lg:text-3xl mb-6">
                       {product.name}
@@ -113,6 +114,11 @@ export default function CategoryPage({ params }: CategoryProps) {
                     <ul>
                       {product.description?.map((desc, index) => (
                         <li key={index} className="lg:mt-2 mt-1 text-base pl-8">
+                          <img
+                            src={Check.src}
+                            alt="Check"
+                            className="inline-block w-4 h-4 mr-2"
+                          />
                           {desc}
                         </li>
                       ))}
@@ -130,7 +136,7 @@ export default function CategoryPage({ params }: CategoryProps) {
                     {product.consultation ? (
                       <div
                         role="button"
-                        className="btn btn-accent btn-outline mt-8 rounded-full flex"
+                        className="btn btn-accent mt-8 rounded-full flex"
                       >
                         <Link
                           href={"https://forms.gle/UMdJH9qnnAPMEp6B6"}
@@ -143,7 +149,7 @@ export default function CategoryPage({ params }: CategoryProps) {
                     ) : (
                       <div
                         role="button"
-                        className="btn btn-accent btn-outline mt-8 rounded-full"
+                        className="btn btn-accent mt-8 rounded-full"
                         onClick={() => {
                           addCartItem({
                             id: product.id,
@@ -184,7 +190,7 @@ export default function CategoryPage({ params }: CategoryProps) {
             Advanced Tech for You!
           </p>
           <Link href="https://forms.gle/UMdJH9qnnAPMEp6B6" target="_blank">
-            <button className="btn btn-outline btn-accent mt-8 rounded-full text-lg">
+            <button className="btn btn-accent mt-8 rounded-full text-lg">
               Consultation
             </button>
           </Link>

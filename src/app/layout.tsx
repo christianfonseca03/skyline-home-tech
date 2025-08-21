@@ -24,7 +24,7 @@ export default function RootLayout({
   return (
     <CartProvider>
       <ClerkProvider>
-        <html lang="en">
+        <html lang="en" data-theme="mytheme">
           <body className={inter.className}>
             <QueryProvider>
               <AnalyticsProvider />

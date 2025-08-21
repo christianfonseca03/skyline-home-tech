@@ -26,45 +26,41 @@ export default function ProfileIcon() {
       return () => clearTimeout(timer);
     }
   }, [logoutCompleted]);
+
+  const dropdownTrigger = sessionExists ? (
+    <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
+      <CircleUser />
+    </div>
+  ) : (
+    <Link href="/login">
+      <button className="btn btn-accent rounded-full px-8">Login</button>
+    </Link>
+  );
+
+  const dropdownContent = sessionExists ? (
+    <ul
+      tabIndex={0}
+      className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-bgBlue-300 rounded-box w-52"
+    >
+      <li>
+        <Link
+          href={databaseUser?.isAdmin ? "/adminPage" : "/myAccount"}
+          className="justify-between"
+        >
+          {databaseUser?.isAdmin ? "Admin" : "My Account"}
+        </Link>
+      </li>
+      <li>
+        <button onClick={handleLogout}>Logout</button>
+      </li>
+    </ul>
+  ) : null;
+
   return (
     <div className="dropdown dropdown-end">
-      <div
-        tabIndex={0}
-        role="button"
-        className="btn btn-ghost btn-circle avatar"
-      >
-        <CircleUser />
-      </div>
+      {dropdownTrigger}
+      {dropdownContent}
 
-      {sessionExists ? (
-        <ul
-          tabIndex={0}
-          className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-bgBlue-300 rounded-box w-52"
-        >
-          <li>
-            <Link
-              href={databaseUser?.isAdmin ? "/adminPage" : "/myAccount"}
-              className="justify-between"
-            >
-              {databaseUser?.isAdmin ? "Admin" : "My Account"}
-            </Link>
-          </li>
-          <li>
-            <button onClick={handleLogout}>Logout</button>
-          </li>{" "}
-        </ul>
-      ) : (
-        <ul
-          tabIndex={0}
-          className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-bgBlue-300 rounded-box w-52"
-        >
-          <li>
-            <Link href={"/login"} className="justify-between">
-              Login
-            </Link>
-          </li>
-        </ul>
-      )}
       {logoutCompleted && (
         <div
           role="alert"
