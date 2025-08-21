@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
 type CartItem = {
   id: number;
@@ -15,8 +9,6 @@ type CartItem = {
   quantity: number;
   duration: number;
 };
-
-const CART_STORAGE_KEY = "@skyline_cart_items";
 
 type CartContextType = {
   cartItems: CartItem[];
@@ -27,125 +19,73 @@ type CartContextType = {
   decreaseCartItem: (id: number) => void;
   removeCartItem: (id: number) => void;
   clearCart: () => void;
+  refresh: () => void;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-export const CartProvider = ({ children }: { children: ReactNode }) => {
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [cartPrice, setCartPrice] = useState(0);
-  const [cartDuration, setCartDuration] = useState(0);
+export function CartProvider({ children }: { children: ReactNode }) {
+  const [items, setItems] = useState<CartItem[]>([]);
+  const [price, setPrice] = useState(0);
+  const [duration, setDuration] = useState(0);
 
-  useEffect(() => {
-    const localStorageItems = window.localStorage.getItem(CART_STORAGE_KEY);
-    if (localStorageItems) {
-      setCartItems(JSON.parse(localStorageItems) as CartItem[]);
+  async function refresh() {
+    try {
+      const res = await fetch("/api/cart", { cache: "no-store" });
+      if (!res.ok) return;
+      const cart = await res.json();
+      const its = (cart.items as CartItem[]) || [];
+      setItems(its);
+      setPrice(typeof cart.total_value === "number" ? Number(cart.total_value.toFixed(2)) : 0);
+      setDuration(typeof cart.duration === "number" ? cart.duration : 0);
+    } catch (e) {
+      console.error("Failed to load cart", e);
     }
+  }
+
+  async function mutate(body: any) {
+    try {
+      const res = await fetch("/api/cart", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) return;
+      const cart = await res.json();
+      const its = (cart.items as CartItem[]) || [];
+      setItems(its);
+      setPrice(typeof cart.total_value === "number" ? Number(cart.total_value.toFixed(2)) : 0);
+      setDuration(typeof cart.duration === "number" ? cart.duration : 0);
+    } catch (e) {
+      console.error("Failed to mutate cart", e);
+    }
+  }
+
+  useEffect(() => {
+    void refresh();
   }, []);
-
-  useEffect(() => {
-    window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
-  }, [cartItems]);
-
-  useEffect(() => {
-    const calculateCartPrice = () => {
-      const totalPrice = cartItems.reduce((total, item) => {
-        const itemPrice =
-          typeof item.price === "string" ? parseFloat(item.price) : item.price;
-        return total + itemPrice * item.quantity;
-      }, 0);
-      setCartPrice(parseFloat(totalPrice.toFixed(2)));
-    };
-
-    calculateCartPrice();
-  }, [cartItems]);
-
-  useEffect(() => {
-    const calculateTotalDuration = () => {
-      if (!cartItems || cartItems.length === 0) {
-        setCartDuration(0);
-        return;
-      }
-
-      const total = cartItems.reduce((sum, item) => {
-        const duration = item.duration ? Math.ceil(item.duration) : 0;
-        const itemTotalDuration = duration * item.quantity;
-        return sum + itemTotalDuration;
-      }, 0);
-
-      console.log("Calculated cart duration:", total);
-      setCartDuration(total);
-    };
-
-    calculateTotalDuration();
-  }, [cartItems]);
-
-  const addCartItem = (newItem: Omit<CartItem, "quantity">) => {
-    setCartItems((items) => {
-      const existingItem = items.find((item) => item.id === newItem.id);
-      if (existingItem) {
-        return items.map((item) =>
-          item.id === newItem.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-
-      return [...items, { ...newItem, quantity: 1 }];
-    });
-  };
-
-  const increaseCartItem = (id: number) => {
-    setCartItems((items) =>
-      items.map((item) =>
-        item.id === id ? { ...item, quantity: item.quantity + 1 } : item
-      )
-    );
-  };
-
-  const decreaseCartItem = (id: number) => {
-    setCartItems((items) =>
-      items
-        .map((item) =>
-          item.id === id ? { ...item, quantity: item.quantity - 1 } : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  };
-
-  const removeCartItem = (id: number) => {
-    setCartItems((items) => items.filter((item) => item.id !== id));
-  };
-
-  const clearCart = () => {
-    setCartItems([]);
-    setCartPrice(0);
-    setCartDuration(0);
-    window.localStorage.removeItem(CART_STORAGE_KEY);
-  };
 
   return (
     <CartContext.Provider
       value={{
-        cartItems,
-        cartPrice,
-        addCartItem,
-        increaseCartItem,
-        decreaseCartItem,
-        removeCartItem,
-        cartDuration,
-        clearCart
+        cartItems: items,
+        cartPrice: price,
+        cartDuration: duration,
+        addCartItem: (item) => void mutate({ action: "add", item }),
+        increaseCartItem: (id) => void mutate({ action: "inc", id }),
+        decreaseCartItem: (id) => void mutate({ action: "dec", id }),
+        removeCartItem: (id) => void mutate({ action: "remove", id }),
+        clearCart: () => void mutate({ action: "clear" }),
+        refresh: () => void refresh(),
       }}
     >
       {children}
     </CartContext.Provider>
   );
-};
+}
 
-export const useCart = () => {
-  const context = useContext(CartContext);
-  if (!context) {
-    throw new Error("useCart must be used within a CartProvider");
-  }
-  return context;
-};
+export function useCart() {
+  const ctx = useContext(CartContext);
+  if (!ctx) throw new Error("useCart must be used within a CartProvider");
+  return ctx;
+}
