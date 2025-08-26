@@ -6,6 +6,7 @@ import Check from "../../../public/assets/check.png";
 export default function TopServices() {
   const { addCartItem } = useCart();
   const { databaseUser, isLoading, error } = useDatabaseUser();
+  
   const topProducts = [
     {
       id: 28,
@@ -40,6 +41,18 @@ export default function TopServices() {
       duration: 2,
     },
   ];
+
+  const handleAddToCart = (product: any) => {
+    addCartItem({
+      id: product.id,
+      duration: product.duration,
+      name: product.name,
+      price: databaseUser?.member
+        ? product.member_price
+        : product.non_member_price,
+    });
+  };
+
   return (
     <section className="pt-16 bg-homePageGray-100 flex flex-col items-center justify-center">
       <h1 className="text-center text-5xl pb-16 font-extralight bg-newBlue-200 w-11/12 pt-8 rounded-t-lg">
@@ -70,16 +83,7 @@ export default function TopServices() {
               <div
                 role="button"
                 className="btn btn-success mt-8 rounded-full text-white"
-                onClick={() => {
-                  addCartItem({
-                    id: product.id,
-                    duration: product.duration,
-                    name: product.name,
-                    price: databaseUser?.member
-                      ? product.member_price
-                      : product.non_member_price,
-                  });
-                }}
+                onClick={() => handleAddToCart(product)}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

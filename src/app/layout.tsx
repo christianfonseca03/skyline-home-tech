@@ -5,6 +5,8 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { CartProvider } from "./components/utils/useCart";
 import QueryProvider from "./components/utils/QueryProvider";
 import AnalyticsProvider from "./components/utils/AnalyticsProvider";
+import { ToastProvider } from "./components/utils/useToast";
+import ToastContainerWrapper from "./components/ToastContainerWrapper";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -27,8 +29,11 @@ export default function RootLayout({
         <html lang="en" data-theme="mytheme">
           <body className={inter.className}>
             <QueryProvider>
-              <AnalyticsProvider />
-              {children}
+              <ToastProvider>
+                <AnalyticsProvider />
+                {children}
+                <ToastContainerWrapper />
+              </ToastProvider>
             </QueryProvider>
           </body>
         </html>

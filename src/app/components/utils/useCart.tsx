@@ -7,6 +7,7 @@ import {
   useState,
   ReactNode,
 } from "react";
+import { useToast } from "./useToast";
 
 type CartItem = {
   id: number;
@@ -142,6 +143,51 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
 export function useCart() {
   const ctx = useContext(CartContext);
+  const { showToast } = useToast();
+  
   if (!ctx) throw new Error("useCart must be used within a CartProvider");
-  return ctx;
+  
+  // Wrapper functions that include toast notifications
+  const addCartItem = async (newItem: Omit<CartItem, "quantity">) => {
+    await ctx.addCartItem(newItem);
+    showToast(`${newItem.name} added to cart!`, "success", 3000);
+  };
+
+  const increaseCartItem = async (id: number) => {
+    const item = ctx.cartItems.find(item => item.id === id);
+    await ctx.increaseCartItem(id);
+    if (item) {
+      showToast(`${item.name} quantity increased!`, "success", 2000);
+    }
+  };
+
+  const decreaseCartItem = async (id: number) => {
+    const item = ctx.cartItems.find(item => item.id === id);
+    await ctx.decreaseCartItem(id);
+    if (item) {
+      showToast(`${item.name} quantity decreased!`, "info", 2000);
+    }
+  };
+
+  const removeCartItem = async (id: number) => {
+    const item = ctx.cartItems.find(item => item.id === id);
+    await ctx.removeCartItem(id);
+    if (item) {
+      showToast(`${item.name} removed from cart!`, "error", 3000);
+    }
+  };
+
+  const clearCart = async () => {
+    await ctx.clearCart();
+    showToast("Cart cleared!", "info", 3000);
+  };
+
+  return {
+    ...ctx,
+    addCartItem,
+    increaseCartItem,
+    decreaseCartItem,
+    removeCartItem,
+    clearCart,
+  };
 }
