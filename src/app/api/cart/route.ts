@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireClient, getOrCreateOpenCart, recalc, CartItem } from "@/lib/cart";
+import {
+  requireClient,
+  getOrCreateOpenCart,
+  recalc,
+  CartItem,
+} from "@/lib/cart";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,8 +24,11 @@ export async function GET() {
   } catch (e: any) {
     const msg = e?.message || "Unauthorized";
     const status =
-      msg === "Not authenticated" ? 401 :
-      msg === "Client not registered" ? 403 : 500;
+      msg === "Not authenticated"
+        ? 401
+        : msg === "Client not registered"
+        ? 403
+        : 500;
     return NextResponse.json({ error: msg }, { status });
   }
 }
@@ -44,22 +52,30 @@ export async function POST(req: Request) {
       case "add": {
         const n = body.item;
         const idx = items.findIndex((i) => i.id === n.id);
-        if (idx >= 0) items[idx].quantity += 1;
-        else items.push({ ...n, quantity: 1 });
+        if (idx >= 0) {
+          items[idx].quantity += 1;
+        } else {
+          items.push({ ...n, quantity: 1 });
+        }
         break;
       }
       case "inc": {
-        items = items.map((i) => (i.id === (body as any).id ? { ...i, quantity: i.quantity + 1 } : i));
+        const id = (body as any).id;
+        items = items.map((i) =>
+          i.id === id ? { ...i, quantity: i.quantity + 1 } : i
+        );
         break;
       }
       case "dec": {
+        const id = (body as any).id;
         items = items
-          .map((i) => (i.id === (body as any).id ? { ...i, quantity: i.quantity - 1 } : i))
+          .map((i) => (i.id === id ? { ...i, quantity: i.quantity - 1 } : i))
           .filter((i) => i.quantity > 0);
         break;
       }
       case "remove": {
-        items = items.filter((i) => i.id !== (body as any).id);
+        const id = (body as any).id;
+        items = items.filter((i) => i.id !== id);
         break;
       }
       case "clear": {
@@ -87,9 +103,13 @@ export async function POST(req: Request) {
   } catch (e: any) {
     const msg = e?.message || "Internal error";
     const status =
-      e?.code === "P2025" ? 404 :
-      msg === "Not authenticated" ? 401 :
-      msg === "Client not registered" ? 403 : 500;
+      e?.code === "P2025"
+        ? 404
+        : msg === "Not authenticated"
+        ? 401
+        : msg === "Client not registered"
+        ? 403
+        : 500;
     return NextResponse.json({ error: msg }, { status });
   }
 }
