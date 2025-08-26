@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  ReactNode,
+} from "react";
 
 type CartItem = {
   id: number;
@@ -20,6 +26,7 @@ type CartContextType = {
   removeCartItem: (id: number) => void;
   clearCart: () => void;
   refresh: () => void;
+  cleanupDuplicateCarts: () => Promise<void>;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -31,15 +38,50 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   async function refresh() {
     try {
-      const res = await fetch("/api/cart", { cache: "no-store" });
-      if (!res.ok) return;
+      const res = await fetch("/api/cart", {
+        cache: "no-store",
+        headers: {
+          "Cache-Control": "no-cache",
+        },
+      });
+      if (!res.ok) {
+        console.error("Failed to load cart:", res.status, res.statusText);
+        return;
+      }
       const cart = await res.json();
       const its = (cart.items as CartItem[]) || [];
       setItems(its);
-      setPrice(typeof cart.total_value === "number" ? Number(cart.total_value.toFixed(2)) : 0);
+      setPrice(
+        typeof cart.total_value === "number"
+          ? Number(cart.total_value.toFixed(2))
+          : 0
+      );
       setDuration(typeof cart.duration === "number" ? cart.duration : 0);
     } catch (e) {
       console.error("Failed to load cart", e);
+    }
+  }
+
+  async function cleanupDuplicateCarts() {
+    try {
+      const res = await fetch("/api/cart/cleanup", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+      });
+      if (!res.ok) {
+        console.error(
+          "Failed to cleanup duplicate carts:",
+          res.status,
+          res.statusText
+        );
+        return;
+      }
+      const result = await res.json();
+      console.log("Cleanup result:", result);
+      // Recarrega o carrinho após a limpeza
+      await refresh();
+    } catch (e) {
+      console.error("Failed to cleanup duplicate carts", e);
     }
   }
 
@@ -50,11 +92,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify(body),
       });
-      if (!res.ok) return;
+      if (!res.ok) {
+        console.error("Cart mutation failed:", res.status, res.statusText);
+        return;
+      }
       const cart = await res.json();
       const its = (cart.items as CartItem[]) || [];
       setItems(its);
-      setPrice(typeof cart.total_value === "number" ? Number(cart.total_value.toFixed(2)) : 0);
+      setPrice(
+        typeof cart.total_value === "number"
+          ? Number(cart.total_value.toFixed(2))
+          : 0
+      );
       setDuration(typeof cart.duration === "number" ? cart.duration : 0);
     } catch (e) {
       console.error("Failed to mutate cart", e);
@@ -62,7 +111,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
-    void refresh();
+    const initializeCart = async () => {
+      // Primeiro limpa carrinhos duplicados
+      await cleanupDuplicateCarts();
+      // Depois recarrega o carrinho
+      await refresh();
+    };
+    void initializeCart();
   }, []);
 
   return (
@@ -77,6 +132,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         removeCartItem: (id) => void mutate({ action: "remove", id }),
         clearCart: () => void mutate({ action: "clear" }),
         refresh: () => void refresh(),
+        cleanupDuplicateCarts: () => cleanupDuplicateCarts(),
       }}
     >
       {children}

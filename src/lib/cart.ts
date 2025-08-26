@@ -18,20 +18,43 @@ export async function requireClient() {
 }
 
 export async function getOrCreateOpenCart(clientId: number) {
-  const existing = await prisma.order.findFirst({
+  // Primeiro, vamos pegar todos os carrinhos abertos para este cliente
+  const openCarts = await prisma.order.findMany({
     where: { client_id: clientId, status: "Cart" },
+    orderBy: { order_date: "desc" },
   });
-  if (existing) return existing;
 
-  return prisma.order.create({
-    data: {
-      client_id: clientId,
-      items: [],
-      total_value: 0,
-      duration: 0,
-      status: "Cart",
-    },
-  });
+  if (openCarts.length === 0) {
+    // Se não há carrinhos, cria um novo
+    return prisma.order.create({
+      data: {
+        client_id: clientId,
+        items: [],
+        total_value: 0,
+        duration: 0,
+        status: "Cart",
+      },
+    });
+  }
+
+  if (openCarts.length === 1) {
+    // Se há apenas um carrinho, retorna ele
+    return openCarts[0];
+  }
+
+  // Se há múltiplos carrinhos, mantém apenas o mais recente e remove os outros
+  const [latestCart, ...oldCarts] = openCarts;
+
+  // Remove os carrinhos antigos
+  if (oldCarts.length > 0) {
+    await prisma.order.deleteMany({
+      where: {
+        id: { in: oldCarts.map((cart) => cart.id) },
+      },
+    });
+  }
+
+  return latestCart;
 }
 
 export type CartItem = {
