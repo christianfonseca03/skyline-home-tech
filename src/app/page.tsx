@@ -25,7 +25,7 @@ export default function Home() {
             </h2>
             <SearchBar />
           </div>
-          <div className="flex flex-col justify-center items-center border-4 rounded-3xl border-success shadow-2xl shadow-gray-500 px-6 py-24 ">
+          <div className="flex flex-col justify-center items-center border-4 rounded-3xl border-success shadow-lg shadow-gray-500 px-6 py-24 ">
             <h2 className="text-3xl font-semibold mb-8 text-center">
               Membership
             </h2>

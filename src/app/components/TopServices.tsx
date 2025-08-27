@@ -54,7 +54,7 @@ export default function TopServices() {
   };
 
   return (
-    <section className="pt-12 pb-12 bg-homePageGray-100 flex flex-col items-center justify-center">
+    <section className=" pb-12 bg-homePageGray-100 flex flex-col items-center justify-center">
       <h1 className="text-center text-5xl pb-16 font-extralight bg-newBlue-200 w-11/12 pt-8 rounded-t-lg">
         Top Services
       </h1>

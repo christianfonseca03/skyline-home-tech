@@ -8,7 +8,7 @@ export default function PayLater() {
   const text = `Wanting to get away from cable? We're here to help!`;
   const text2 = `Book a free "Cutting the Cord" consultation today`;
   return (
-    <section className="bg-homePageGray-100 flex flex-col items-center justify-center py-8 lg:py-12 font-extralight">
+    <section className="bg-homePageGray-100 flex flex-col items-center justify-center py-8 lg:py-16 font-extralight">
       <div className="flex text-3xl mb-4">
         <img src={asset1.src} alt="Asset 1" className="w-16 h-16" />
         <p className="lg:mx-20 text-center mx-0">
