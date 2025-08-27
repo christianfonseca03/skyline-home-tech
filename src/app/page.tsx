@@ -11,21 +11,21 @@ export default function Home() {
     <>
       <Header />
       <main className="pt-20 bg-newBlue-100 text-white">
-        <section className="lg:h-[calc(100vh-5rem)] flex lg:flex-row flex-col lg:justify-around lg:items-center items-center mb-16">
+        <section className="lg:h-[calc(100vh-5rem)] flex lg:flex-row flex-col lg:justify-around lg:items-center items-center mb-12">
           <div className="flex flex-col items-start justify-start">
             <h1 className="lg:text-7xl text-5xl leading-snug lg:text-start text-center font-extralight mb-4">
               Unlimited <br /> In-Home <br />
               Tech Services
             </h1>
             <h2 className="text-xl mb-12 lg:mb-0 text-center lg:text-start font-extralight">
-              <span className="text-accent">Quality</span>,{" "}
-              <span className="text-accent">speed</span> and{" "}
-              <span className="text-accent">efficiency</span> in each <br />{" "}
+              <span className="text-success">Quality</span>,{" "}
+              <span className="text-success">speed</span> and{" "}
+              <span className="text-success">efficiency</span> in each <br />{" "}
               service.
             </h2>
             <SearchBar />
           </div>
-          <div className="flex flex-col justify-center items-center border-4 rounded-3xl border-accent shadow-2xl shadow-gray-500 px-6 py-24 ">
+          <div className="flex flex-col justify-center items-center border-4 rounded-3xl border-success shadow-2xl shadow-gray-500 px-6 py-24 ">
             <h2 className="text-3xl font-semibold mb-8 text-center">
               Membership
             </h2>
@@ -38,7 +38,7 @@ export default function Home() {
             </h3>
             <button
               role="button"
-              className="btn btn-outline btn-accent w-2/4 mt-8 rounded-full lg:text-lg text-base"
+              className="btn btn-accent text-white w-2/4 mt-8 rounded-full lg:text-lg text-base"
             >
               <Link href={"/membership"}>More info here</Link>
             </button>
@@ -47,8 +47,8 @@ export default function Home() {
         <PayLater />
         <TopServices />
         <GoogleReviews />
-        <div className="bg-homePageGray-100 flex flex-col justify-center items-center pb-16">
-          <h2 className="text-3xl font-extralight text-newBlue-300 text-center">
+        <div className="bg-homePageGray-100 flex flex-col justify-center items-center py-12">
+          <h2 className="text-3xl font-extralight text-success text-center">
             Ready to manage your services?
           </h2>
           <button

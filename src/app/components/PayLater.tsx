@@ -8,13 +8,13 @@ export default function PayLater() {
   const text = `Wanting to get away from cable? We're here to help!`;
   const text2 = `Book a free "Cutting the Cord" consultation today`;
   return (
-    <section className="bg-homePageGray-100 flex flex-col items-center justify-center py-4 lg:py-14 font-extralight">
+    <section className="bg-homePageGray-100 flex flex-col items-center justify-center py-8 lg:py-12 font-extralight">
       <div className="flex text-3xl mb-4">
         <img src={asset1.src} alt="Asset 1" className="w-16 h-16" />
         <p className="lg:mx-20 text-center mx-0">
-          Schedule Your Service <span className="text-accent">Now</span>
+          Schedule Your Service <span className="text-success">Now</span>
           <br />
-          Pay <span className="text-accent">Later</span> At the Appointment
+          Pay <span className="text-success">Later</span> At the Appointment
         </p>
         <img src={asset2.src} alt="Asset 2" className="w-16 h-16" />
       </div>
@@ -27,7 +27,7 @@ export default function PayLater() {
       </div>
       <button
         role="button"
-        className="btn btn-accent mt-8 rounded-full text-base"
+        className="btn btn-accent mt-6 rounded-full text-base"
       >
         <Link href={"/membership"}>Consultation</Link>
       </button>
