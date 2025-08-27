@@ -47,7 +47,7 @@ export default function Home() {
         <PayLater />
         <TopServices />
         <GoogleReviews />
-        <div className="bg-homePageGray-100 flex flex-col justify-center items-center py-12">
+        <div className="bg-homePageGray-100 flex flex-col justify-center items-center pt-2 pb-12">
           <h2 className="text-3xl font-extralight text-success text-center">
             Ready to manage your services?
           </h2>
