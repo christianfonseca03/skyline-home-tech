@@ -1,22 +1,37 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export default function Form() {
+  const widgetRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const script = document.createElement("script");
     script.src = "https://static.elfsight.com/platform/platform.js";
     script.async = true;
     script.setAttribute("data-elfsight-app-lazy", "true");
+
+    script.onload = () => {
+      // O script foi carregado, o widget deve aparecer em breve
+      console.log("Elfsight script loaded successfully");
+    };
+
+    script.onerror = () => {
+      console.error("Failed to load Elfsight script");
+    };
+
     document.body.appendChild(script);
 
     return () => {
-      document.body.removeChild(script);
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
     };
   }, []);
 
   return (
-    <div className="max-w-md w-full mx-auto scale-75">
+    <div className="w-full mx-auto bg-newBlue-100">
       <div
+        ref={widgetRef}
         className="elfsight-app-b1af422f-f8fb-48ff-a991-173d05be1619"
         data-elfsight-app-lazy
       ></div>

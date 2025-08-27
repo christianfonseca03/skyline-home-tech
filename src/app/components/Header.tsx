@@ -50,12 +50,7 @@ export default function Header() {
               </ul>
             </li>
             <li>
-              <Link
-                href={"https://forms.gle/UMdJH9qnnAPMEp6B6"}
-                target="_blank"
-              >
-                Consultation
-              </Link>
+              <Link href={"/consultation"}>Consultation</Link>
             </li>
             <li>
               <Link href={"/membership"}>Membership</Link>
@@ -97,9 +92,7 @@ export default function Header() {
             </details>
           </li>
           <li>
-            <Link href={"https://forms.gle/UMdJH9qnnAPMEp6B6"} target="_blank">
-              Consultation
-            </Link>
+            <Link href={"/consultation"}>Consultation</Link>
           </li>
           <li>
             <Link href={"/membership"}>Membership</Link>
