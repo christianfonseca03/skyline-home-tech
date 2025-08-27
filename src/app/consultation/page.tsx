@@ -50,7 +50,7 @@ export default function ConsultationPage() {
   }, []);
 
   return (
-    <div className="w-full h-full flex flex-col bg-newBlue-100">
+    <div className="w-full min-h-screen h-full flex flex-col bg-newBlue-100">
       <Header />
       <div className="flex-1 flex items-center justify-center pt-20">
         <div ref={formContainerRef} className="relative">
