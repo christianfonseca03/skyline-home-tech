@@ -18,18 +18,21 @@ export default function AboutUs() {
     <>
       <Header />
       <main className="pt-20 bg-newBlue-100 min-h-screen w-full text-white">
-        <div className="container mx-auto py-8 flex flex-col items-center justify-center">
-          <div className="flex flex-col md:flex-row gap-8 items-start">
-            <div className="w-full md:flex-1 space-y-6">
-              <h1 className="text-5xl font-extralight text-center mb-8">
+        <div className="container mx-auto py-8 px-4">
+          <div className="flex flex-col lg:flex-row gap-12 items-start max-w-7xl mx-auto">
+            {/* Text Content - Smaller on desktop to give more space to Instagram */}
+            <div className="w-full lg:w-3/5 space-y-6">
+              <h1 className="text-5xl font-extralight text-center mb-12">
                 About Us
               </h1>
-              <p className=" leading-relaxed">{paragraph1}</p>
-              <p className=" leading-relaxed">{paragraph2}</p>
-              <p className=" leading-relaxed">{paragraph3}</p>
-              <p className=" leading-relaxed">{paragraph4}</p>
+              <p className="text-lg leading-relaxed">{paragraph1}</p>
+              <p className="text-lg leading-relaxed">{paragraph2}</p>
+              <p className="text-lg leading-relaxed">{paragraph3}</p>
+              <p className="text-lg leading-relaxed">{paragraph4}</p>
             </div>
-            <div className="w-full md:flex-1 flex flex-col items-center justify-center">
+
+            {/* Instagram Feed - Larger on desktop */}
+            <div className="w-full lg:w-3/5 flex justify-center">
               <InstagramFeed />
             </div>
           </div>
