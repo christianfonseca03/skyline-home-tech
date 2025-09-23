@@ -33,5 +33,8 @@ export async function POST(
     },
   });
 
-  return new Response("Agendamento recebido com sucesso", { status: 200 });
+  // Retornando um objeto JSON com a URL para a página de agendamento
+  return Response.json({ 
+    url: "/appointment" 
+  });
 }

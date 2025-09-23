@@ -36,7 +36,7 @@ export default function CartIcon() {
           <span className="font-bold text-lg">{itemsOnCart} Items</span>
           <span className="text-info">Subtotal: ${cartPrice}</span>
           <div className="card-actions">
-            <Link href={"/myCart"} className="w-full">
+            <Link href={"/cartCheckout"} className="w-full">
               <button className="btn btn-accent btn-block flex">
                 View cart
               </button>

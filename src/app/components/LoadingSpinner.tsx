@@ -5,7 +5,7 @@ interface LoadingSpinnerProps {
 }
 
 export default function LoadingSpinner({
-  message = "Carregando...",
+  message = "Loading...",
   subMessage,
   size = "md",
 }: LoadingSpinnerProps) {
