@@ -4,7 +4,7 @@ import Header from "../components/Header";
 import { useCart } from "../components/utils/useCart";
 import { useDatabaseUser } from "../components/utils/useDatabaseUser";
 import { useState } from "react";
-import { X, Plus, Minus } from "lucide-react";
+import { X, Plus, Minus, ShoppingCart, Calendar, AlertTriangle, Check } from "lucide-react";
 
 export default function CheckoutPage() {
   const { 
@@ -44,126 +44,159 @@ export default function CheckoutPage() {
   return (
     <>
       <Header />
-      <main className="pt-28 bg-bgBlue-200 min-h-screen text-white flex flex-col items-center">
-        <div className="bg-bgBlue-300 h-min md:w-3/4 w-full xl:px-80 md:px-20 lg:px-36 shadow-xl">
-          <h1 className="text-center text-4xl font-medium pb-8 pt-8">
-            MY CART
-          </h1>
-          <ul className="flex flex-col justify-center">
-            {cartItems.map((item) => (
-              <li
-                className="grid grid-cols-5 md:gap-8 pb-2 py-4 md:py2 pl-8 md:pl-0"
-                key={item.id}
-              >
-                <p className="col-span-2">{item.name}</p>
-                <p className="col-span-1">${item.price}</p>
-                <p className="col-span-1">{item.quantity}x</p>
-                {!terms && (
-                  <div className="flex md:flex-row flex-col justify-start items-start">
-                    <button
-                      className="col-span-1"
-                      onClick={() => {
-                        increaseCartItem(item.id);
-                      }}
-                      disabled={terms}
+      <main className="pt-28 bg-bgBlue-300 min-h-screen text-gray-100">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="bg-bgBlue-200 rounded-xl shadow-2xl p-6 md:p-8 border border-bgBlue-100">
+            <div className="flex items-center justify-center gap-3 mb-8">
+              <ShoppingCart className="w-8 h-8 text-accent" />
+              <h1 className="text-3xl md:text-4xl font-bold text-center">
+                My Cart
+              </h1>
+            </div>
+            
+            {cartItems.length > 0 ? (
+              <div className="space-y-6">
+                <div className="bg-bgBlue-300 rounded-lg p-4 border border-bgBlue-100">
+                  {cartItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className="flex flex-col md:flex-row items-start md:items-center justify-between py-4 border-b border-bgBlue-100 last:border-0 gap-4"
                     >
-                      <Plus className="text-white" />
-                    </button>
-                    <button
-                      className="col-span-1 py-2 md:py-0 px-0 md:px-4"
-                      onClick={() => {
-                        decreaseCartItem(item.id);
-                      }}
-                      disabled={terms}
-                    >
-                      <Minus className="text-white" />
-                    </button>
-                    <button
-                      className="col-span-1"
-                      onClick={() => {
-                        removeCartItem(item.id);
-                      }}
-                      disabled={terms}
-                    >
-                      <X className="text-red-500" />
-                    </button>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-          <h2 className="pt-4 text-xl text-center">Total: ${cartPrice}</h2>
-          <div className="flex justify-center">
-            {databaseUser ? (
-              <div className="flex flex-col justify-center mt-8 px-8 md:px-0">
-                {cartItems.length > 0 && (
-                  <>
-                    <span className="text-red-500 text-center">Warning:</span>
-                    <span className="text-center">
-                      You will be redirected to the scheduling page. Please do not
-                      close your window. <br />
-                      The payment will be done at your appointment.
-                    </span>
-                    <div className="form-control">
-                      <label className="cursor-pointer label pt-4">
-                        <span className="label-text text-white">
-                          I agree with the{" "}
-                          <Link href={"/TermsandServices.pdf"} target="_blank">
-                            <span className="hover:text-accent">
-                              terms and conditions
-                            </span>
-                          </Link>
-                        </span>
+                      <div className="flex-1">
+                        <h3 className="text-lg font-medium">{item.name}</h3>
+                        <div className="flex items-center gap-3 mt-1">
+                          <span className="text-accent font-semibold">${item.price}</span>
+                          <span className="bg-buttonBlue-100 px-2 py-1 rounded-md text-sm">
+                            Qty: {item.quantity}
+                          </span>
+                        </div>
+                      </div>
+                      
+                      {!terms && (
+                        <div className="flex items-center gap-2">
+                          <button
+                            className="p-2 rounded-full hover:bg-bgBlue-500 transition-colors"
+                            onClick={() => increaseCartItem(item.id)}
+                            disabled={terms}
+                            aria-label="Increase quantity"
+                          >
+                            <Plus className="w-5 h-5 text-accent" />
+                          </button>
+                          <button
+                            className="p-2 rounded-full hover:bg-bgBlue-500 transition-colors"
+                            onClick={() => decreaseCartItem(item.id)}
+                            disabled={terms}
+                            aria-label="Decrease quantity"
+                          >
+                            <Minus className="w-5 h-5 text-accent" />
+                          </button>
+                          <button
+                            className="p-2 rounded-full hover:bg-bgBlue-500 transition-colors"
+                            onClick={() => removeCartItem(item.id)}
+                            disabled={terms}
+                            aria-label="Remove item"
+                          >
+                            <X className="w-5 h-5 text-red-400" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="flex justify-between items-center bg-bgBlue-300 rounded-lg p-4 border border-bgBlue-100">
+                  <span className="text-lg">Total</span>
+                  <span className="text-2xl font-bold text-accent">${cartPrice}</span>
+                </div>
+                
+                {databaseUser ? (
+                  <div className="space-y-6">
+                    <div className="bg-bgBlue-300 rounded-lg p-4 border border-bgBlue-100">
+                      <div className="flex items-start gap-3 mb-3">
+                        <AlertTriangle className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-1" />
+                        <div>
+                          <p className="font-medium text-yellow-400">Important</p>
+                          <p className="text-gray-300">
+                            You will be redirected to the scheduling page. Please do not
+                            close your window. The payment will be done at your appointment.
+                          </p>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-3 mt-4 bg-bgBlue-200 p-3 rounded-lg">
                         <input
                           type="checkbox"
+                          id="terms"
                           className="checkbox checkbox-accent"
                           checked={terms}
                           onChange={handleSetTerms}
                         />
-                      </label>
+                        <label htmlFor="terms" className="cursor-pointer text-gray-200">
+                          I agree with the{" "}
+                          <Link href={"/TermsandServices.pdf"} target="_blank" className="text-newBlue-300 underline hover:text-accent/80 transition-colors">
+                            terms and conditions
+                          </Link>
+                        </label>
+                      </div>
                     </div>
+                    
                     {terms ? (
                       <button
-                        role="button"
-                        className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
+                        className="w-full bg-buttonBlue-100 hover:bg-accent/90 text-gray-100 font-medium py-3 px-6 rounded-lg transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2"
                         onClick={() => handleScheduling(databaseUser.id)}
                       >
-                        Schedule
+                        <Calendar className="w-5 h-5" />
+                        Schedule Appointment
                       </button>
                     ) : (
                       <button
-                        role="button"
-                        className="btn btn-outline btn-accent mt-8 mb-8 rounded-full lg:text-lg text-base"
-                        disabled={cartItems.length === 0}
+                        className="w-full bg-bgBlue-300  text-gray-300 font-medium py-3 px-6 rounded-lg flex items-center justify-center gap-2"
+                        disabled
                       >
-                        {cartItems.length === 0 ? "Add items to checkout" : "Check terms"}
+                        <Check className="w-5 h-5" />
+                        {cartItems.length === 0 ? "Add items to checkout" : "Accept terms to continue"}
                       </button>
                     )}
-                  </>
-                )}
-                {cartItems.length === 0 && (
-                  <div className="text-center mb-8">
-                    <p className="text-gray-300 mb-4">Your cart is empty.</p>
-                    <Link href="/">
-                      <button className="btn btn-outline btn-accent rounded-full lg:text-lg text-base">
-                        Explore Products
-                      </button>
-                    </Link>
+                  </div>
+                ) : (
+                  <div className="space-y-4 text-center">
+                    <button
+                      className="w-full bg-accent hover:bg-accent/90 text-gray-100 font-medium py-3 px-6 rounded-lg transition-all transform hover:scale-[1.02]"
+                      onClick={handleMessageTrue}
+                    >
+                      {message ? "Sign Up" : "Checkout"}
+                    </button>
+                    
+                    {message && (
+                      <div className="flex items-center justify-center gap-2 text-red-400">
+                        <AlertTriangle className="w-5 h-5" />
+                        <p>You must log in to continue</p>
+                      </div>
+                    )}
+                    
+                    {message && (
+                      <Link href="/login" className="inline-block mt-2 text-accent hover:underline">
+                        Login Page
+                      </Link>
+                    )}
                   </div>
                 )}
               </div>
             ) : (
-              <div className="flex flex-col items-center mt-8 mb-8">
-                <button
-                  role="button"
-                  className="btn btn-outline btn-accent rounded-full lg:text-lg text-base"
-                  onClick={handleMessageTrue}
-                >
-                  {message ? <Link href={"/login"}>Sign Up</Link> : "Checkout"}
-                </button>
-                {message && (
-                  <p className="text-red-400 mt-2">Você precisa fazer login para continuar</p>
-                )}
+              <div className="text-center py-12 space-y-6">
+                <div className="flex flex-col items-center gap-4">
+                  <ShoppingCart className="w-16 h-16 text-bgBlue-300" />
+                  <h2 className="text-2xl font-medium text-gray-300">Your cart is empty</h2>
+                  <p className="text-gray-400 max-w-md">
+                    Looks like you haven&apos;t added any services to your cart yet.
+                  </p>
+                </div>
+                
+                <Link href="/">
+                  <button className="bg-accent hover:bg-accent/90 text-gray-100 font-medium py-3 px-6 rounded-lg transition-all transform hover:scale-[1.02] mt-4">
+                    Explore Services
+                  </button>
+                </Link>
               </div>
             )}
           </div>

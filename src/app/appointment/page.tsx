@@ -12,6 +12,7 @@ export default function Appointment() {
 
   useEffect(() => {
     clearCart();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const biggestId = Math.max(...(userOrders ?? [])?.map((order) => order.id));
@@ -31,7 +32,7 @@ export default function Appointment() {
     return <div>Error: {error.message}</div>;
   }
   return (
-    <div className="bg-bgBlue-300 text-white min-h-screen flex flex-col items-center">
+    <div className="bg-newBlue-100 text-white min-h-screen flex flex-col items-center">
       <Header />
       <h1 className="my-4 text-lg pt-28">Set Up Appointment Date</h1>
       <Cal
