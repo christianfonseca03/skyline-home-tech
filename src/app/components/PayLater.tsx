@@ -123,7 +123,7 @@ export default function PayLater() {
         role="button"
         className="btn btn-accent mt-6 rounded-full text-base"
       >
-        <Link href={"/membership"}>Consultation</Link>
+        <Link href={"/consultation"}>Consultation</Link>
       </button>
     </section>
   );
