@@ -10,8 +10,7 @@ export default function SearchBar() {
   const router = useRouter();
 
   const handleSelect = (product: any, categorySlug: string) => {
-    router.push(`/${categorySlug}#product-${product.id}`);
-    console.log(product.id, "o id ta aqui")
+    router.push(`/${categorySlug}/${product.id}`);
   };
 
   const filteredProducts = Object.entries(services)

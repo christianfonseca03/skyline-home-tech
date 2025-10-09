@@ -37,7 +37,7 @@ export default function CheckoutPage() {
       const body = await response.json();
       window.open(body.url, "_self");
     } catch (error) {
-      console.error("Erro ao agendar:", error);
+      console.error("Error scheduling appointment:", error);
     }
   };
 

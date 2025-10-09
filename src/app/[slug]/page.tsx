@@ -1,20 +1,10 @@
-"use client";
-
+import { Metadata } from "next";
 import products from "../../../products.json";
 import Header from "../components/Header";
 import { Categories } from "../types/categoriesType";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { FreeMode, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/free-mode";
-import { useRef, useEffect } from "react";
 import Image from "next/image";
-import { useCart } from "../components/utils/useCart";
 import Link from "next/link";
-import { useDatabaseUser } from "../components/utils/useDatabaseUser";
-import { useRouter } from "next/navigation";
-import Check from "../../../public/assets/check.png";
+import { notFound } from "next/navigation";
 
 interface CategoryProps {
   params: {
@@ -22,179 +12,152 @@ interface CategoryProps {
   };
 }
 
-export default function CategoryPage({ params }: CategoryProps) {
-  const router = useRouter();
+export async function generateMetadata({ params }: CategoryProps): Promise<Metadata> {
   const categories: Categories = products;
   const selectedCategory = categories[params.slug];
-  const swiperRef = useRef<any>(null);
-  const { addCartItem } = useCart();
-  const { databaseUser } = useDatabaseUser();
+  
+  if (!selectedCategory) {
+    return {
+      title: "Category Not Found - Skyline Home Tech",
+    };
+  }
 
-  useEffect(() => {
-    if (!selectedCategory) {
-      router.replace("/404");
-      return;
-    }
-
-    const hash = window.location.hash;
-    if (hash.startsWith("#product-")) {
-      const productId = parseInt(hash.replace("#product-", ""), 10);
-      const slideIndex = selectedCategory.products.findIndex(
-        (product) => product.id === productId
-      );
-      if (slideIndex !== -1) {
-        swiperRef.current?.swiper.slideTo(slideIndex);
-      }
-    }
-  }, [selectedCategory, router]);
-
-  const handleSlideTo = (index: number) => {
-    swiperRef.current?.swiper.slideTo(index);
+  return {
+    title: `${selectedCategory.category_name} Services - Skyline Home Tech`,
+    description: `Professional ${selectedCategory.category_name.toLowerCase()} services. ${selectedCategory.description.join(" ")}`,
+    openGraph: {
+      title: `${selectedCategory.category_name} Services - Skyline Home Tech`,
+      description: `Professional ${selectedCategory.category_name.toLowerCase()} services. ${selectedCategory.description.join(" ")}`,
+      type: "website",
+    },
   };
+}
+
+export default function CategoryPage({ params }: CategoryProps) {
+  const categories: Categories = products;
+  const selectedCategory = categories[params.slug];
 
   if (!selectedCategory) {
-    return <div>Loading...</div>;
+    notFound();
   }
 
   return (
     <>
       <Header />
-      <main className="pt-20 flex flex-col justify-center items-center bg-gradient-to-b bg-newBlue-100 text-white">
-        <section className="flex flex-col text-center mb-16 lg:mt-4 mt-10">
-          <h1 className="lg:text-5xl text-3xl mt-8">
-            {selectedCategory.category_name}
-          </h1>
-          <div className="relative min-w-96 min-h-96 lg:min-h-[500px] lg:min-w-[500px] z-10">
-            <Image
-              src={`/assets/${selectedCategory.img}.svg`}
-              alt={`${selectedCategory.category_name} banner`}
-              fill
-              priority
-              className="object-contain"
-            />
+      <main className="pt-20 min-h-screen bg-newBlue-100 text-white">
+        {/* Category Header */}
+        <section className="relative flex flex-col items-center text-center py-20 lg:py-28 overflow-hidden">
+          
+          {/* Content */}
+          <div className="relative z-10 flex flex-col items-center">
+            {/* Icon container with enhanced styling */}
+            <div className="relative group mb-12">
+              <div className="relative w-56 h-36 lg:w-80 lg:h-48 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 shadow-2xl group-hover:scale-105 transition-all duration-500 overflow-hidden">
+                <Image
+                  src={`/assets/${selectedCategory.img}.svg`}
+                  alt={`${selectedCategory.category_name} icon`}
+                  fill
+                  priority
+                  className="object-cover filter drop-shadow-lg"
+                />
+              </div>
+            </div>
+
+            {/* Title with enhanced typography */}
+            <div className="mb-8 space-y-2">
+              <h1 className="text-5xl lg:text-7xl font-extralight text-white leading-tight">
+                {selectedCategory.category_name}
+              </h1>
+              <div className="w-24 h-[1px] bg-white mx-auto rounded-full"></div>
+            </div>
+
+            {/* Description with improved styling */}
+            <div className="max-w-3xl px-8">
+              {selectedCategory.description.map((desc, index) => (
+                <p key={index} className="text-xl lg:text-2xl mb-3 text-gray-100 leading-relaxed font-light">
+                  {desc}
+                </p>
+              ))}
+            </div>
           </div>
-          {selectedCategory.description.map((desc, index) => (
-            <p key={index} className="text-xl mb-1 px-8 lg:px-0">
-              {desc}
-            </p>
-          ))}
         </section>
-        <div className="flex flex-col w-full items-center">
-          <h2 className="text-3xl mb-8">Our Services:</h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 px-8 lg:px-[5%] mb-16">
-            {selectedCategory.products.map((product, index) => (
-              <button
-                key={product.id}
-                onClick={() => handleSlideTo(index)}
-                className="btn btn-outline text-white"
-              >
-                {product.name}
-              </button>
-            ))}
-          </div>
-          <Swiper
-            breakpoints={{
-              340: { slidesPerView: 1, spaceBetween: 15 },
-              700: { slidesPerView: 2, spaceBetween: 15 },
-            }}
-            freeMode={true}
-            pagination={{ clickable: true }}
-            modules={[FreeMode, Pagination]}
-            loop={true}
-            ref={swiperRef}
-            className="max-w-[95%] lg:max-w-[90%]"
-          >
+
+        {/* Products Grid */}
+        <section className="px-8 lg:px-16 pb-16">
+          <h2 className="text-3xl font-extralight text-center mb-12">Our Services</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
             {selectedCategory.products.map((product) => (
-              <SwiperSlide key={product.id} id={`product-${product.id}`}>
-                <div className="card w-full mb-16 bg-homePageGray-100 shadow-lg">
-                  <div className="lg:h-64 h-80 lg:rounded-t-lg rounded-lg text-white">
-                    <h2 className="text-center pt-3 text-2xl lg:text-3xl mb-6">
+              <Link
+                key={product.id}
+                href={`/${params.slug}/${product.id}`}
+                className="group"
+              >
+                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 h-44 transition-all duration-300 hover:bg-white/20 hover:scale-105 hover:shadow-xl border border-white/20">
+                  <div className="flex flex-col h-full">
+                    <h3 className="text-lg font-extralight mb-3 group-hover:text-blue-200 transition-colors line-clamp-2 min-h-[3.5rem]">
                       {product.name}
-                    </h2>
-                    <ul>
-                      {product.description?.map((desc, index) => (
-                        <li key={index} className="lg:mt-2 mt-1 text-base pl-8">
-                          <img
-                            src={Check.src}
-                            alt="Check"
-                            className="inline-block w-4 h-4 mr-2"
-                          />
-                          {desc}
-                        </li>
-                      ))}
-                    </ul>
-                    {product.notes && (
-                      <p className="lg:text-sm text-xs ml-8 lg:mt-4 mt-2">
-                        * {product.notes}
-                      </p>
-                    )}
-                  </div>
-                  <div className="card-body">
-                    <h2 className="card-title lg:text-2xl">Pricing</h2>
-                    <p>Members price: {product.member_price}</p>
-                    <p>Non-Members price: {product.non_member_price}</p>
-                    {product.consultation ? (
-                      <div
-                        role="button"
-                        className="btn btn-accent mt-8 rounded-full flex"
-                      >
-                        <Link
-                          href={"https://forms.gle/UMdJH9qnnAPMEp6B6"}
-                          target="_blank"
-                          className="w-full"
-                        >
-                          Consultation
-                        </Link>
+                    </h3>
+                    
+                    <div className="mt-auto">
+                      {product.consultation ? (
+                        <div className="text-center mb-3">
+                          <p className="text-lg font-bold text-newBlue-300">
+                            Needs Consultation
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="flex justify-between items-center mb-3">
+                          <div>
+                            <p className="text-xs text-gray-300">Member</p>
+                            <p className="text-lg font-bold text-newBlue-300">
+                              {product.member_price === 0 
+                                ? 'FREE' 
+                                : typeof product.member_price === 'string'
+                                  ? product.member_price
+                                  : `$${Number(product.member_price).toFixed(2)}`
+                              }
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-xs text-gray-300">Non-Member</p>
+                            <p className="text-sm text-gray-200">
+                              {typeof product.non_member_price === 'string'
+                                ? product.non_member_price
+                                : `$${Number(product.non_member_price).toFixed(2)}`
+                              }
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                      
+                      <div className="text-center">
+                        <span className="inline-block bg-buttonBlue-100 text-white px-3 py-1.5 rounded-lg text-xs font-medium group-hover:bg-newBlue-200 transition-colors w-full">
+                          View Details →
+                        </span>
                       </div>
-                    ) : (
-                      <div
-                        role="button"
-                        className="btn btn-accent mt-8 rounded-full"
-                        onClick={() => {
-                          addCartItem({
-                            id: product.id,
-                            name: product.name,
-                            duration: product.duration,
-                            price: databaseUser?.member
-                              ? product.member_price
-                              : product.non_member_price,
-                          });
-                        }}
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="h-5 w-5"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
-                          />
-                        </svg>
-                        Add to Cart
-                      </div>
-                    )}
+                    </div>
                   </div>
                 </div>
-              </SwiperSlide>
+              </Link>
             ))}
-          </Swiper>
-        </div>
-        <div className="flex flex-col items-center mt-10 lg:mt-8 mb-10 lg:mb-12">
-          <p className="text-center px-10">
-            Project in Doubt? Schedule a Consultation, We&apos;ll Deploy
-            Advanced Tech for You!
-          </p>
-          <Link href="https://forms.gle/UMdJH9qnnAPMEp6B6" target="_blank">
-            <button className="btn btn-accent mt-8 rounded-full text-lg">
-              Consultation
-            </button>
-          </Link>
-        </div>
+          </div>
+        </section>
+
+        {/* Call to Action */}
+        <section className="text-center py-16 px-8">
+          <div className="max-w-2xl mx-auto">
+            <h3 className="text-2xl font-bold mb-4">Need Help Choosing?</h3>
+            <p className="text-lg mb-8">
+              Our experts are here to help you find the perfect solution for your needs.
+            </p>
+            <Link
+              href="/consultation"
+              className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-colors"
+            >
+              Schedule Free Consultation
+            </Link>
+          </div>
+        </section>
       </main>
     </>
   );
