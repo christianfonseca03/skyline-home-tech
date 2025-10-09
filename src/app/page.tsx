@@ -51,12 +51,12 @@ export default function Home() {
           <h2 className="text-3xl font-extralight text-success text-center">
             Ready to manage your services?
           </h2>
-          <button
-            role="button"
+          <Link 
+            href="/login"
             className="btn btn-outline rounded-full text-lg my-4 lg:w-2/12 w-5/12 text-white hover:bg-newBlue-200 hover:text-white"
           >
-            <Link href={"/login"}>Login</Link>
-          </button>
+            Login
+          </Link>
         </div>
       </main>
       <Footer />
