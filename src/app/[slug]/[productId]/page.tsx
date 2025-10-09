@@ -32,6 +32,13 @@ export default function ProductPage({ params }: ProductProps) {
   }
 
   const handleAddToCart = async () => {
+    // Verificar se o usuário está logado
+    if (!databaseUser) {
+      // Redirecionar para a página de login se não estiver logado
+      window.location.href = '/login';
+      return;
+    }
+
     setIsAdding(true);
     try {
       await addCartItem({

@@ -43,6 +43,13 @@ export default function TopServices() {
   ];
 
   const handleAddToCart = (product: any) => {
+    // Verificar se o usuário está logado
+    if (!databaseUser) {
+      // Redirecionar para a página de login se não estiver logado
+      window.location.href = '/login';
+      return;
+    }
+
     addCartItem({
       id: product.id,
       duration: product.duration,
