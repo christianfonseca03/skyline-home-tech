@@ -28,19 +28,19 @@ export default function ProfileIcon() {
   }, [logoutCompleted]);
 
   const dropdownTrigger = sessionExists ? (
-    <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
+    <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar text-base-content">
       <CircleUser />
     </div>
   ) : (
     <Link href="/login">
-      <button className="btn btn-accent rounded-full px-8">Login</button>
+      <button className="btn btn-outline rounded-full px-8 border-secondary text-base-content hover:bg-secondary hover:text-secondary-content">Login</button>
     </Link>
   );
 
   const dropdownContent = sessionExists ? (
     <ul
       tabIndex={0}
-      className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-bgBlue-300 rounded-box w-52"
+      className="menu menu-sm dropdown-content mt-3 z-[1] p-2 bg-base-100 text-base-content border border-secondary/40 rounded-box w-52"
     >
       <li>
         <Link

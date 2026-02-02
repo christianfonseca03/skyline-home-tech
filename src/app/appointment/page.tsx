@@ -22,7 +22,7 @@ export default function Appointment() {
 
   if (isLoading || !orderDuration) {
     return (
-      <h1 className="bg-bgBlue-300 text-white min-h-screen min-w-screen text-center text-xl pt-4">
+      <h1 className="bg-homePageGray-100 text-white min-h-screen min-w-screen text-center text-xl pt-4">
         Loading Calendar avaiability...
       </h1>
     );
@@ -32,7 +32,7 @@ export default function Appointment() {
     return <div>Error: {error.message}</div>;
   }
   return (
-    <div className="bg-newBlue-100 text-white min-h-screen flex flex-col items-center">
+    <div className="bg-homePageGray-100 text-white min-h-screen flex flex-col items-center">
       <Header />
       <h1 className="my-4 text-lg pt-28">Set Up Appointment Date</h1>
       <Cal

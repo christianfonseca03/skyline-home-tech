@@ -43,7 +43,7 @@ export default function AboutUs() {
   return (
     <>
       <Header />
-      <main className="pt-20 bg-newBlue-100 min-h-screen w-full text-white">
+      <main className="pt-20 bg-homePageGray-100 min-h-screen w-full text-white">
         <div className="py-16">
           <div className="container mx-auto px-4">
             <div className="text-center max-w-3xl mx-auto">

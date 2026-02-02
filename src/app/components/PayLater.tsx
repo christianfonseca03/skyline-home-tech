@@ -1,16 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Phone } from "lucide-react";
 import asset1 from "../../../public/assets/asset1.png";
 import asset2 from "../../../public/assets/asset2.png";
-import asset3 from "../../../public/assets/asset3.png";
-import asset4 from "../../../public/assets/asset4.png";
 
 export default function PayLater() {
-  const text = `Wanting to get away from cable? We're here to help!`;
-  const text2 = `Book a free "Cutting the Cord" consultation today`;
   return (
-    <section className="bg-homePageGray-100 flex flex-col items-center justify-center py-8 lg:py-16 font-extralight">
-      <div className="hidden md:flex md:flex-row items-center text-3xl mb-6">
+    <section className="relative bg-homePageGray-100 flex flex-col items-center justify-center py-8 lg:py-16 font-extralight overflow-hidden">
+      <div className="absolute inset-0 -z-10 bg-gradient-radial from-newBlue-300/30 via-newBlue-300/0 to-transparent opacity-70" />
+      <div className="hidden md:flex md:flex-row items-center text-4xl lg:text-5xl mb-3 md:mb-4 leading-relaxed">
         <div className="animate-float md:self-center">
           <Image 
             src={asset1} 
@@ -21,11 +19,9 @@ export default function PayLater() {
             priority
           />
         </div>
-        <p className="lg:mx-16 text-center mx-4">
-          Schedule Your Service <span className="text-success">Now</span>
-          <br />
-          Pay <span className="text-success">Later</span> At the Appointment
-        </p>
+        <h2 className="lg:mx-16 text-center mx-4 text-base-content">
+          Talk to a Local Tech Pro Today
+        </h2>
         <div className="animate-float md:self-center" style={{ animationDelay: '0.5s' }}>
           <Image 
             src={asset2} 
@@ -37,7 +33,7 @@ export default function PayLater() {
           />
         </div>
       </div>
-      <div className="md:hidden flex flex-col items-center text-2xl mb-6">
+      <div className="md:hidden flex flex-col items-center text-3xl mb-3 leading-relaxed">
         <div className="flex justify-center gap-8 mb-4">
           <div className="animate-float">
             <Image 
@@ -60,71 +56,25 @@ export default function PayLater() {
             />
           </div>
         </div>
-        <p className="text-center mx-2 mb-4">
-          Schedule Your Service <span className="text-success">Now</span>
-          <br />
-          Pay <span className="text-success">Later</span> At the Appointment
-        </p>
+        <h2 className="text-center mx-2 mb-4 text-base-content">Talk to a Local Tech Pro Today</h2>
       </div>
-      <div className="hidden md:flex md:flex-row items-center text-lg text-center">
-        <div className="animate-float md:self-center" style={{ animationDelay: '1s' }}>
-          <Image 
-            src={asset3} 
-            alt="Asset 3" 
-            width={80} 
-            height={80} 
-            className="w-20 h-20" 
-            priority
-          />
-        </div>
-        <p className="mx-6">
-          {text} <br /> {text2}
-        </p>
-        <div className="animate-float md:self-center" style={{ animationDelay: '1.5s' }}>
-          <Image 
-            src={asset4} 
-            alt="Asset 4" 
-            width={80} 
-            height={80} 
-            className="w-20 h-20" 
-            priority
-          />
-        </div>
+      <div className="mt-3 md:mt-4 flex items-center gap-3 md:gap-4 relative z-20">
+        <Link href={"/consultation"}>
+          <button
+            role="button"
+            className="btn btn-accent rounded-full text-base px-6 transition-colors hover:bg-accent hover:saturate-150 hover:brightness-110"
+          >
+            Free Consultation
+          </button>
+        </Link>
+        <a
+          href="tel:8012144083"
+          className="btn bg-buttonBlue-100/60 hover:bg-buttonBlue-100 rounded-full text-base px-6 flex items-center gap-2"
+        >
+          <Phone className="w-4 h-4" />
+          Call Now
+        </a>
       </div>
-      <div className="md:hidden flex flex-col items-center text-base">
-        <p className="text-center mx-2 mb-4">
-          {text} <br /> {text2}
-        </p>
-        <div className="flex justify-center gap-8 mb-4">
-          <div className="animate-float" style={{ animationDelay: '1s' }}>
-            <Image 
-              src={asset3} 
-              alt="Asset 3" 
-              width={80} 
-              height={80} 
-              className="w-16 h-16" 
-              priority
-            />
-          </div>
-          <div className="animate-float" style={{ animationDelay: '1.5s' }}>
-            <Image 
-              src={asset4} 
-              alt="Asset 4" 
-              width={80} 
-              height={80} 
-              className="w-16 h-16" 
-              priority
-            />
-          </div>
-        </div>
-      </div>
-      
-      <button
-        role="button"
-        className="btn btn-accent mt-6 rounded-full text-base"
-      >
-        <Link href={"/consultation"}>Consultation</Link>
-      </button>
     </section>
   );
 }

@@ -44,7 +44,7 @@ export default function CategoryPage({ params }: CategoryProps) {
   return (
     <>
       <Header />
-      <main className="pt-20 min-h-screen bg-newBlue-100 text-white">
+      <main className="pt-20 min-h-screen bg-homePageGray-100 text-white">
         {/* Category Header */}
         <section className="relative flex flex-col items-center text-center py-20 lg:py-28 overflow-hidden">
           
@@ -89,19 +89,19 @@ export default function CategoryPage({ params }: CategoryProps) {
             {selectedCategory.products.map((product) => (
               <Link
                 key={product.id}
-                href={`/${params.slug}/${product.id}`}
+                href={`/${params.slug}/${product.name.replace(/\s+/g, '-').replace(/[^a-zA-Z0-9-]/g, '')}`}
                 className="group"
               >
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 h-44 transition-all duration-300 hover:bg-white/20 hover:scale-105 hover:shadow-xl border border-white/20">
                   <div className="flex flex-col h-full">
-                    <h3 className="text-lg font-extralight mb-3 group-hover:text-blue-200 transition-colors line-clamp-2 min-h-[3.5rem]">
+                    <h3 className="text-lg font-extralight mb-3 group-hover:text-accent transition-colors line-clamp-2 min-h-[3.5rem]">
                       {product.name}
                     </h3>
                     
                     <div className="mt-auto">
                       {product.consultation ? (
                         <div className="text-center mb-3">
-                          <p className="text-lg font-bold text-newBlue-300">
+                          <p className="text-lg font-bold text-accent">
                             Needs Consultation
                           </p>
                         </div>
@@ -109,7 +109,7 @@ export default function CategoryPage({ params }: CategoryProps) {
                         <div className="flex justify-between items-center mb-3">
                           <div>
                             <p className="text-xs text-gray-300">Member</p>
-                            <p className="text-lg font-bold text-newBlue-300">
+                            <p className="text-lg font-bold text-accent">
                               {product.member_price === 0 
                                 ? 'FREE' 
                                 : typeof product.member_price === 'string'
@@ -152,7 +152,7 @@ export default function CategoryPage({ params }: CategoryProps) {
             </p>
             <Link
               href="/consultation"
-              className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-colors"
+              className="inline-block bg-accent hover:bg-accent/90 text-white font-bold py-3 px-8 rounded-lg transition-colors"
             >
               Schedule Free Consultation
             </Link>

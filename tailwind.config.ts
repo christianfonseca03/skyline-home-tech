@@ -39,25 +39,25 @@ const config: Config = {
       },
       colors: {
         bgBlue: {
-          100: "#3B4B5E",
-          200: "#2D3A48",
-          300: "#1D232A",
-          400: "#3B82F6",
-          500: "#172554",
+          100: "#182a43",
+          200: "#182a43",
+          300: "#0e1725",
+          400: "#182a43",
+          500: "#0e1725",
         },
         newBlue: {
-          100: "#111827",
-          200: "#1E3A8A",
-          300: "#3B82F6",
+          100: "#182a43",
+          200: "#0da2e7",
+          300: "#0da2e7",
         },
         homePageGray: {
-          100: "#1F2937",
+          100: "#0e1725",
         },
         buttonBlue: {
-          100: "#1E40AF",
+          100: "#0da2e7",
         },
         cardBlue: {
-          100: "#3B4B5E",
+          100: "#182a43",
         },
       },
     },
@@ -67,13 +67,16 @@ const config: Config = {
     themes: [
       {
         mytheme: {
-          // 👇 FAÇA ASSIM:
-          primary: "#1E40AF",
-          secondary: "#3B4B5E",
-          accent: "#1D4ED8",
-          neutral: "#1D232A",
-          "base-100": "#FFFFFF",
-          info: "#2563eb", // <- aqui você muda o alert-info
+          primary: "#0da2e7",
+          "primary-content": "#0e1725",
+          secondary: "#182a43",
+          "secondary-content": "#f8fafc",
+          accent: "#0da2e7",
+          "accent-content": "#0e1725",
+          neutral: "#182a43",
+          "base-100": "#0e1725",
+          "base-content": "#f8fafc",
+          info: "#2563eb",
           success: "#3B82F6",
           warning: "#facc15",
           error: "#ef4444",

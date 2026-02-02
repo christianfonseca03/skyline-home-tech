@@ -14,7 +14,7 @@ export default function Header() {
   const categories: Categories = products;
   const sessionExists = useCheckSession();
   return (
-    <div className="fixed top-0 left-0 w-full navbar bg-newBlue-100 text-white z-50 shadow-md h-20">
+    <div className="fixed top-0 left-0 w-full navbar bg-base-100 text-base-content z-50 h-20 border-b border-secondary/40">
       <div className="lg:navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -35,7 +35,7 @@ export default function Header() {
           </div>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content mt-3 z-20 p-2 shadow rounded-box w-52 bg-bgBlue-300 text-white"
+            className="menu menu-sm dropdown-content mt-3 z-20 p-2 rounded-box w-52 bg-base-100 text-base-content border border-secondary/40"
           >
             <li>
               <a>Services</a>
@@ -58,6 +58,9 @@ export default function Header() {
             <li>
               <Link href={"/aboutUs"}>About us</Link>
             </li>
+            <li>
+              <Link href={"/#faq"}>FAQ</Link>
+            </li>
           </ul>
         </div>
         <div tabIndex={0} role="button" className="btn btn-ghost">
@@ -76,11 +79,11 @@ export default function Header() {
         </div>
       </div>
       <div className="lg:navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1 z-20">
+        <ul className="menu menu-horizontal px-1 z-20 text-base-content">
           <li className="flex flex-row">
             <details>
               <summary>Services</summary>
-              <ul className="p-2 bg-bgBlue-300 text-white">
+              <ul className="p-2 bg-base-100 text-base-content border border-secondary/40">
                 {Object.keys(categories).map((category: string) => (
                   <li key={category}>
                     <Link href={`/${category}`}>
@@ -100,13 +103,16 @@ export default function Header() {
           <li>
             <Link href={"/aboutUs"}>About us</Link>
           </li>
+          <li>
+            <Link href={"/#faq"}>FAQ</Link>
+          </li>
         </ul>
       </div>
       {sessionExists ? (
         <div className="navbar-end lg:gap-4 gap-2 pr-4">
           <div className="md:flex items-center gap-3 hidden">
-            <Phone className="h-5" />
-            <span className="text-sm">8012144083</span>
+            <Phone className="h-5 text-secondary-content/80" />
+            <span className="text-sm text-secondary-content/80">8012144083</span>
           </div>
           <CartIcon />
           <ProfileIcon />
@@ -114,8 +120,8 @@ export default function Header() {
       ) : (
         <div className="navbar-end lg:gap-4 gap-2 pr-4">
           <div className="md:flex items-center gap-3 hidden">
-            <Phone className="h-5" />
-            <span className="text-sm">8012144083</span>
+            <Phone className="h-5 text-secondary-content/80" />
+            <span className="text-sm text-secondary-content/80">8012144083</span>
           </div>
           <ProfileIcon />
         </div>

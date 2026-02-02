@@ -26,7 +26,7 @@ export default function Membership() {
   };
   if (isLoading)
     return (
-      <div className="bg-bgBlue-300 text-white flex flex-col justify-center items-center pt-16 bg-gradient-to-b from-[#1D232A] to-[#2D3A48] h-screen">
+      <div className="bg-homePageGray-100 text-white flex flex-col justify-center items-center pt-16 h-screen">
         Loading...
       </div>
     );
@@ -35,7 +35,7 @@ export default function Membership() {
   return (
     <>
       <Header />
-      <main className="text-white flex flex-col justify-center items-center pt-28 bg-newBlue-100">
+      <main className="text-white flex flex-col justify-center items-center pt-28 bg-homePageGray-100">
         <h1 className="text-white lg:text-5xl text-3xl w-full text-center py-4 font-semibold">
           Membership
         </h1>

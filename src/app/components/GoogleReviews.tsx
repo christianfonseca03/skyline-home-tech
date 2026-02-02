@@ -11,7 +11,7 @@ export default function GoogleReviews() {
 
   return (
     <section className="flex flex-col items-center justify-center bg-homePageGray-100 py-12">
-      <h3 className="text-3xl font-extralight mb-6">Feedbacks</h3>
+      <h3 className="text-3xl mb-6">What Our Customers Say</h3>
       <div
         className="elfsight-app-f62fcef6-ce3a-4852-ba49-9716c5f31f5d"
         data-elfsight-app-lazy

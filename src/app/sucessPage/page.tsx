@@ -6,7 +6,7 @@ export default function SuccessPage() {
   return (
     <>
       <Header />
-      <main className="bg-newBlue-100 text-white min-h-screen flex flex-col items-center justify-center px-4">
+      <main className="bg-homePageGray-100 text-white min-h-screen flex flex-col items-center justify-center px-4">
         <div className="bg-bgBlue-200 rounded-xl shadow-lg p-8 max-w-md w-full flex flex-col items-center text-center animate-fadeIn">
           <div className="mb-6 text-accent">
             <CheckCircle size={80} className="animate-pulse" />

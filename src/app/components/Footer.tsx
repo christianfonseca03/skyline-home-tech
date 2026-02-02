@@ -8,7 +8,7 @@ import { CiLocationOn } from "react-icons/ci";
 
 export default function Footer() {
   return (
-    <footer className="w-full pb-2 pt-12 bg-bgBlue-500 flex flex-col items-center justify-between text-white">
+    <footer className="w-full pb-2 pt-12 bg-homePageGray-100 flex flex-col items-center justify-between text-white">
       <section className="flex flex-col lg:flex-row w-full justify-around mb-4">
         <Image src={Logo} height={360} width={360} alt="Logo" />
         <div className="flex flex-col lg:items-start items-center gap-2 justify-center mt-16 lg:mt-0">
