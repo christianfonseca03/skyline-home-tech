@@ -43,7 +43,7 @@ export default function PhoneSection({ databaseUser, updatePhone, phoneSuccess }
           </div>
           <input
             type="text"
-            className="pl-10 input input-bordered w-full bg-secondary/30 border-secondary/30 focus:border-info text-white placeholder-gray-400"
+            className="pl-10 input w-full bg-secondary/30 border border-secondary/30 focus:border-info text-white placeholder-gray-400"
             placeholder="Phone Number"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}

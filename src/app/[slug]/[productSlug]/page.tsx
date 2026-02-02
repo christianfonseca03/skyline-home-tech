@@ -124,7 +124,7 @@ export default function ProductPage({ params }: ProductProps) {
                       {selectedCategory.category_name}
                     </span>
                     <span className="text-gray-300">
-                      Duration: {product.duration} hour{product.duration !== 1 ? "s" : ""}
+                      Expected Duration: {product.duration} hour{product.duration !== 1 ? "s" : ""}
                     </span>
                   </div>
                 </div>
@@ -223,7 +223,7 @@ export default function ProductPage({ params }: ProductProps) {
                 </h3>
                 <div className="space-y-4">
                   <div className="flex justify-between">
-                    <span className="text-gray-300">Service Duration:</span>
+                    <span className="text-gray-300">Expected Duration:</span>
                     <span className="text-white font-medium">{product.duration} hour{product.duration !== 1 ? "s" : ""}</span>
                   </div>
                   <div className="flex justify-between">
@@ -255,7 +255,7 @@ export default function ProductPage({ params }: ProductProps) {
                     >
                       <div className="bg-secondary/30 rounded-2xl p-6 h-full transition-all duration-300 hover:bg-secondary/40 hover:scale-105 border border-secondary/30">
                         <h4 className="text-lg font-semibold mb-3 group-hover:text-info transition-colors">{relatedProduct.name}</h4>
-                        <p className="text-sm text-gray-300 mb-4">Duration: {relatedProduct.duration} hour{relatedProduct.duration !== 1 ? "s" : ""}</p>
+                        <p className="text-sm text-gray-300 mb-4">Expected Duration: {relatedProduct.duration} hour{relatedProduct.duration !== 1 ? "s" : ""}</p>
                         <div className="flex justify-between items-center">
                           <span className="text-accent font-bold">${relatedProduct.member_price === 0 ? "FREE" : Number(relatedProduct.member_price).toFixed(2)}</span>
                           <span className="text-info text-sm group-hover:text-white transition-colors">View Details →</span>

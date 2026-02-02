@@ -36,6 +36,9 @@ export async function generateMetadata({ params }: CategoryProps): Promise<Metad
 export default function CategoryPage({ params }: CategoryProps) {
   const categories: Categories = products;
   const selectedCategory = categories[params.slug];
+  const formattedTitle = selectedCategory?.category_name
+    ?.replace(/\//g, "/\u200B")
+    ?.replace(/-/g, "-\u200B");
 
   if (!selectedCategory) {
     notFound();
@@ -47,7 +50,7 @@ export default function CategoryPage({ params }: CategoryProps) {
       <main className="relative pt-20 min-h-screen bg-homePageGray-100 text-white">
         <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
         {/* Category Header */}
-        <section className="relative flex flex-col items-center text-center py-12 md:py-16 lg:py-20 overflow-hidden">
+        <section className="relative flex flex-col items-center text-center py-12 md:py-16 lg:py-20 px-4">
           
           {/* Content */}
           <div className="relative z-10 flex flex-col items-center">
@@ -65,9 +68,9 @@ export default function CategoryPage({ params }: CategoryProps) {
             </div>
 
             {/* Title with enhanced typography */}
-            <div className="mb-6 md:mb-8 space-y-2">
-              <h1 className="text-5xl lg:text-7xl font-extralight text-white leading-tight">
-                {selectedCategory.category_name}
+            <div className="mb-6 md:mb-8 space-y-2 w-full max-w-[100vw]">
+              <h1 className="text-3xl md:text-5xl lg:text-7xl font-extralight text-white leading-tight break-words whitespace-normal tracking-tight">
+                {formattedTitle}
               </h1>
               <div className="w-24 h-[1px] bg-white mx-auto rounded-full"></div>
             </div>

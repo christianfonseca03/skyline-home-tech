@@ -68,7 +68,7 @@ export default function AddressSection({ databaseUser, updateAddress, addressSuc
         <input
           type="text"
           placeholder="Street"
-          className="input input-bordered w-full bg-secondary/30 border-secondary/30 focus:border-info text-white placeholder-gray-400"
+          className="input w-full bg-secondary/30 border border-secondary/30 focus:border-info text-white placeholder-gray-400"
           value={street}
           onChange={(e) => setStreet(e.target.value)}
           required
@@ -76,7 +76,7 @@ export default function AddressSection({ databaseUser, updateAddress, addressSuc
         <input
           type="text"
           placeholder="City"
-          className="input input-bordered w-full bg-secondary/30 border-secondary/30 focus:border-info text-white placeholder-gray-400"
+          className="input w-full bg-secondary/30 border border-secondary/30 focus:border-info text-white placeholder-gray-400"
           value={city}
           onChange={(e) => setCity(e.target.value)}
           required
@@ -84,7 +84,7 @@ export default function AddressSection({ databaseUser, updateAddress, addressSuc
         <input
           type="text"
           placeholder="State"
-          className="input input-bordered w-full bg-secondary/30 border-secondary/30 focus:border-info text-white placeholder-gray-400"
+          className="input w-full bg-secondary/30 border border-secondary/30 focus:border-info text-white placeholder-gray-400"
           value={state}
           onChange={(e) => setState(e.target.value)}
           required
@@ -92,7 +92,7 @@ export default function AddressSection({ databaseUser, updateAddress, addressSuc
         <input
           type="text"
           placeholder="Zip Code"
-          className="input input-bordered w-full bg-secondary/30 border-secondary/30 focus:border-info text-white placeholder-gray-400"
+          className="input w-full bg-secondary/30 border border-secondary/30 focus:border-info text-white placeholder-gray-400"
           value={zipCode}
           onChange={(e) => setZipCode(e.target.value)}
           required
