@@ -31,7 +31,7 @@ export default function OrdersByUser() {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center py-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-accent"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-info"></div>
         <span className="ml-2">Loading orders...</span>
       </div>
     );
@@ -48,17 +48,17 @@ export default function OrdersByUser() {
 
   if (!userOrders || userOrders.length === 0) {
     return (
-      <div className="bg-bgBlue-400 rounded-lg p-6 shadow-lg mt-8 text-center">
+      <div className="bg-secondary/30 rounded-2xl p-6 shadow-lg mt-8 text-center border border-secondary/30">
         <h2 className="text-xl font-semibold mb-2">My orders</h2>
         <p className="text-gray-300">You haven&apos;t placed any orders yet.</p>
-        <button className="btn btn-accent mt-4">Explore Products</button>
+        <button className="mt-4 bg-info text-white px-4 py-2 rounded-full shadow hover:brightness-110 hover:saturate-125">Explore Products</button>
       </div>
     );
   }
 
   return (
     <section className="mt-8 w-full mb-8">
-      <div className="bg-buttonBlue-100 rounded-lg p-4 md:p-6 shadow-lg">
+      <div className="bg-secondary/30 rounded-2xl p-4 md:p-6 shadow-lg border border-secondary/30">
         <div className="flex flex-col md:flex-row justify-between items-center mb-4">
           <h2 className="text-xl font-semibold text-center md:text-left">My Orders</h2>
           
@@ -69,8 +69,8 @@ export default function OrdersByUser() {
                 onClick={() => setFilterOption("newest")}
                 className={`px-3 py-1 text-xs rounded-full transition-colors ${
                   filterOption === "newest" 
-                    ? "bg-accent text-white" 
-                    : "bg-buttonBlue-200 text-gray-300 hover:bg-buttonBlue-300"
+                    ? "bg-info text-white" 
+                    : "bg-secondary/30 text-secondary-content/80 hover:bg-secondary/40"
                 }`}
               >
                 Newest
@@ -79,8 +79,8 @@ export default function OrdersByUser() {
                 onClick={() => setFilterOption("oldest")}
                 className={`px-3 py-1 text-xs rounded-full transition-colors ${
                   filterOption === "oldest" 
-                    ? "bg-accent text-white" 
-                    : "bg-buttonBlue-200 text-gray-300 hover:bg-buttonBlue-300"
+                    ? "bg-info text-white" 
+                    : "bg-secondary/30 text-secondary-content/80 hover:bg-secondary/40"
                 }`}
               >
                 Oldest
@@ -89,8 +89,8 @@ export default function OrdersByUser() {
                 onClick={() => setFilterOption("mostExpensive")}
                 className={`px-3 py-1 text-xs rounded-full transition-colors ${
                   filterOption === "mostExpensive" 
-                    ? "bg-accent text-white" 
-                    : "bg-buttonBlue-200 text-gray-300 hover:bg-buttonBlue-300"
+                    ? "bg-info text-white" 
+                    : "bg-secondary/30 text-secondary-content/80 hover:bg-secondary/40"
                 }`}
               >
                 Most Expensive
@@ -103,7 +103,7 @@ export default function OrdersByUser() {
         <div className="hidden md:block overflow-x-auto">
           <table className="table w-full">
             <thead>
-              <tr className="text-white bg-buttonBlue-200">
+              <tr className="text-white bg-secondary/40">
                 <th className="rounded-tl-lg">Order</th>
                 <th>Items</th>
                 <th>Price</th>
@@ -113,12 +113,12 @@ export default function OrdersByUser() {
             </thead>
             <tbody>
               {filteredOrders.map((order) => (
-                <tr key={order.id} className="hover:bg-buttonBlue-50 transition-colors border-b border-buttonBlue-200 border-opacity-30">
+                <tr key={order.id} className="hover:bg-secondary/40 transition-colors border-b border-secondary/30 border-opacity-30">
                   <th className="font-medium">{order.id}</th>
                   <td>
                     {order.items?.map((item, index) => (
                       <div key={index} className="py-1">
-                        <span className="font-medium text-newBlue-100">{item.quantity}x</span> {item.name}
+                        <span className="font-medium text-info">{item.quantity}x</span> {item.name}
                       </div>
                     ))}
                   </td>
@@ -128,7 +128,7 @@ export default function OrdersByUser() {
                     <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                       order.status === 'completed' ? 'bg-green-500 text-white' :
                       order.status === 'pending' ? 'bg-yellow-500 text-white' :
-                      'bg-blue-500 text-white'
+                      'bg-info text-white'
                     }`}>
                       {order.status}
                     </span>
@@ -142,23 +142,23 @@ export default function OrdersByUser() {
         {/* Mobile version - cards */}
         <div className="md:hidden space-y-4">
           {filteredOrders.map((order) => (
-            <div key={order.id} className="bg-buttonBlue-50 rounded-lg p-4 shadow border border-buttonBlue-200 border-opacity-30">
+            <div key={order.id} className="bg-secondary/30 rounded-2xl p-4 shadow border border-secondary/30 border-opacity-30">
               <div className="flex justify-between items-center mb-2">
                 <h3 className="font-medium">Order #{order.id}</h3>
                 <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                   order.status === 'completed' ? 'bg-green-500 text-white' :
                   order.status === 'pending' ? 'bg-yellow-500 text-white' :
-                  'bg-blue-500 text-white'
+                  'bg-info text-white'
                 }`}>
                   {order.status}
                 </span>
               </div>
               
-              <div className="space-y-2 my-3 border-t border-b border-buttonBlue-200 py-2">
+              <div className="space-y-2 my-3 border-t border-b border-secondary/30 py-2">
                 {order.items?.map((item, index) => (
                   <div key={index} className="flex justify-between">
                     <span>
-                      <span className="text-accent font-medium">{item.quantity}x</span> {item.name}
+                      <span className="text-info font-medium">{item.quantity}x</span> {item.name}
                     </span>
                   </div>
                 ))}

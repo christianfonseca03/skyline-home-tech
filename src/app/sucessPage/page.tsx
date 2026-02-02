@@ -7,12 +7,12 @@ export default function SuccessPage() {
     <>
       <Header />
       <main className="bg-homePageGray-100 text-white min-h-screen flex flex-col items-center justify-center px-4">
-        <div className="bg-bgBlue-200 rounded-xl shadow-lg p-8 max-w-md w-full flex flex-col items-center text-center animate-fadeIn">
-          <div className="mb-6 text-accent">
+        <div className="bg-secondary/30 border border-secondary/30 rounded-2xl shadow-2xl p-8 max-w-md w-full flex flex-col items-center text-center animate-fadeIn">
+          <div className="mb-6 text-info">
             <CheckCircle size={80} className="animate-pulse" />
           </div>
           
-          <h1 className="text-4xl pb-2 font-bold text-accent">
+          <h1 className="text-4xl pb-2 font-bold text-white">
             Congratulations!
           </h1>
           
@@ -26,11 +26,11 @@ export default function SuccessPage() {
           
           <div className="flex flex-col sm:flex-row gap-4 w-full">
             <Link href="/" 
-                  className="bg-bgBlue-500 hover:bg-bgBlue-600 text-white py-3 px-6 rounded-lg transition-all duration-300 flex-1 text-center">
+                  className="bg-info text-white py-3 px-6 rounded-lg transition-all transform hover:brightness-110 hover:saturate-125 hover:scale-[1.02] flex-1 text-center shadow">
               Return Home
             </Link>
             <Link href="/myAccount" 
-                  className="bg-accent hover:bg-accent/90 text-white py-3 px-6 rounded-lg transition-all duration-300 flex-1 text-center">
+                  className="bg-info text-white py-3 px-6 rounded-lg transition-all transform hover:brightness-110 hover:saturate-125 hover:scale-[1.02] flex-1 text-center shadow">
               My Account
             </Link>
           </div>

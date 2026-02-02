@@ -63,20 +63,16 @@ export default function Header() {
             </li>
           </ul>
         </div>
-        <div tabIndex={0} role="button" className="btn btn-ghost">
-          <Link href={"/"}>
-            <div className="relative hidden lg:flex lg:h-10 lg:w-56">
-              <Image src={LogoName} alt="logo" fill priority />
-            </div>
-          </Link>
-        </div>
-        <div tabIndex={0} role="button" className="btn btn-ghost">
-          <Link href={"/"}>
-            <div className="relative lg:hidden flex h-12 w-36">
-              <Image src={LogoName} alt="logo" fill priority />
-            </div>
-          </Link>
-        </div>
+        <Link href={"/"} className="hidden lg:flex items-center">
+          <div className="relative lg:h-10 lg:w-56">
+            <Image src={LogoName} alt="logo" fill priority />
+          </div>
+        </Link>
+        <Link href={"/"} className="lg:hidden flex items-center">
+          <div className="relative h-12 w-36">
+            <Image src={LogoName} alt="logo" fill priority />
+          </div>
+        </Link>
       </div>
       <div className="lg:navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 z-20 text-base-content">

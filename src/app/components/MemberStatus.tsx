@@ -11,12 +11,12 @@ export default function MemberStatus({ isMember }: MemberStatusProps) {
   const router = useRouter();
   
   return (
-    <div className="bg-bgBlue-300 p-6 rounded-lg shadow-md w-full animate-fadeIn">
+    <div className="bg-secondary/30 p-6 rounded-2xl shadow-md w-full animate-fadeIn border border-secondary/30 text-white">
       <div className="flex flex-col md:flex-row items-center md:items-start justify-between">
         <div className="flex items-center mb-4 md:mb-0">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className={`h-10 w-10 mr-4 ${isMember ? "text-accent" : "text-red-500"}`}
+            className={`h-10 w-10 mr-4 ${isMember ? "text-info" : "text-red-500"}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -31,7 +31,7 @@ export default function MemberStatus({ isMember }: MemberStatusProps) {
           <div className="text-left">
             <h2 className="font-bold text-lg">Member Status</h2>
             {isMember ? (
-              <span className="text-accent font-medium">You are already a member!</span>
+              <span className="text-info font-medium">You are already a member!</span>
             ) : (
               <span className="text-red-500 font-medium">You are not a member yet</span>
             )}
@@ -40,7 +40,7 @@ export default function MemberStatus({ isMember }: MemberStatusProps) {
         
         {!isMember && (
           <button
-            className="btn btn-accent mt-2 md:mt-0"
+            className="mt-2 md:mt-0 bg-info text-white px-4 py-2 rounded-full shadow hover:brightness-110 hover:saturate-125"
             onClick={() => router.push("/membership")}
           >
             <Link href="/membership" className="flex items-center">

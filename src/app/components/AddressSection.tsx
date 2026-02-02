@@ -45,9 +45,9 @@ export default function AddressSection({ databaseUser, updateAddress, addressSuc
   };
 
   return (
-    <div className="bg-bgBlue-300 p-6 rounded-lg shadow-md w-full animate-fadeIn">
+    <div className="bg-secondary/30 p-6 rounded-2xl shadow-md w-full animate-fadeIn border border-secondary/30 text-white">
       <h2 className="text-xl font-bold mb-4 flex items-center">
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-info" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
@@ -56,11 +56,11 @@ export default function AddressSection({ databaseUser, updateAddress, addressSuc
       
       <form onSubmit={handleAddressSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {databaseUser?.address ? (
-          <div className="col-span-1 md:col-span-2 bg-buttonBlue-100 p-4 rounded-md mb-2 text-white">
+          <div className="col-span-1 md:col-span-2 bg-secondary/30 border border-secondary/30 p-4 rounded-2xl mb-2 text-white">
             <p className="font-medium">Current Address: {databaseUser.address}</p>
           </div>
         ) : (
-          <div className="col-span-1 md:col-span-2 text-center text-gray-400 text-sm p-4 bg-buttonBlue-100 bg-opacity-30 rounded-md mb-2">
+          <div className="col-span-1 md:col-span-2 text-center text-secondary-content/80 text-sm p-4 bg-secondary/30 border border-secondary/30 rounded-2xl mb-2">
             No address registered
           </div>
         )}
@@ -68,7 +68,7 @@ export default function AddressSection({ databaseUser, updateAddress, addressSuc
         <input
           type="text"
           placeholder="Street"
-          className="input input-bordered w-full focus:border-accent bg-buttonBlue-100 bg-opacity-50"
+          className="input input-bordered w-full bg-secondary/30 border-secondary/30 focus:border-info text-white placeholder-gray-400"
           value={street}
           onChange={(e) => setStreet(e.target.value)}
           required
@@ -76,7 +76,7 @@ export default function AddressSection({ databaseUser, updateAddress, addressSuc
         <input
           type="text"
           placeholder="City"
-          className="input input-bordered w-full focus:border-accent bg-buttonBlue-100 bg-opacity-50"
+          className="input input-bordered w-full bg-secondary/30 border-secondary/30 focus:border-info text-white placeholder-gray-400"
           value={city}
           onChange={(e) => setCity(e.target.value)}
           required
@@ -84,7 +84,7 @@ export default function AddressSection({ databaseUser, updateAddress, addressSuc
         <input
           type="text"
           placeholder="State"
-          className="input input-bordered w-full focus:border-accent bg-buttonBlue-100 bg-opacity-50"
+          className="input input-bordered w-full bg-secondary/30 border-secondary/30 focus:border-info text-white placeholder-gray-400"
           value={state}
           onChange={(e) => setState(e.target.value)}
           required
@@ -92,17 +92,17 @@ export default function AddressSection({ databaseUser, updateAddress, addressSuc
         <input
           type="text"
           placeholder="Zip Code"
-          className="input input-bordered w-full focus:border-accent bg-buttonBlue-100 bg-opacity-50"
+          className="input input-bordered w-full bg-secondary/30 border-secondary/30 focus:border-info text-white placeholder-gray-400"
           value={zipCode}
           onChange={(e) => setZipCode(e.target.value)}
           required
         />
         
         <button
-          className="btn btn-accent col-span-1 md:col-span-2 mt-4"
+          className="col-span-1 md:col-span-2 mt-4 w-full inline-flex items-center justify-center gap-2 bg-info text-white px-4 py-2 rounded-full shadow hover:brightness-110 hover:saturate-125"
           type="submit"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
           Update Address

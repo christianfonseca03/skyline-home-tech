@@ -35,7 +35,8 @@ export default function Membership() {
   return (
     <>
       <Header />
-      <main className="text-white flex flex-col justify-center items-center pt-28 bg-homePageGray-100">
+      <main className="relative text-white flex flex-col justify-center items-center pt-28 bg-homePageGray-100">
+        <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
         <h1 className="text-white lg:text-5xl text-3xl w-full text-center py-4 font-semibold">
           Membership
         </h1>
@@ -58,14 +59,13 @@ export default function Membership() {
             {databaseUser?.member ? (
               <div
                 role="button"
-                className="btn btn-accent mt-8 mb-10 rounded-full h-16 w-56 text-base"
+                className="mt-8 mb-10 rounded-full h-16 w-56 text-base bg-secondary/30 border border-secondary/30 text-white flex items-center justify-center"
               >
                 Already a member!
               </div>
             ) : (
-              <div
-                role="button"
-                className="btn btn-accent mt-8 mb-10 rounded-full h-16 w-56 text-base"
+              <button
+                className="mt-8 mb-10 rounded-full h-16 w-56 text-base bg-info text-white flex items-center justify-center gap-2 shadow hover:brightness-110 hover:saturate-125"
                 onClick={() => {
                   handlePayment(databaseUser.clerk_user_id);
                 }}
@@ -85,14 +85,13 @@ export default function Membership() {
                   />
                 </svg>
                 Become a member
-              </div>
+              </button>
             )}
           </>
         ) : (
           <>
-            <div
-              role="button"
-              className="btn btn-accent mt-8 mb-10 rounded-full h-16 w-56 text-base"
+            <button
+              className="mt-8 mb-10 rounded-full h-16 w-56 text-base bg-info text-white flex items-center justify-center gap-2 shadow hover:brightness-110 hover:saturate-125"
               onClick={handleMessageTrue}
             >
               <svg
@@ -110,7 +109,7 @@ export default function Membership() {
                 />
               </svg>
               Become a member
-            </div>
+            </button>
             {message ? (
               <p className="text-red-500 text-lg mb-8">Please login first!</p>
             ) : (

@@ -29,7 +29,7 @@ export default function Form() {
   }, []);
 
   return (
-    <div className="w-full mx-auto bg-newBlue-100">
+    <div className="w-full mx-auto overflow-hidden">
       <div
         ref={widgetRef}
         className="elfsight-app-b1af422f-f8fb-48ff-a991-173d05be1619"

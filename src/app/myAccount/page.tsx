@@ -69,8 +69,9 @@ export default function MyAccount() {
     return (
       <>
         <Header />
-        <main className="pt-14 bg-bgBlue-200 h-screen text-white flex flex-col items-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent mt-20"></div>
+        <main className="relative pt-14 bg-homePageGray-100 h-screen text-white flex flex-col items-center">
+          <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-info mt-20"></div>
           <h1 className="mt-4">Loading Informations...</h1>
         </main>
       </>
@@ -78,8 +79,9 @@ export default function MyAccount() {
   if (error) return (
     <>
       <Header />
-      <main className="pt-14 bg-bgBlue-200 h-screen text-white flex flex-col items-center">
-        <div className="bg-red-500 bg-opacity-20 border border-red-500 text-red-100 p-6 rounded-lg max-w-md mt-20">
+      <main className="relative pt-14 bg-homePageGray-100 h-screen text-white flex flex-col items-center">
+        <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
+        <div className="bg-red-500/20 border border-red-500 text-red-100 p-6 rounded-2xl max-w-md mt-20">
            <h2 className="text-xl font-semibold mb-2">Error loading data</h2>
            <p>{error.message}</p>
          </div>
@@ -90,11 +92,12 @@ export default function MyAccount() {
   return (
     <>
       <Header />
-      <main className="pt-14 bg-bgBlue-200 min-h-screen text-white flex flex-col items-center w-full">
+      <main className="relative pt-14 bg-homePageGray-100 min-h-screen text-white flex flex-col items-center w-full">
+        <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
         {showSuccessAlert && (
           <div
             role="alert"
-            className="alert alert-success fixed top-0 left-0 right-0 mx-auto max-w-screen-md mt-4 bg-accent z-50 shadow-lg animate-fadeIn"
+            className="alert fixed top-0 left-0 right-0 mx-auto max-w-screen-md mt-4 bg-secondary/30 border border-secondary/30 text-white z-50 shadow-lg animate-fadeIn"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -115,7 +118,7 @@ export default function MyAccount() {
         {showSuccessPhoneAlert && (
           <div
             role="alert"
-            className="alert alert-success fixed top-0 left-0 right-0 mx-auto max-w-screen-md mt-4 bg-accent z-50 shadow-lg animate-fadeIn"
+            className="alert fixed top-0 left-0 right-0 mx-auto max-w-screen-md mt-4 bg-secondary/30 border border-secondary/30 text-white z-50 shadow-lg animate-fadeIn"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -134,7 +137,7 @@ export default function MyAccount() {
           </div>
         )}
         {databaseUser ? (
-          <div className="bg-bgBlue-300 min-h-[75vh] w-full max-w-[1800px] px-8 shadow-xl flex flex-col items-center rounded-lg mt-4 animate-fadeIn pb-10">
+          <div className="bg-secondary/30 border border-secondary/30 min-h-[75vh] w-full max-w-[1800px] px-8 shadow-xl flex flex-col items-center rounded-2xl mt-4 animate-fadeIn pb-10">
             <h1 className="text-center pt-10 text-2xl font-bold mb-8">
                {databaseUser?.name}&apos;s Account
              </h1>
@@ -172,7 +175,7 @@ export default function MyAccount() {
           </div>
         ) : (
           <>
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent mt-20"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-info mt-20"></div>
             <h1 className="mt-4">Loading information...</h1>
           </>
         )}

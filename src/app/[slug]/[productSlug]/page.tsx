@@ -85,14 +85,15 @@ export default function ProductPage({ params }: ProductProps) {
   return (
     <>
       <Header />
-      <main className="pt-20 min-h-screen bg-homePageGray-100 text-white">
+      <main className="relative pt-20 min-h-screen bg-homePageGray-100 text-white">
+        <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
         <nav className="px-8 lg:px-16 py-4">
           <div className="flex items-center space-x-2 text-sm">
-            <Link href="/" className="text-blue-200 hover:text-white transition-colors">
+            <Link href="/" className="text-white hover:text-white transition-colors">
               Home
             </Link>
             <span className="text-gray-400">›</span>
-            <Link href={`/${params.slug}`} className="text-blue-200 hover:text-white transition-colors">
+            <Link href={`/${params.slug}`} className="text-white hover:text-white transition-colors">
               {selectedCategory.category_name}
             </Link>
             <span className="text-gray-400">›</span>
@@ -119,7 +120,7 @@ export default function ProductPage({ params }: ProductProps) {
                 <div>
                   <h1 className="text-3xl lg:text-4xl font-bold mb-4">{product.name}</h1>
                   <div className="flex items-center space-x-4 mb-6">
-                    <span className="bg-accent text-white px-3 py-1 rounded-full text-sm">
+                    <span className="px-3 py-1 rounded-full text-sm border border-info text-info">
                       {selectedCategory.category_name}
                     </span>
                     <span className="text-gray-300">
@@ -128,7 +129,7 @@ export default function ProductPage({ params }: ProductProps) {
                   </div>
                 </div>
 
-                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                <div className="bg-secondary/30 rounded-2xl p-6 border border-secondary/30">
                   <h3 className="text-xl font-semibold mb-4">Pricing</h3>
                   {product.consultation ? (
                     <div className="text-center">
@@ -149,7 +150,7 @@ export default function ProductPage({ params }: ProductProps) {
                         </span>
                       </div>
                       {savings > 0 && (
-                        <div className="pt-2 border-t border-white/20">
+                        <div className="pt-2 border-t border-secondary/40">
                           <p className="text-sm text-yellow-200">💡 Save ${Number(savings).toFixed(2)} with membership!</p>
                         </div>
                       )}
@@ -161,7 +162,7 @@ export default function ProductPage({ params }: ProductProps) {
                   {product.consultation ? (
                     <Link
                       href="/consultation"
-                      className="w-full bg-accent hover:bg-accent/90 text-white font-bold py-4 px-8 rounded-lg transition-colors flex items-center justify-center space-x-2"
+                      className="w-full bg-info text-white font-bold py-4 px-8 rounded-lg transition-colors hover:brightness-110 hover:saturate-125 flex items-center justify-center space-x-2 shadow"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -172,7 +173,7 @@ export default function ProductPage({ params }: ProductProps) {
                     <button
                       onClick={handleAddToCart}
                       disabled={isAdding}
-                      className="w-full bg-accent hover:bg-accent/90 disabled:bg-gray-600 text-white font-bold py-4 px-8 rounded-lg transition-colors flex items-center justify-center space-x-2"
+                      className="w-full bg-info text-white font-bold py-4 px-8 rounded-lg transition-colors hover:brightness-110 hover:saturate-125 disabled:bg-gray-600 flex items-center justify-center space-x-2 shadow"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -189,9 +190,9 @@ export default function ProductPage({ params }: ProductProps) {
             </div>
 
             <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-12">
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+              <div className="bg-secondary/30 rounded-2xl p-8 border border-secondary/30">
                 <h3 className="text-2xl font-bold mb-6 flex items-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-info" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   What&apos;s Included
@@ -213,9 +214,9 @@ export default function ProductPage({ params }: ProductProps) {
                 )}
               </div>
 
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+              <div className="bg-secondary/30 rounded-2xl p-8 border border-secondary/30">
                 <h3 className="text-2xl font-bold mb-6 flex items-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-info" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   Service Details
@@ -233,7 +234,7 @@ export default function ProductPage({ params }: ProductProps) {
                     <span className="text-gray-300">Service Type:</span>
                     <span className="text-white font-medium">{product.consultation ? "Consultation Required" : "Direct Service"}</span>
                   </div>
-                  <div className="pt-4 border-t border-white/20">
+                  <div className="pt-4 border-t border-secondary/40">
                     <p className="text-sm text-gray-300">All services include professional setup, testing, and basic training on usage.</p>
                   </div>
                 </div>
@@ -252,12 +253,12 @@ export default function ProductPage({ params }: ProductProps) {
                       href={`/${params.slug}/${slugify(relatedProduct.name)}`}
                       className="group"
                     >
-                      <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 h-full transition-all duration-300 hover:bg-white/20 hover:scale-105 border border-white/20">
-                        <h4 className="text-lg font-semibold mb-3 group-hover:text-blue-200 transition-colors">{relatedProduct.name}</h4>
+                      <div className="bg-secondary/30 rounded-2xl p-6 h-full transition-all duration-300 hover:bg-secondary/40 hover:scale-105 border border-secondary/30">
+                        <h4 className="text-lg font-semibold mb-3 group-hover:text-info transition-colors">{relatedProduct.name}</h4>
                         <p className="text-sm text-gray-300 mb-4">Duration: {relatedProduct.duration} hour{relatedProduct.duration !== 1 ? "s" : ""}</p>
                         <div className="flex justify-between items-center">
                           <span className="text-accent font-bold">${relatedProduct.member_price === 0 ? "FREE" : Number(relatedProduct.member_price).toFixed(2)}</span>
-                          <span className="text-accent text-sm group-hover:text-white transition-colors">View Details →</span>
+                          <span className="text-info text-sm group-hover:text-white transition-colors">View Details →</span>
                         </div>
                       </div>
                     </Link>

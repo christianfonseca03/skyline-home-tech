@@ -43,47 +43,48 @@ export default function AboutUs() {
   return (
     <>
       <Header />
-      <main className="pt-20 bg-homePageGray-100 min-h-screen w-full text-white">
+      <main className="relative pt-20 bg-homePageGray-100 min-h-screen w-full text-white">
+        <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
         <div className="py-16">
           <div className="container mx-auto px-4">
             <div className="text-center max-w-3xl mx-auto">
               <h1 className="text-6xl font-extralight mb-6 animate-fade-in">
-                About <span className="text-success font-normal">Us</span>
+                About <span className="text-info font-normal">Us</span>
               </h1>
               <p className="text-xl text-gray-300 leading-relaxed mb-8">
                 Building smarter, safer, and more connected homes for our Utah community
               </p>
-              <div className="h-1 w-24 bg-success mx-auto rounded-full"></div>
+              <div className="h-1 w-24 bg-info mx-auto rounded-full"></div>
             </div>
           </div>
         </div>
         <div className="container mx-auto py-12 px-4">
           <div className="flex flex-col lg:flex-row gap-16 items-start max-w-7xl mx-auto"> 
             <div className="w-full lg:w-1/2 space-y-8">
-              <div className="bg-bgBlue-300 p-8 rounded-xl shadow-lg border-l-4 border-newBlue-200 hover:border-l-[12px]  transition-all duration-300">
-                <h3 className="text-xl font-medium mb-4 text-success">Our Mission</h3>
+              <div className="bg-secondary/30 p-8 rounded-2xl shadow-lg border border-secondary/30 transition-all duration-300">
+                <h3 className="text-xl font-medium mb-4 text-info">Our Mission</h3>
                 <p className="text-lg leading-relaxed">{paragraph1}</p>
               </div>
               
-              <div className="bg-bgBlue-300 p-8 rounded-xl shadow-lg border-l-4 border-newBlue-200 hover:border-l-[12px]  transition-all duration-300">
-                <h3 className="text-xl font-medium mb-4 text-success">Our Approach</h3>
+              <div className="bg-secondary/30 p-8 rounded-2xl shadow-lg border border-secondary/30 transition-all duration-300">
+                <h3 className="text-xl font-medium mb-4 text-info">Our Approach</h3>
                 <p className="text-lg leading-relaxed">{paragraph2}</p>
               </div>
               
-              <div className="bg-bgBlue-300 p-8 rounded-xl shadow-lg border-l-4 border-newBlue-200 hover:border-l-[12px]  transition-all duration-300">
-                <h3 className="text-xl font-medium mb-4 text-success">Membership Benefits</h3>
+              <div className="bg-secondary/30 p-8 rounded-2xl shadow-lg border border-secondary/30 transition-all duration-300">
+                <h3 className="text-xl font-medium mb-4 text-info">Membership Benefits</h3>
                 <p className="text-lg leading-relaxed">{paragraph3}</p>
               </div>
               
-              <div className="bg-bgBlue-300 p-8 rounded-xl shadow-lg border-l-4 border-newBlue-200 hover:border-l-[12px]  transition-all duration-300">
-                <h3 className="text-xl font-medium mb-4 text-success">Our Vision</h3>
+              <div className="bg-secondary/30 p-8 rounded-2xl shadow-lg border border-secondary/30 transition-all duration-300">
+                <h3 className="text-xl font-medium mb-4 text-info">Our Vision</h3>
                 <p className="text-lg leading-relaxed">{paragraph4}</p>
               </div>
             </div>
             <div className="w-full lg:w-1/2 space-y-12">
-              <div className="bg-newBlue-200 p-6 rounded-xl shadow-lg">
+              <div className="bg-secondary/30 p-6 rounded-2xl shadow-lg border border-secondary/30">
                 <h2 className="text-2xl font-light mb-6 text-center">
-                  Follow Our <span className="text-newBlue-100 font-semibold drop-shadow-md">Journey</span>
+                  Follow Our <span className="text-info font-semibold drop-shadow-md">Journey</span>
                 </h2>
                 <InstagramFeed />
               </div>
@@ -91,12 +92,12 @@ export default function AboutUs() {
                 {features.map((feature, index) => (
                   <div 
                     key={index} 
-                    className="bg-bgBlue-300 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col items-center"
+                    className="bg-secondary/30 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col items-center border border-secondary/30"
                   >
-                    <div className="flex items-center justify-center h-12 w-12 mb-4 bg-bgBlue-200/30 p-2 rounded-full">
+                    <div className="flex items-center justify-center h-12 w-12 mb-4 bg-secondary/40 p-2 rounded-full">
                       {feature.icon}
                     </div>
-                    <h3 className="text-xl font-medium mb-2 text-success">{feature.title}</h3>
+                    <h3 className="text-xl font-medium mb-2 text-info">{feature.title}</h3>
                     <p className="text-gray-300 text-center">{feature.description}</p>
                   </div>
                 ))}
@@ -104,9 +105,9 @@ export default function AboutUs() {
             </div>
           </div>
           <div className="flex justify-center py-12">
-            <Link href="/membership" className="btn btn-accent text-white rounded-full px-8 py-3 text-lg font-medium group">
+            <Link href="/membership" className="inline-flex items-center justify-center gap-2 bg-info text-white rounded-full px-8 py-3 text-lg font-medium group shadow hover:brightness-110 hover:saturate-125">
               Join Our Membership
-              <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
