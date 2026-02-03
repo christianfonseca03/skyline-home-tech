@@ -45,7 +45,7 @@ export default function Membership() {
           all corners, but when it comes to service, we are your one-stop
           solution. Local expertise. Never Outsourced, Always Reliable.
         </p>
-        <div className="relative h-96 lg:h-screen min-w-[400px] lg:w-full">
+        <div className="relative h-96 lg:h-screen w-full">
           <Image src={memberTable} fill alt="membership table" />
         </div>
         <h3 className="text-3xl lg:pt-8 pt-0">

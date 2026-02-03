@@ -27,7 +27,7 @@ export default function RootLayout({
     <CartProvider>
       <ClerkProvider>
         <html lang="en" data-theme="mytheme">
-          <body className={inter.className}>
+          <body className={`${inter.className} overflow-x-hidden`}>
             <QueryProvider>
               <ToastProvider>
                 <AnalyticsProvider />
