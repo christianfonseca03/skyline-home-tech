@@ -17,7 +17,7 @@ export default function SkylineSteps() {
   ];
 
   return (
-    <section className="relative py-20 px-6 flex flex-col items-center">
+    <section className="relative py-20 px-6 flex flex-col items-center overflow-hidden">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <div className="h-[520px] w-[520px] rounded-full bg-gradient-to-b from-accent/10 to-transparent blur-3xl" />
       </div>
@@ -44,7 +44,7 @@ export default function SkylineSteps() {
         ))}
       </div>
 
-      <div className="relative w-full max-w-6xl mt-16">
+      <div className="relative w-full max-w-6xl mt-16 overflow-hidden">
         <div className="absolute -inset-6 mx-auto left-0 right-0 h-64 rounded-[2rem] bg-gradient-to-r from-accent/10 via-transparent to-violet-400/10 blur-3xl -z-10" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="rounded-2xl bg-base-100 border border-secondary/40 p-6">

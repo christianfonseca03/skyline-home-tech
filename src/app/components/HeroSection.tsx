@@ -3,7 +3,7 @@ import heroImg from "../../../public/assets/herosectionphoto.png";
 
 export default function HeroSection() {
   return (
-    <section className="min-h-[calc(100vh-5rem)] px-6 lg:px-12 flex flex-col lg:flex-row items-center justify-between gap-10 mb-12">
+    <section className="min-h-[calc(100vh-5rem)] px-6 lg:px-12 flex flex-col lg:flex-row items-center justify-between gap-10 mb-12 overflow-hidden">
       <div className="max-w-2xl lg:max-w-3xl">
         <h1 className="text-4xl lg:text-6xl xl:text-7xl leading-tight font-light text-base-content">
           <span className="block">Stop Fighting Your</span>
@@ -18,7 +18,7 @@ export default function HeroSection() {
         </p>
       </div>
       <div className="w-full lg:w-[500px] xl:w-[560px]">
-        <div className="relative">
+        <div className="relative overflow-hidden">
           <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-t from-accent/40 via-accent/10 to-transparent blur-3xl opacity-70 -z-10 pointer-events-none"></div>
           <div className="absolute -top-6 -left-6 h-40 w-40 bg-accent/40 blur-2xl rounded-full opacity-60 -z-10 pointer-events-none"></div>
           <div className="absolute -top-6 -right-6 h-40 w-40 bg-violet-400/30 blur-2xl rounded-full opacity-50 -z-10 pointer-events-none"></div>
