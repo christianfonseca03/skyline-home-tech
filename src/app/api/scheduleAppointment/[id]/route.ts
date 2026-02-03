@@ -4,12 +4,9 @@ export async function POST(
 ) {
   const { prisma } = await import("@/lib/prisma");
 
-  const {
-    cartItems,
-    cartPrice,
-    cartDuration,
-  }: { cartItems: any[]; cartPrice: number; cartDuration: number } =
-    await request.json();
+  // Mantemos a assinatura atual, mas não criamos pedido aqui.
+  // O pedido será finalizado apenas após o agendamento, na sucessPage.
+  const _ = await request.json();
 
   const id = Number(params.id);
   if (isNaN(id)) {
@@ -20,17 +17,6 @@ export async function POST(
 
   const user = await prisma.client.findUnique({
     where: { id },
-  });
-
-  await prisma.order.create({
-    data: {
-      client_id: id,
-      order_date: new Date(),
-      total_value: cartPrice,
-      items: cartItems,
-      status: "Scheduled",
-      duration: Math.round(cartDuration),
-    },
   });
 
   // Retornando um objeto JSON com a URL para a página de agendamento

@@ -1,18 +1,28 @@
 "use client";
 
-import Cal from "@calcom/embed-react";
+import Cal, { getCalApi } from "@calcom/embed-react";
 import { useEffect } from "react";
 import Header from "../components/Header";
 import { useOrders } from "../components/utils/useOrders";
-import { useCart } from "../components/utils/useCart";
+// Removemos limpeza de carrinho aqui; será feita na sucessPage
 
 export default function Appointment() {
-  const { clearCart } = useCart();
   const { userOrders, isLoading, error } = useOrders();
 
+  // Escuta evento de agendamento do Cal e redireciona para a sucessPage
   useEffect(() => {
-    clearCart();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    (async () => {
+      const cal = await getCalApi();
+      cal("on", {
+        action: "bookingSuccessful",
+        callback: () => {
+          try {
+            sessionStorage.setItem("appointment_scheduled", "1");
+          } catch {}
+          window.location.href = "/sucessPage";
+        },
+      });
+    })();
   }, []);
 
   const biggestId = Math.max(...(userOrders ?? [])?.map((order) => order.id));
