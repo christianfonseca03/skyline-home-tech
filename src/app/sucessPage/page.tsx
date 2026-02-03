@@ -9,7 +9,6 @@ import { useCart } from "../components/utils/useCart";
 export default function SuccessPage() {
   const { clearCart, refresh } = useCart();
   const [ready, setReady] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -18,43 +17,22 @@ export default function SuccessPage() {
           method: "POST",
           headers: { "content-type": "application/json" },
         });
-        if (!res.ok) {
-          const body = await res.json().catch(() => ({}));
-          throw new Error(body?.error || "Failed to finalize order");
+        if (res.ok) {
+          await clearCart();
+          await refresh();
         }
-        await clearCart();
-        await refresh();
-        try { sessionStorage.removeItem("appointment_scheduled"); } catch {}
-        setReady(true);
-      } catch (e: any) {
-        setError(e?.message || "Something went wrong while finalizing your order.");
-      }
+      } catch {}
+      try { sessionStorage.removeItem("appointment_scheduled"); } catch {}
+      setReady(true);
     })();
   }, [clearCart, refresh]);
 
-  if (!ready && !error) {
+  if (!ready) {
     return (
       <>
         <Header />
         <main className="bg-homePageGray-100 text-white min-h-screen flex items-center justify-center">
           <div className="text-center">Processing your appointment...</div>
-        </main>
-      </>
-    );
-  }
-  if (error) {
-    return (
-      <>
-        <Header />
-        <main className="bg-homePageGray-100 text-white min-h-screen flex items-center justify-center px-4">
-          <div className="bg-secondary/30 border border-secondary/30 rounded-2xl shadow-2xl p-8 max-w-md w-full text-center">
-            <h1 className="text-2xl font-bold mb-4">We couldn&apos;t finalize your order</h1>
-            <p className="text-gray-300 mb-6">{error}</p>
-            <div className="flex gap-4 justify-center">
-              <Link href="/appointment" className="bg-info text-white py-2 px-4 rounded-lg">Try again</Link>
-              <Link href="/" className="bg-secondary text-white py-2 px-4 rounded-lg">Home</Link>
-            </div>
-          </div>
         </main>
       </>
     );
