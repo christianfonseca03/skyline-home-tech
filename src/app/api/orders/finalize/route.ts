@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireClient, getOrCreateOpenCart } from "@/lib/cart";
+import { requireClient, getOpenCart } from "@/lib/cart";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -8,8 +8,14 @@ export const dynamic = "force-dynamic";
 export async function POST() {
   try {
     const client = await requireClient();
-    const cart = await getOrCreateOpenCart(client.id);
+    const cart = await getOpenCart(client.id);
 
+    if (!cart) {
+      return NextResponse.json(
+        { error: "No open cart to finalize" },
+        { status: 400 }
+      );
+    }
     const items = (cart.items as any[]) ?? [];
     if (!items.length) {
       return NextResponse.json(

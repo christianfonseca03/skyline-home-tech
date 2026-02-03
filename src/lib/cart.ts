@@ -57,6 +57,14 @@ export async function getOrCreateOpenCart(clientId: number) {
   return latestCart;
 }
 
+export async function getOpenCart(clientId: number) {
+  const openCarts = await prisma.order.findMany({
+    where: { client_id: clientId, status: "Cart" },
+    orderBy: { order_date: "desc" },
+  });
+  return openCarts[0] ?? null;
+}
+
 export type CartItem = {
   id: number;
   name: string;
