@@ -22,6 +22,15 @@ export default function Appointment() {
           window.location.href = "/sucessPage";
         },
       });
+      cal("on", {
+        action: "bookingSuccessfulV2",
+        callback: () => {
+          try {
+            sessionStorage.setItem("appointment_scheduled", "1");
+          } catch {}
+          window.location.href = "/sucessPage";
+        },
+      });
     })();
   }, []);
 
