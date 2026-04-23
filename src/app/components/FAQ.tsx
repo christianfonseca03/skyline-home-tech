@@ -28,6 +28,31 @@ const items: FAQItem[] = [
     answer:
       "Not at all — anyone can schedule service with us. Members simply get extra benefits like lower service pricing, faster scheduling, and a personal on-call tech team whenever they need help.",
   },
+  {
+    question: "Can your team help me audit the services I'm paying for?",
+    answer:
+      "Yes. We help businesses get the most value for the lowest cost. We can review your internet and phone bills to confirm everything is set up correctly, and we also provide guidance to help you avoid common business technology pitfalls.",
+  },
+  {
+    question: "What is the average cost of IT support for a small business?",
+    answer:
+      "Most small businesses pay around $100 to $300 per hour for traditional IT contract services. Skyline offers a simpler and more affordable option starting at $200 per month.",
+  },
+  {
+    question: "Do you offer on-site IT support in Salt Lake City?",
+    answer:
+      "Yes. We provide both remote and in-person support. Our biggest strength is in-person support, while many IT companies focus mainly on software-only support.",
+  },
+  {
+    question: "Is outsourced IT better than hiring an employee?",
+    answer:
+      "For many small businesses, outsourced IT delivers expert-level support at a fraction of the cost of a full-time hire.",
+  },
+  {
+    question: "What types of businesses do you work with?",
+    answer:
+      "We work with small to mid-sized businesses in a variety of industries that rely on technology to operate efficiently.",
+  },
 ];
 
 function FAQRow({ item, idx, openIndex, setOpenIndex }: { item: FAQItem; idx: number; openIndex: number | null; setOpenIndex: (i: number | null) => void }) {
