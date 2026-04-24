@@ -35,7 +35,7 @@ export default function Header() {
           </div>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content mt-3 z-20 p-2 rounded-box w-52 bg-base-100 text-base-content border border-secondary/40"
+            className="menu menu-sm dropdown-content mt-3 z-20 p-2 rounded-box w-56 max-h-[70vh] overflow-y-auto bg-base-100 text-base-content border border-secondary/40"
           >
             <li>
               <a>Services</a>

@@ -8,19 +8,19 @@ import { CiLocationOn } from "react-icons/ci";
 
 export default function Footer() {
   return (
-    <footer className="w-full pb-2 pt-12 bg-homePageGray-100 flex flex-col items-center justify-between text-white">
-      <section className="flex flex-col lg:flex-row w-full justify-around mb-4">
+    <footer className="w-full pb-3 pt-12 bg-homePageGray-100 flex flex-col items-center justify-between text-white px-4">
+      <section className="flex flex-col lg:flex-row w-full max-w-6xl justify-around items-center gap-10 mb-4 text-center">
         <Image src={Logo} height={360} width={360} alt="Logo" />
-        <div className="flex flex-col lg:items-start items-center gap-2 justify-center mt-16 lg:mt-0">
+        <div className="flex flex-col items-center gap-2 justify-center mt-2 lg:mt-0">
           <h3 className="mb-2 font-medium">Get in touch</h3>
-          <div className="flex justify-center items-center">
+          <a href="mailto:contact@skylinehometech.com" className="flex justify-center items-center break-all text-sm sm:text-base">
             <MdOutlineEmail size={24} />
             <span className="ml-2">contact@skylinehometech.com</span>
-          </div>
-          <div className="flex justify-center items-center">
+          </a>
+          <a href="tel:8012144083" className="flex justify-center items-center">
             <Phone />
-            <span className="ml-2">8012144083</span>
-          </div>
+            <span className="ml-2">801 214 4083</span>
+          </a>
           <div className="text-[#D9D9D9] flex justify-center items-center gap-6 pb-8">
             <Link
               href={
@@ -48,19 +48,19 @@ export default function Footer() {
             </Link>
           </div>
         </div>
-        <div className="flex flex-col items-center lg:items-start">
+        <div className="flex flex-col items-center">
           <h3 className="font-medium mb-2">Location</h3>
-          <div className="flex items-center">
+          <div className="flex items-center justify-center text-sm sm:text-base">
             <CiLocationOn className="text-white w-6 h-6" />
             <span className="ml-2">Salt Lake Valley, Utah, USA</span>
           </div>
         </div>
       </section>
-      <section className="flex justify-around w-full items-center flex-col lg-flex-row">
-        <span className="text-white text-xs py-2">
+      <section className="flex justify-center w-full max-w-6xl items-center flex-col gap-2 pt-4 border-t border-secondary/30">
+        <span className="text-white text-xs py-1 text-center">
           @ 2025 Skyline Home Technologies LLC. All rights reserved.
         </span>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap justify-center gap-4">
           <Link
             href={"/PrivacyPolicy.pdf"}
             target="_blank"
