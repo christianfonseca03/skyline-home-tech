@@ -56,7 +56,10 @@ export default function Header() {
               <Link href={"/membership"}>Membership</Link>
             </li>
             <li>
-              <Link href={"/aboutUs"}>About us</Link>
+              <Link href={"/business"}>Business</Link>
+            </li>
+            <li>
+              <Link href={"/partnership"}>Partnership</Link>
             </li>
             <li>
               <Link href={"/#faq"}>FAQ</Link>
@@ -97,7 +100,10 @@ export default function Header() {
             <Link href={"/membership"}>Membership</Link>
           </li>
           <li>
-            <Link href={"/aboutUs"}>About us</Link>
+            <Link href={"/business"}>Business</Link>
+          </li>
+          <li>
+            <Link href={"/partnership"}>Partnership</Link>
           </li>
           <li>
             <Link href={"/#faq"}>FAQ</Link>
