@@ -162,6 +162,11 @@ export default function BusinessPage() {
                 plan, so you get expert help when needed without full-time IT
                 payroll.
               </p>
+              <p className="leading-relaxed text-sm sm:text-base">
+                Our local team is known for personalized support and clear
+                communication, with hands-on experience that goes beyond
+                software-only IT help.
+              </p>
             </div>
             <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3">
               <Link

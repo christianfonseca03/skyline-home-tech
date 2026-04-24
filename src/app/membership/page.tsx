@@ -1,11 +1,12 @@
 "use client";
 
-import Image from "next/image";
+import Link from "next/link";
 import Header from "../components/Header";
-import memberTable from "../../../public/memberTable.svg";
 import { useDatabaseUser } from "../components/utils/useDatabaseUser";
 import Footer from "../components/Footer";
 import { useState } from "react";
+import { CheckCircle2 } from "lucide-react";
+
 
 export default function Membership() {
   const { databaseUser, isLoading, error } = useDatabaseUser();
@@ -35,88 +36,129 @@ export default function Membership() {
   return (
     <>
       <Header />
-      <main className="relative text-white flex flex-col justify-center items-center pt-28 bg-homePageGray-100">
+      <main className="relative pt-24 md:pt-28 pb-12 md:pb-16 bg-homePageGray-100 min-h-screen w-full text-base-content overflow-x-hidden">
         <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
-        <h1 className="text-white lg:text-5xl text-3xl w-full text-center py-4 font-semibold">
-          Membership
-        </h1>
-        <p className="text-center w-3/4 lg:py-8 pt-8">
-          At Home Tech Support, Everywhere You Need It. Your gadgets come from
-          all corners, but when it comes to service, we are your one-stop
-          solution. Local expertise. Never Outsourced, Always Reliable.
-        </p>
-        <div className="relative h-96 lg:h-screen w-full">
-          <Image src={memberTable} fill alt="membership table" />
-        </div>
-        <h3 className="text-3xl lg:pt-8 pt-0">
-          Only $199.<span className="text-lg">99</span> per year
-        </h3>
-        <p className="text-xl pt-2 text-center lg:text-start">
-          Save up to 60% on your next service and get unlimited support!
-        </p>
-        {databaseUser ? (
-          <>
-            {databaseUser?.member ? (
-              <div
-                role="button"
-                className="mt-8 mb-10 rounded-full h-16 w-56 text-base bg-secondary/30 border border-secondary/30 text-white flex items-center justify-center"
-              >
-                Already a member!
+        <div className="container mx-auto px-4 max-w-6xl">
+          <section className="rounded-2xl border border-secondary/30 bg-gradient-to-br from-secondary/35 via-secondary/25 to-accent/10 p-5 sm:p-6 md:p-10 shadow-xl">
+            <p className="inline-flex rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-xs sm:text-sm text-accent">
+              Residential Membership
+            </p>
+            <h1 className="mt-4 text-3xl lg:text-5xl font-light leading-tight">
+              At Home Tech Support, Everywhere You Need It
+            </h1>
+            <p className="mt-4 max-w-4xl text-secondary-content/80 text-base lg:text-lg leading-relaxed">
+              Your gadgets come from all corners, but when it comes to service,
+              we are your one-stop solution. Local expertise. Never outsourced,
+              always reliable.
+            </p>
+            <p className="mt-3 max-w-4xl text-secondary-content/80 text-sm sm:text-base leading-relaxed">
+              Unlike big-box providers, our Utah team delivers personalized
+              support with clear communication, from quick troubleshooting to
+              advanced in-home installations.
+            </p>
+
+            <div className="mt-8 grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-6 items-start">
+              <div className="rounded-2xl border border-secondary/40 bg-secondary/35 p-4 sm:p-5">
+                <h2 className="text-2xl sm:text-3xl font-light text-base-content">
+                  Why Homeowners Choose Skyline
+                </h2>
+                <div className="mt-4 divide-y divide-secondary/40">
+                  <div className="py-3 flex items-start justify-between gap-4">
+                    <p className="text-sm sm:text-base text-secondary-content/90">
+                      Up to <span className="text-base-content font-medium">60% off</span>{" "}
+                      services with membership pricing.
+                    </p>
+                    <CheckCircle2 className="h-5 w-5 text-accent mt-0.5 shrink-0" />
+                  </div>
+                  <div className="py-3 flex items-start justify-between gap-4">
+                    <p className="text-sm sm:text-base text-secondary-content/90">
+                      Unlimited on-call troubleshooting for day-to-day tech
+                      issues.
+                    </p>
+                    <CheckCircle2 className="h-5 w-5 text-accent mt-0.5 shrink-0" />
+                  </div>
+                  <div className="py-3 flex items-start justify-between gap-4">
+                    <p className="text-sm sm:text-base text-secondary-content/90">
+                      A non-biased tech partner to help with smart purchase
+                      decisions.
+                    </p>
+                    <CheckCircle2 className="h-5 w-5 text-accent mt-0.5 shrink-0" />
+                  </div>
+                  <div className="py-3 flex items-start justify-between gap-4">
+                    <p className="text-sm sm:text-base text-secondary-content/90">
+                      Local, trusted support when you need installation or
+                      guidance.
+                    </p>
+                    <CheckCircle2 className="h-5 w-5 text-accent mt-0.5 shrink-0" />
+                  </div>
+                </div>
               </div>
-            ) : (
-              <button
-                className="mt-8 mb-10 rounded-full h-16 w-56 text-base bg-info text-white flex items-center justify-center gap-2 shadow hover:brightness-110 hover:saturate-125"
-                onClick={() => {
-                  handlePayment(databaseUser.clerk_user_id);
-                }}
+
+              <div className="rounded-2xl border border-accent/30 bg-gradient-to-b from-accent/15 to-secondary/30 p-5 shadow-lg">
+                <p className="text-sm text-secondary-content/80">Pricing</p>
+                <h3 className="mt-1 text-3xl font-light text-accent">
+                  $199.<span className="text-lg">99</span>{" "}
+                  <span className="text-base text-secondary-content/80">/ year</span>
+                </h3>
+                <p className="mt-3 text-secondary-content/80 text-sm sm:text-base">
+                  Save up to 60% on your next service and get unlimited support.
+                </p>
+
+                {databaseUser ? (
+                  <>
+                    {databaseUser?.member ? (
+                      <div
+                        role="button"
+                        className="mt-5 rounded-full h-12 px-6 text-sm bg-secondary/30 border border-secondary/40 text-base-content flex items-center justify-center"
+                      >
+                        Already a member!
+                      </div>
+                    ) : (
+                      <button
+                        className="mt-5 btn btn-accent rounded-full w-full text-sm sm:text-base shadow-md hover:brightness-110"
+                        onClick={() => {
+                          handlePayment(databaseUser.clerk_user_id);
+                        }}
+                      >
+                        Become a Residential Member
+                      </button>
+                    )}
+                  </>
+                ) : (
+                  <div>
+                    <button
+                      className="mt-5 btn btn-accent rounded-full w-full text-sm sm:text-base shadow-md hover:brightness-110"
+                      onClick={handleMessageTrue}
+                    >
+                      Become a Residential Member
+                    </button>
+                    {message ? (
+                      <p className="text-red-500 text-sm mt-2 text-center">
+                        Please login first!
+                      </p>
+                    ) : null}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-7 pt-6 border-t border-secondary/30 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <h3 className="text-2xl font-light">Need support for your business?</h3>
+                <p className="mt-2 text-secondary-content/80 text-sm sm:text-base max-w-2xl">
+                  Skyline also offers Business Membership options for small
+                  businesses that need reliable technology support.
+                </p>
+              </div>
+              <Link
+                href="/business"
+                className="btn btn-outline btn-accent rounded-full px-8 w-full md:w-auto text-sm sm:text-base hover:bg-accent/10"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
-                  />
-                </svg>
-                Become a member
-              </button>
-            )}
-          </>
-        ) : (
-          <>
-            <button
-              className="mt-8 mb-10 rounded-full h-16 w-56 text-base bg-info text-white flex items-center justify-center gap-2 shadow hover:brightness-110 hover:saturate-125"
-              onClick={handleMessageTrue}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
-                />
-              </svg>
-              Become a member
-            </button>
-            {message ? (
-              <p className="text-red-500 text-lg mb-8">Please login first!</p>
-            ) : (
-              <></>
-            )}
-          </>
-        )}
+                View Business Membership
+              </Link>
+            </div>
+          </section>
+        </div>
       </main>
       <Footer />
     </>
