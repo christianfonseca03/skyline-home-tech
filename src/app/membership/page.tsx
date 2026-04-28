@@ -5,7 +5,15 @@ import Header from "../components/Header";
 import { useDatabaseUser } from "../components/utils/useDatabaseUser";
 import Footer from "../components/Footer";
 import { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  BadgePercent,
+  Building2,
+  CheckCircle2,
+  Headset,
+  MapPin,
+  ShieldCheck,
+} from "lucide-react";
 
 
 export default function Membership() {
@@ -40,7 +48,7 @@ export default function Membership() {
         <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
         <div className="container mx-auto px-4 max-w-6xl">
           <section className="rounded-2xl border border-secondary/30 bg-gradient-to-br from-secondary/35 via-secondary/25 to-accent/10 p-5 sm:p-6 md:p-10 shadow-xl">
-            <p className="inline-flex rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-xs sm:text-sm text-accent">
+            <p className="text-accent/90 text-xs tracking-[0.2em] uppercase font-semibold">
               Residential Membership
             </p>
             <h1 className="mt-4 text-3xl lg:text-5xl font-light leading-tight">
@@ -63,32 +71,52 @@ export default function Membership() {
                   Why Homeowners Choose Skyline
                 </h2>
                 <div className="mt-4 divide-y divide-secondary/40">
-                  <div className="py-3 flex items-start justify-between gap-4">
-                    <p className="text-sm sm:text-base text-secondary-content/90">
-                      Up to <span className="text-base-content font-medium">60% off</span>{" "}
-                      services with membership pricing.
-                    </p>
+                  <div className="py-3 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="h-8 w-8 rounded-full border border-accent/25 bg-accent/10 flex items-center justify-center shrink-0">
+                        <BadgePercent className="h-4 w-4 text-accent" />
+                      </div>
+                      <p className="text-sm sm:text-base text-secondary-content/90">
+                        Up to <span className="text-base-content font-medium">60% off</span>{" "}
+                        services with membership pricing.
+                      </p>
+                    </div>
                     <CheckCircle2 className="h-5 w-5 text-accent mt-0.5 shrink-0" />
                   </div>
-                  <div className="py-3 flex items-start justify-between gap-4">
-                    <p className="text-sm sm:text-base text-secondary-content/90">
-                      Unlimited on-call troubleshooting for day-to-day tech
-                      issues.
-                    </p>
+                  <div className="py-3 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="h-8 w-8 rounded-full border border-accent/25 bg-accent/10 flex items-center justify-center shrink-0">
+                        <Headset className="h-4 w-4 text-accent" />
+                      </div>
+                      <p className="text-sm sm:text-base text-secondary-content/90">
+                        Unlimited on-call troubleshooting for day-to-day tech
+                        issues.
+                      </p>
+                    </div>
                     <CheckCircle2 className="h-5 w-5 text-accent mt-0.5 shrink-0" />
                   </div>
-                  <div className="py-3 flex items-start justify-between gap-4">
-                    <p className="text-sm sm:text-base text-secondary-content/90">
-                      A non-biased tech partner to help with smart purchase
-                      decisions.
-                    </p>
+                  <div className="py-3 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="h-8 w-8 rounded-full border border-accent/25 bg-accent/10 flex items-center justify-center shrink-0">
+                        <ShieldCheck className="h-4 w-4 text-accent" />
+                      </div>
+                      <p className="text-sm sm:text-base text-secondary-content/90">
+                        A non-biased tech partner to help with smart purchase
+                        decisions.
+                      </p>
+                    </div>
                     <CheckCircle2 className="h-5 w-5 text-accent mt-0.5 shrink-0" />
                   </div>
-                  <div className="py-3 flex items-start justify-between gap-4">
-                    <p className="text-sm sm:text-base text-secondary-content/90">
-                      Local, trusted support when you need installation or
-                      guidance.
-                    </p>
+                  <div className="py-3 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="h-8 w-8 rounded-full border border-accent/25 bg-accent/10 flex items-center justify-center shrink-0">
+                        <MapPin className="h-4 w-4 text-accent" />
+                      </div>
+                      <p className="text-sm sm:text-base text-secondary-content/90">
+                        Local, trusted support when you need installation or
+                        guidance.
+                      </p>
+                    </div>
                     <CheckCircle2 className="h-5 w-5 text-accent mt-0.5 shrink-0" />
                   </div>
                 </div>
@@ -143,18 +171,24 @@ export default function Membership() {
             </div>
 
             <div className="mt-7 pt-6 border-t border-secondary/30 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-              <div>
+              <div className="flex items-center gap-3">
+                <div className="h-14 w-14 rounded-full border border-accent/35 bg-accent/10 flex items-center justify-center shrink-0">
+                  <Building2 className="h-7 w-7 text-accent" />
+                </div>
+                <div>
                 <h3 className="text-2xl font-light">Need support for your business?</h3>
                 <p className="mt-2 text-secondary-content/80 text-sm sm:text-base max-w-2xl">
                   Skyline also offers Business Membership options for small
                   businesses that need reliable technology support.
                 </p>
+                </div>
               </div>
               <Link
                 href="/business"
                 className="btn btn-outline btn-accent rounded-full px-8 w-full md:w-auto text-sm sm:text-base hover:bg-accent/10"
               >
                 View Business Membership
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </section>
