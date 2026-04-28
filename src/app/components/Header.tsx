@@ -62,7 +62,7 @@ export default function Header() {
               <Link href={"/partnership"}>Partnership</Link>
             </li>
             <li>
-              <Link href={"/#faq"}>FAQ</Link>
+              <Link href={"/faq"}>FAQ</Link>
             </li>
           </ul>
         </div>
@@ -106,7 +106,7 @@ export default function Header() {
             <Link href={"/partnership"}>Partnership</Link>
           </li>
           <li>
-            <Link href={"/#faq"}>FAQ</Link>
+            <Link href={"/faq"}>FAQ</Link>
           </li>
         </ul>
       </div>

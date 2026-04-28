@@ -12,39 +12,7 @@ import {
 } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-
-type FAQItem = {
-  question: string;
-  answer: string;
-};
-
-const businessFaqItems: FAQItem[] = [
-  {
-    question: "Can your team help me audit what solutions I'm paying for?",
-    answer:
-      "Yes. We review internet, phone, and other tech services to reduce waste, improve value, and help you avoid common technology pitfalls.",
-  },
-  {
-    question: "What is the average cost of IT support for a small business?",
-    answer:
-      "Most small businesses pay anywhere from $100 to $300 per hour for traditional IT contract services. Skyline offers a simpler and more affordable option starting at $200 per month.",
-  },
-  {
-    question: "Do you offer on-site IT support in Salt Lake City?",
-    answer:
-      "Yes. We provide both remote and in-person support, with a strong focus on hands-on local service.",
-  },
-  {
-    question: "Is outsourced IT better than hiring an employee?",
-    answer:
-      "For many small businesses, outsourced IT provides expert-level support at a fraction of the cost of hiring a full-time employee.",
-  },
-  {
-    question: "What types of businesses do you work with?",
-    answer:
-      "We work with small to mid-sized businesses across industries that rely on technology to operate efficiently.",
-  },
-];
+import { FAQItem, businessFaqItems } from "../data/faqs";
 
 const businessMembershipIncludes = [
   "Lower costs compared to hiring a full-time IT employee.",
