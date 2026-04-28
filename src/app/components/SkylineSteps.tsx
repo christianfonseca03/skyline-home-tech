@@ -43,33 +43,6 @@ export default function SkylineSteps() {
           </div>
         ))}
       </div>
-
-      <div className="relative w-full max-w-6xl mt-16 overflow-hidden">
-        <div className="absolute -inset-6 mx-auto left-0 right-0 h-64 rounded-[2rem] bg-gradient-to-r from-accent/10 via-transparent to-violet-400/10 blur-3xl -z-10" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="rounded-2xl bg-base-100 border border-secondary/40 p-6">
-            <div className="h-12 w-12 rounded-lg bg-secondary/40 ring-1 ring-accent/30 flex items-center justify-center">
-              <User className="h-6 w-6 text-accent" />
-            </div>
-            <h3 className="mt-6 font-medium text-base-content">Login into your account</h3>
-            <p className="mt-2 text-secondary-content/80">You can login on our website with Google, Facebook, LinkedIn or create an account if you prefer.</p>
-          </div>
-          <div className="rounded-2xl bg-base-100 border border-secondary/40 p-6">
-            <div className="h-12 w-12 rounded-lg bg-secondary/40 ring-1 ring-accent/30 flex items-center justify-center">
-              <ShoppingCart className="h-6 w-6 text-accent" />
-            </div>
-            <h3 className="mt-6 font-medium text-base-content">Add services to your cart</h3>
-            <p className="mt-2 text-secondary-content/80">You can go to our Services tab and add services to your cart.</p>
-          </div>
-          <div className="rounded-2xl bg-base-100 border border-secondary/40 p-6">
-            <div className="h-12 w-12 rounded-lg bg-secondary/40 ring-1 ring-accent/30 flex items-center justify-center">
-              <Calendar className="h-6 w-6 text-accent" />
-            </div>
-            <h3 className="mt-6 font-medium text-base-content">Schedule your appointment</h3>
-            <p className="mt-2 text-secondary-content/80">You can schedule your appointment and see the expected duration for our service. Don&apos;t worry, <span className="text-accent font-medium"> you will only pay at the appointment</span>.</p>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }

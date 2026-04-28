@@ -1,43 +1,83 @@
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
+import { Building2, CheckCircle2, Home } from "lucide-react";
 
 export default function MembershipCard() {
-  const benefits = [
-    "Priority scheduling & faster response times",
-    "Discounted service rates all year",
-    "Personal on-call tech team",
-    "Annual home tech checkup included",
+  const residentialBenefits = [
+    "Priority scheduling and faster response",
+    "Unlimited remote support",
+    "Member discounts and preventive checkups",
+    "Peace of mind for your home technology",
+  ];
+
+  const businessBenefits = [
+    "Reliable support for teams and operations",
+    "Network, devices and endpoint coverage",
+    "Security and backup guidance",
+    "Scalable plans for growing businesses",
   ];
 
   return (
-    <section className="flex items-center justify-center py-16">
-      <div className="relative w-full max-w-2xl px-8">
-        <div className="absolute -inset-6 rounded-[2rem] bg-accent/20 blur-2xl -z-10" />
-        <div className="absolute -inset-12 rounded-[2.5rem] bg-gradient-to-b from-accent/15 to-transparent blur-3xl -z-10" />
-        <div className="rounded-2xl bg-base-100 border border-secondary/40 shadow-xl p-8">
-          <h2 className="text-3xl font-light text-center">Membership</h2>
-          <p className="mt-4 text-center text-secondary-content/80">
-            Save up to 60% on your next service and get unlimited support!
-          </p>
-          <div className="mt-6 text-center">
-            <span className="text-2xl">Only </span>
-            <span className="text-4xl font-semibold text-white">$199</span>
-            <span className="text-2xl font-semibold text-white">.<span className="text-xl">99</span></span>
-            <span className="text-2xl"> per year!</span>
+    <section className="py-16 px-6 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <p className="text-accent/90 text-xs tracking-[0.2em] uppercase text-center mb-2">
+          Membership
+        </p>
+        <h2 className="text-3xl lg:text-4xl font-semibold text-center mb-8">
+          Reliable support that fits you
+        </h2>
+
+        <div className="grid xl:grid-cols-2 gap-4">
+        <article className="rounded-3xl border border-accent/40 bg-gradient-to-br from-[#0a4d71]/70 to-[#0f1b34] p-7">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-xs tracking-[0.2em] uppercase text-accent">Residential</p>
+              <h2 className="text-3xl font-semibold mt-2">Membership</h2>
+            </div>
+            <div className="h-12 w-12 rounded-xl border border-accent/40 bg-base-100/20 flex items-center justify-center shrink-0">
+              <Home className="h-6 w-6 text-accent" />
+            </div>
           </div>
-          <ul className="mt-8 space-y-3">
-            {benefits.map((b) => (
-              <li key={b} className="flex items-center gap-3 text-secondary-content/80">
-                <CheckCircle2 className="h-5 w-5 text-accent" />
-                <span>{b}</span>
+          <p className="mt-2 text-secondary-content/80">Peace of mind and proactive support for your home technology.</p>
+          <ul className="mt-5 space-y-2 text-sm text-secondary-content/90">
+            {residentialBenefits.map((benefit) => (
+              <li key={benefit} className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-accent" />
+                {benefit}
               </li>
             ))}
           </ul>
-          <div className="mt-10">
-            <Link href="/membership" className="btn btn-accent w-full rounded-full text-base transition-colors hover:bg-accent hover:saturate-150 hover:brightness-110">
+          <div className="mt-6">
+            <Link href="/membership" className="btn btn-primary text-primary-content">
               Learn More
             </Link>
           </div>
+        </article>
+
+        <article className="rounded-3xl border border-secondary/50 bg-gradient-to-br from-[#1a2450]/80 to-[#0a1629] p-7">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-xs tracking-[0.2em] uppercase text-accent">Business</p>
+              <h2 className="text-3xl font-semibold mt-2">Tech Support</h2>
+            </div>
+            <div className="h-12 w-12 rounded-xl border border-accent/40 bg-base-100/20 flex items-center justify-center shrink-0">
+              <Building2 className="h-6 w-6 text-accent" />
+            </div>
+          </div>
+          <p className="mt-2 text-secondary-content/80">Reliable IT support for stable operations and growth.</p>
+          <ul className="mt-5 space-y-2 text-sm text-secondary-content/90">
+            {businessBenefits.map((benefit) => (
+              <li key={benefit} className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-accent" />
+                {benefit}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6">
+            <Link href="/business" className="btn btn-outline border-accent/60 text-base-content hover:bg-accent/20">
+              Explore Plans
+            </Link>
+          </div>
+        </article>
         </div>
       </div>
     </section>

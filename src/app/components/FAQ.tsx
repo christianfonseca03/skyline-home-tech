@@ -48,7 +48,7 @@ function FAQRow({ item, idx, openIndex, setOpenIndex }: { item: FAQItem; idx: nu
   }, [isOpen]);
 
   return (
-    <div className="rounded-2xl bg-secondary/50 border border-secondary/40">
+    <div className="rounded-2xl bg-transparent border border-secondary/40">
       <button
         onClick={() => setOpenIndex(isOpen ? null : idx)}
         aria-expanded={isOpen}
