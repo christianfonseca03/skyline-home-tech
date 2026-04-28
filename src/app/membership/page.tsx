@@ -47,7 +47,7 @@ export default function Membership() {
       <main className="relative pt-24 md:pt-28 pb-12 md:pb-16 bg-homePageGray-100 min-h-screen w-full text-base-content overflow-x-hidden">
         <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
         <div className="container mx-auto px-4 max-w-6xl">
-          <section className="rounded-2xl border border-secondary/30 bg-gradient-to-br from-secondary/35 via-secondary/25 to-accent/10 p-5 sm:p-6 md:p-10 shadow-xl">
+          <section className="rounded-2xl border border-secondary/35 bg-[#0b1628]/90 p-5 sm:p-6 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
             <p className="text-accent/90 text-xs tracking-[0.2em] uppercase font-semibold">
               Residential Membership
             </p>

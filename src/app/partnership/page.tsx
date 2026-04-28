@@ -54,7 +54,7 @@ export default function PartnershipPage() {
                 <div className="inline-flex items-center rounded-full px-1 text-xs sm:text-sm tracking-[0.18em] uppercase text-accent/95 font-semibold">
                   Partnership
                 </div>
-                <h1 className="mt-3 sm:mt-4 text-4xl lg:text-6xl font-semibold leading-[1.05] text-base-content">
+                <h1 className="mt-3 sm:mt-4 text-4xl lg:text-5xl font-light leading-[1.05] text-base-content">
                   <span className="block">Stronger Together.</span>
                   <span className="block">Better for Our Clients.</span>
                 </h1>

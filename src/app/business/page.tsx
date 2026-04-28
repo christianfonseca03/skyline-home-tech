@@ -2,7 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarCheck2,
+  CheckCircle2,
+  ChevronDown,
+  MapPin,
+  Users2,
+} from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
@@ -46,6 +53,24 @@ const businessMembershipIncludes = [
   "Avoid oversold solutions with non-biased recommendations.",
   "Receive up to 60% off installation fees.",
   "Audit internet, phone, and cellular spending.",
+];
+
+const businessHeroHighlights = [
+  {
+    title: "Built for Small Teams",
+    description: "Reliable support without full-time IT overhead.",
+    icon: Users2,
+  },
+  {
+    title: "Local and On-Call",
+    description: "Hands-on help for urgent, real-world tech issues.",
+    icon: MapPin,
+  },
+  {
+    title: "Simple Monthly Model",
+    description: "Predictable pricing starting at $200 per month.",
+    icon: CalendarCheck2,
+  },
 ];
 
 function FAQRow({
@@ -104,49 +129,42 @@ function FAQRow({
 
 export default function BusinessPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const scheduleButtonClass =
+    "btn rounded-full bg-primary text-primary-content border border-accent/40 px-6 sm:px-8 text-sm sm:text-base shadow-md hover:brightness-110";
 
   return (
     <>
       <Header />
       <main className="relative pt-24 md:pt-28 pb-12 md:pb-16 bg-homePageGray-100 min-h-screen w-full text-base-content overflow-x-hidden">
-        <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
-        <div className="absolute top-20 -left-20 -z-10 h-72 w-72 rounded-full bg-info/10 blur-3xl" />
-        <div className="absolute bottom-10 -right-24 -z-10 h-80 w-80 rounded-full bg-accent/10 blur-3xl" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_16%_12%,rgba(13,162,231,0.12),transparent_32%),radial-gradient(circle_at_86%_78%,rgba(59,130,246,0.14),transparent_30%)]" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(140deg,rgba(255,255,255,0.02)_0%,transparent_18%,rgba(255,255,255,0.015)_35%,transparent_52%,rgba(255,255,255,0.02)_74%,transparent_100%)]" />
 
         <section className="container mx-auto px-4 max-w-6xl">
-          <div className="relative overflow-hidden bg-secondary/30 border border-secondary/30 rounded-2xl p-5 sm:p-6 md:p-10 shadow-lg">
-            <div className="absolute -top-20 -right-20 h-56 w-56 rounded-full bg-accent/20 blur-3xl" />
-            <span className="inline-flex rounded-full border border-secondary/40 bg-secondary/40 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm text-secondary-content/90">
+          <div className="relative overflow-hidden rounded-2xl border border-secondary/35 bg-[#0b1628]/90 p-5 sm:p-6 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+            <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(13,162,231,0.08)_0%,transparent_28%,transparent_64%,rgba(99,102,241,0.07)_100%)] pointer-events-none" />
+            <span className="text-accent/90 text-xs tracking-[0.2em] uppercase font-semibold">
               Salt Lake City + Park City Business Support
             </span>
             <h1 className="mt-4 sm:mt-5 text-3xl lg:text-5xl font-light leading-tight text-base-content">
               Affordable, On-Call Tech Support Starting at $200/Month
             </h1>
             <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <div className="rounded-xl border border-secondary/40 bg-secondary/40 p-4">
-                <p className="text-xs sm:text-sm text-secondary-content/80">
-                  Built for Small Teams
-                </p>
-                <p className="mt-1 font-medium text-sm sm:text-base text-base-content">
-                  Reliable support without full-time IT overhead
-                </p>
-              </div>
-              <div className="rounded-xl border border-secondary/40 bg-secondary/40 p-4">
-                <p className="text-xs sm:text-sm text-secondary-content/80">
-                  Local and On-Call
-                </p>
-                <p className="mt-1 font-medium text-sm sm:text-base text-base-content">
-                  Hands-on help for urgent, real-world tech issues
-                </p>
-              </div>
-              <div className="rounded-xl border border-secondary/40 bg-secondary/40 p-4 sm:col-span-2 lg:col-span-1">
-                <p className="text-xs sm:text-sm text-secondary-content/80">
-                  Simple Monthly Model
-                </p>
-                <p className="mt-1 font-medium text-sm sm:text-base text-base-content">
-                  Predictable pricing starting at $200 per month
-                </p>
-              </div>
+              {businessHeroHighlights.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-xl border border-secondary/40 bg-secondary/35 p-4"
+                >
+                  <div className="h-9 w-9 rounded-lg border border-accent/30 bg-accent/10 flex items-center justify-center">
+                    <item.icon className="h-4.5 w-4.5 text-accent" />
+                  </div>
+                  <p className="mt-3 text-xs sm:text-sm text-secondary-content/80">
+                    {item.title}
+                  </p>
+                  <p className="mt-1 font-medium text-sm sm:text-base text-base-content">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
             </div>
             <div className="mt-6 space-y-3 text-secondary-content/80 max-w-4xl text-base lg:text-lg">
               <p className="leading-relaxed">
@@ -171,9 +189,11 @@ export default function BusinessPage() {
             <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3">
               <Link
                 href="/consultation"
-                className="btn btn-accent rounded-full px-8 w-full sm:w-auto text-sm sm:text-base"
+                className={`${scheduleButtonClass} w-full sm:w-auto`}
               >
+                <CalendarCheck2 className="h-4 w-4" />
                 Schedule a Business Consultation
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -181,8 +201,8 @@ export default function BusinessPage() {
 
         <section className="container mx-auto px-4 max-w-6xl mt-8 sm:mt-10 md:mt-12">
           <div className="grid lg:grid-cols-[1.4fr_1fr] gap-6 items-start">
-            <div className="bg-secondary/30 border border-secondary/30 rounded-2xl p-5 sm:p-6 md:p-8 shadow-lg">
-              <h2 className="text-3xl lg:text-4xl font-light text-base-content leading-tight">
+            <div className="bg-[#0e1a2d]/90 border border-secondary/35 rounded-2xl p-5 sm:p-6 md:p-8 shadow-[0_12px_28px_rgba(0,0,0,0.28)]">
+              <h2 className="text-3xl lg:text-4xl font-semibold text-base-content leading-tight">
                 Business <span className="text-accent">Membership</span>
               </h2>
               <p className="mt-3 sm:mt-4 text-secondary-content/80 text-base lg:text-lg">
@@ -200,13 +220,13 @@ export default function BusinessPage() {
               </ul>
             </div>
 
-            <div className="bg-secondary/30 border border-secondary/30 rounded-2xl p-5 sm:p-6 md:p-8 shadow-lg lg:sticky lg:top-28">
+            <div className="bg-[#0e1a2d]/95 border border-secondary/35 rounded-2xl p-5 sm:p-6 md:p-8 shadow-[0_12px_28px_rgba(0,0,0,0.28)] lg:sticky lg:top-28">
               <h3 className="text-lg sm:text-xl font-medium text-base-content">How we start</h3>
               <p className="mt-3 text-secondary-content/80 text-base">
                 We start with a consultation to review your current setup and
                 identify where Skyline can create the most value.
               </p>
-              <div className="mt-5 sm:mt-6 rounded-xl border border-accent/40 bg-accent/15 p-4">
+              <div className="mt-5 sm:mt-6 rounded-xl border border-accent/40 bg-accent/10 p-4">
                 <p className="text-xs sm:text-sm text-secondary-content/80">Pricing</p>
                 <p className="mt-1 font-medium text-base text-base-content">
                   Business memberships start at $200 per month with one-year
@@ -216,9 +236,11 @@ export default function BusinessPage() {
               <div className="mt-5 sm:mt-6">
                 <Link
                   href="/consultation"
-                  className="btn btn-accent rounded-full w-full text-sm sm:text-base"
+                  className={`${scheduleButtonClass} w-full`}
                 >
+                  <CalendarCheck2 className="h-4 w-4" />
                   Schedule a Business Consultation
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
@@ -226,8 +248,8 @@ export default function BusinessPage() {
         </section>
 
         <section className="container mx-auto px-4 max-w-6xl mt-8 sm:mt-10 md:mt-12">
-          <div className="bg-secondary/30 border border-secondary/30 rounded-2xl p-5 sm:p-6 md:p-10 shadow-lg">
-            <h2 className="text-3xl lg:text-4xl font-light text-base-content leading-tight">
+          <div className="bg-[#0e1a2d]/95 border border-secondary/35 rounded-2xl p-5 sm:p-6 md:p-10 shadow-[0_12px_28px_rgba(0,0,0,0.28)]">
+            <h2 className="text-3xl lg:text-4xl font-semibold text-base-content leading-tight">
               Business Tech Support FAQ
             </h2>
             <p className="mt-2 text-secondary-content/80 text-base lg:text-lg">
