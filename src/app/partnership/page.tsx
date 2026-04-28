@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Handshake, Building2, ShieldCheck, Home, Hammer } from "lucide-react";
+import { Building2, ShieldCheck, Home, Hammer, Users2 } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
@@ -43,26 +43,24 @@ export default function PartnershipPage() {
     <>
       <Header />
       <main className="relative pt-24 md:pt-28 pb-12 md:pb-16 bg-homePageGray-100 min-h-screen w-full text-base-content overflow-x-hidden">
-        <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
-        <div className="absolute top-24 -left-24 -z-10 h-72 w-72 rounded-full bg-info/10 blur-3xl" />
-        <div className="absolute bottom-0 -right-24 -z-10 h-80 w-80 rounded-full bg-accent/10 blur-3xl" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_12%,rgba(13,162,231,0.12),transparent_32%),radial-gradient(circle_at_82%_76%,rgba(37,99,235,0.14),transparent_30%)]" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(140deg,rgba(255,255,255,0.02)_0%,transparent_18%,rgba(255,255,255,0.015)_35%,transparent_52%,rgba(255,255,255,0.02)_74%,transparent_100%)]" />
 
         <section className="container mx-auto px-4 max-w-6xl">
-          <div className="relative overflow-hidden rounded-2xl border border-secondary/30 bg-secondary/30 p-5 sm:p-6 md:p-10 shadow-lg">
-            <div className="absolute -top-20 -right-20 h-56 w-56 rounded-full bg-accent/20 blur-3xl" />
-            <div className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-info/10 blur-3xl" />
-            <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-6 lg:gap-8 items-center">
+          <div className="relative overflow-hidden rounded-2xl border border-secondary/35 bg-[#0b1628]/90 p-5 sm:p-6 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+            <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(13,162,231,0.08)_0%,transparent_28%,transparent_64%,rgba(99,102,241,0.07)_100%)] pointer-events-none" />
+            <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-6 lg:gap-10 items-center">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-secondary/40 bg-secondary/40 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm text-secondary-content/90">
-                  <Handshake className="h-4 w-4 text-accent" />
-                  Local Business Partnerships
+                <div className="inline-flex items-center rounded-full px-1 text-xs sm:text-sm tracking-[0.18em] uppercase text-accent/95 font-semibold">
+                  Partnership
                 </div>
-                <h1 className="mt-4 sm:mt-5 text-3xl lg:text-5xl font-light leading-tight text-base-content">
-                  Partner With Skyline Home Technologies
+                <h1 className="mt-3 sm:mt-4 text-4xl lg:text-6xl font-semibold leading-[1.05] text-base-content">
+                  <span className="block">Stronger Together.</span>
+                  <span className="block">Better for Our Clients.</span>
                 </h1>
                 <p className="mt-4 text-secondary-content/80 text-base lg:text-lg max-w-3xl leading-relaxed">
-                  Skyline helps businesses elevate their service experience with
-                  practical, local technology support.
+                  We partner with trusted professionals and businesses to deliver
+                  seamless tech solutions and exceptional experiences for our clients.
                 </p>
                 <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
                   <Link
@@ -74,10 +72,15 @@ export default function PartnershipPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-secondary/40 bg-secondary/40 p-5 sm:p-6 lg:mt-2 w-full max-w-md mx-auto">
-                <h2 className="text-xl font-medium text-base-content">
-                  Why Teams Partner With Skyline
-                </h2>
+              <div className="rounded-2xl border border-secondary/40 bg-[#0f1c31]/95 p-5 sm:p-6 lg:mt-2 w-full max-w-md mx-auto">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-xl border border-accent/30 bg-accent/10 flex items-center justify-center shrink-0">
+                    <Users2 className="h-5 w-5 text-accent" />
+                  </div>
+                  <h2 className="text-xl font-medium text-base-content">
+                    Why Teams Partner With Skyline
+                  </h2>
+                </div>
                 <ul className="mt-4 space-y-3 text-secondary-content/80 text-sm sm:text-base">
                   {partnershipHighlights.map((highlight) => (
                     <li key={highlight} className="flex items-start gap-2">
@@ -92,13 +95,12 @@ export default function PartnershipPage() {
         </section>
 
         <section className="container mx-auto px-4 max-w-6xl mt-8 sm:mt-10 md:mt-12">
-          <h2 className="text-3xl lg:text-4xl font-light text-base-content text-center">
+          <p className="text-accent/90 text-xs tracking-[0.2em] uppercase text-center">
             Who We Partner Best With
-          </h2>
-          <p className="mt-2 text-secondary-content/80 text-base lg:text-lg text-center">
-            Built for teams that want to add more value to every client
-            experience.
           </p>
+          <h2 className="mt-2 text-3xl lg:text-5xl font-semibold text-base-content text-center">
+            Built for teams that elevate every client experience.
+          </h2>
 
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {partnerTypes.map((partner) => {
@@ -106,7 +108,7 @@ export default function PartnershipPage() {
               return (
                 <article
                   key={partner.title}
-                  className="group rounded-2xl border border-secondary/30 bg-secondary/30 p-5 sm:p-6 shadow-lg hover:border-accent/40 hover:-translate-y-1 transition-all duration-300"
+                  className="group rounded-2xl border border-secondary/35 bg-[#0e1a2d]/90 p-5 sm:p-6 shadow-[0_12px_28px_rgba(0,0,0,0.28)] hover:border-accent/40 hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="h-11 w-11 rounded-xl bg-secondary/40 ring-1 ring-accent/30 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
                     <Icon className="h-5 w-5 text-accent" />
@@ -124,7 +126,7 @@ export default function PartnershipPage() {
         </section>
 
         <section className="container mx-auto px-4 max-w-6xl mt-8 sm:mt-10 md:mt-12">
-          <div className="rounded-2xl border border-secondary/30 bg-secondary/30 p-5 sm:p-6 md:p-8 shadow-lg text-center">
+          <div className="rounded-2xl border border-secondary/35 bg-[#0e1a2d]/95 p-5 sm:p-6 md:p-8 shadow-[0_12px_28px_rgba(0,0,0,0.28)] text-center">
             <h2 className="text-3xl lg:text-4xl font-light text-base-content leading-tight">
               Let&apos;s Build Better Service Together
             </h2>
