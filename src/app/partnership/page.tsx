@@ -1,7 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Building2, ShieldCheck, Home, Hammer, Users2 } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  CalendarCheck2,
+  Hammer,
+  Home,
+  ShieldCheck,
+  Users2,
+} from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
@@ -39,6 +47,9 @@ const partnershipHighlights = [
 ];
 
 export default function PartnershipPage() {
+  const scheduleButtonClass =
+    "btn rounded-full bg-primary text-primary-content border border-accent/50 px-6 sm:px-8 text-sm sm:text-base shadow-md transition-all duration-200 hover:bg-[#0f5f95] hover:text-white hover:border-[#3aa9f0] hover:shadow-[0_0_0_2px_rgba(13,162,231,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60";
+
   return (
     <>
       <Header />
@@ -65,9 +76,11 @@ export default function PartnershipPage() {
                 <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
                   <Link
                     href="/consultation"
-                    className="btn btn-accent rounded-full px-8 w-full sm:w-auto text-sm sm:text-base"
+                    className={`${scheduleButtonClass} w-full sm:w-auto`}
                   >
+                    <CalendarCheck2 className="h-4 w-4" />
                     Schedule a Partnership Meeting
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
@@ -137,9 +150,11 @@ export default function PartnershipPage() {
             <div className="mt-6">
               <Link
                 href="/consultation"
-                className="btn btn-accent rounded-full px-8 w-full sm:w-auto text-sm sm:text-base"
+                className={`${scheduleButtonClass} w-full sm:w-auto`}
               >
+                <CalendarCheck2 className="h-4 w-4" />
                 Schedule a Partnership Meeting
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>

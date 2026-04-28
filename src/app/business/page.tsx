@@ -98,7 +98,7 @@ function FAQRow({
 export default function BusinessPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const scheduleButtonClass =
-    "btn rounded-full bg-primary text-primary-content border border-accent/40 px-6 sm:px-8 text-sm sm:text-base shadow-md hover:brightness-110";
+    "btn rounded-full bg-primary text-primary-content border border-accent/50 px-6 sm:px-8 text-sm sm:text-base shadow-md transition-all duration-200 hover:bg-[#0f5f95] hover:text-white hover:border-[#3aa9f0] hover:shadow-[0_0_0_2px_rgba(13,162,231,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60";
 
   return (
     <>
