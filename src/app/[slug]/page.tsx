@@ -5,6 +5,7 @@ import { Categories } from "../types/categoriesType";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 
 interface CategoryProps {
   params: {
@@ -40,6 +41,14 @@ export default function CategoryPage({ params }: CategoryProps) {
     ?.replace(/\//g, "/\u200B")
     ?.replace(/-/g, "-\u200B");
 
+  const firstDescription = selectedCategory?.description?.[0] ?? "";
+
+  const formatPrice = (price: number | string) => {
+    if (price === 0) return "FREE";
+    if (typeof price === "string") return price;
+    return `$${Number(price).toFixed(2)}`;
+  };
+
   if (!selectedCategory) {
     notFound();
   }
@@ -47,108 +56,110 @@ export default function CategoryPage({ params }: CategoryProps) {
   return (
     <>
       <Header />
-      <main className="relative pt-20 min-h-screen bg-homePageGray-100 text-white">
+      <main className="relative min-h-screen overflow-hidden bg-homePageGray-100 pt-20 text-white">
         <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
-        {/* Category Header */}
-        <section className="relative flex flex-col items-center text-center py-12 md:py-16 lg:py-20 px-4">
-          
-          {/* Content */}
-          <div className="relative z-10 flex flex-col items-center">
-            {/* Icon container with enhanced styling */}
-            <div className="relative group mb-8 md:mb-12">
-              <div className="relative w-56 h-36 lg:w-80 lg:h-48 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 shadow-2xl group-hover:scale-105 transition-all duration-500 overflow-hidden">
-                <Image
-                  src={`/assets/${selectedCategory.img}.svg`}
-                  alt={`${selectedCategory.category_name} icon`}
-                  fill
-                  priority
-                  className="object-cover filter drop-shadow-lg"
-                />
+
+        <section className="px-4 py-10 sm:px-6 lg:px-12 lg:py-14">
+          <div className="mx-auto max-w-7xl rounded-3xl border border-secondary/40 bg-[#08162a]/90 px-5 py-8 sm:px-8 lg:px-10">
+            <div className="grid items-center gap-8 lg:grid-cols-2">
+              <div>
+                <p className="text-accent/90 text-xs uppercase tracking-[0.2em]">
+                  Services
+                </p>
+                <h1 className="mt-4 max-w-[100vw] break-words whitespace-normal text-4xl font-semibold leading-tight sm:text-5xl">
+                  {formattedTitle}
+                </h1>
+                <p className="mt-3 max-w-md text-secondary-content/85">
+                  {firstDescription}
+                </p>
+                <div className="mt-5 h-1 w-28 rounded-full bg-gradient-to-r from-accent to-primary" />
+              </div>
+
+              <div className="relative overflow-hidden rounded-3xl border border-accent/25 bg-gradient-to-br from-[#0c2244] to-[#08162a] p-6 sm:p-8">
+                <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-accent/20" />
+                <div className="absolute -bottom-12 -left-10 h-40 w-40 rounded-full border border-accent/15" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_24%,rgba(61,146,255,0.14),transparent_48%)]" />
+                <div className="relative overflow-hidden rounded-2xl border border-accent/25 bg-[#0b1d37]/90">
+                  <div className="relative h-48 w-full sm:h-56 lg:h-auto lg:aspect-[16/10]">
+                    <Image
+                      src={`/assets/${selectedCategory.img}.svg`}
+                      alt={`${selectedCategory.category_name} icon`}
+                      fill
+                      priority
+                      className="object-cover object-center"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
-
-            {/* Title with enhanced typography */}
-            <div className="mb-6 md:mb-8 space-y-2 w-full max-w-[100vw]">
-              <h1 className="text-3xl md:text-5xl lg:text-7xl font-extralight text-white leading-tight break-words whitespace-normal tracking-tight">
-                {formattedTitle}
-              </h1>
-              <div className="w-24 h-[1px] bg-white mx-auto rounded-full"></div>
-            </div>
-
-            
           </div>
         </section>
 
-        {/* Products Grid */}
-        <section className="px-4 sm:px-6 lg:px-12 pb-12 md:pb-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 xl:gap-10 max-w-7xl mx-auto">
+        <section className="px-4 pb-10 sm:px-6 lg:px-12 lg:pb-14">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {selectedCategory.products.map((product) => (
               <Link
                 key={product.id}
-                href={`/${params.slug}/${product.name.replace(/\s+/g, '-').replace(/[^a-zA-Z0-9-]/g, '')}`}
+                href={`/${params.slug}/${product.name.replace(/\s+/g, "-").replace(/[^a-zA-Z0-9-]/g, "")}`}
                 className="group block h-full"
               >
-                <div className="rounded-2xl bg-secondary/30 border border-secondary/30 p-5 md:p-6 min-h-48 h-auto overflow-hidden transition-all duration-300 hover:bg-secondary/40 hover:scale-[1.02] hover:shadow-lg">
-                  <div className="flex flex-col h-full">
-                    <h3 className="text-lg font-extralight mb-2 md:mb-3 group-hover:text-accent transition-colors line-clamp-2 min-h-[3rem] text-base-content">
-                      {product.name}
-                    </h3>
-                    
-                    <div className="mt-auto">
-                      {product.consultation ? (
-                        <div className="text-center mb-3">
-                          <p className="text-lg font-bold text-accent">
-                            Needs Consultation
+                <div className="flex h-full flex-col rounded-2xl border border-secondary/40 bg-[#091a30]/90 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60">
+                  <h3 className="min-h-[3rem] text-base font-medium leading-snug text-base-content">
+                    {product.name}
+                  </h3>
+
+                  <div className="mt-5 space-y-3 border-t border-secondary/40 pt-4">
+                    {product.consultation ? (
+                      <div>
+                        <p className="text-xs uppercase tracking-wide text-secondary-content/70">
+                          Service Type
+                        </p>
+                        <p className="mt-1 text-2xl font-semibold leading-none text-accent">
+                          Consultation
+                        </p>
+                      </div>
+                    ) : (
+                      <>
+                        <div>
+                          <p className="text-xs uppercase tracking-wide text-secondary-content/70">
+                            Member
+                          </p>
+                          <p className="mt-1 text-3xl font-semibold leading-none text-accent">
+                            {formatPrice(product.member_price)}
                           </p>
                         </div>
-                      ) : (
-                        <div className="flex justify-between items-center mb-3">
-                          <div>
-                            <p className="text-xs text-secondary-content/80">Member</p>
-                            <p className="text-lg font-bold text-accent">
-                              {product.member_price === 0 
-                                ? 'FREE' 
-                                : typeof product.member_price === 'string'
-                                  ? product.member_price
-                                  : `$${Number(product.member_price).toFixed(2)}`
-                              }
-                            </p>
-                          </div>
-                          <div className="text-right">
-                            <p className="text-xs text-secondary-content/80">Non-Member</p>
-                            <p className="text-sm text-secondary-content/80">
-                              {typeof product.non_member_price === 'string'
-                                ? product.non_member_price
-                                : `$${Number(product.non_member_price).toFixed(2)}`
-                              }
-                            </p>
-                          </div>
+                        <div>
+                          <p className="text-xs uppercase tracking-wide text-secondary-content/70">
+                            Non-Member
+                          </p>
+                          <p className="mt-1 text-2xl font-semibold leading-none text-base-content">
+                            {formatPrice(product.non_member_price)}
+                          </p>
                         </div>
-                      )}
-                      
-                      <div className="text-center">
-                        <span className="inline-block rounded-full px-3.5 py-2 md:px-4 md:py-2 text-xs font-medium w-full text-white bg-info border-0 hover:brightness-110 hover:saturate-125 transition-colors shadow-sm">
-                          View Details →
-                        </span>
-                      </div>
-                    </div>
+                      </>
+                    )}
                   </div>
+
+                  <span className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#0f6ea5] to-[#3d73ff] px-4 py-2.5 text-sm font-semibold text-white transition-opacity group-hover:opacity-90">
+                    View Details
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
                 </div>
               </Link>
             ))}
           </div>
         </section>
 
-        {/* Call to Action */}
-        <section className="text-center py-12 md:py-16 px-4 sm:px-6 md:px-8">
-          <div className="max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold mb-4">Need Help Choosing?</h3>
-            <p className="text-lg mb-8">
+        <section className="px-4 pb-12 sm:px-6 md:px-8 lg:px-12 lg:pb-16">
+          <div className="mx-auto max-w-7xl rounded-2xl border border-secondary/40 bg-[#08182d]/90 px-6 py-8 text-center">
+            <div className="mx-auto h-1 w-12 rounded-full bg-gradient-to-r from-accent to-primary" />
+            <h3 className="mt-4 text-2xl font-semibold sm:text-3xl">Need Help Choosing?</h3>
+            <p className="mt-2 text-sm text-secondary-content/80 sm:text-base">
               Our experts are here to help you find the perfect solution for your needs.
             </p>
             <Link
               href="/consultation"
-              className="inline-block rounded-full bg-info text-white font-bold py-3 px-8 transition-colors hover:brightness-110 hover:saturate-125 shadow"
+              className="mt-5 inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#0f6ea5] to-[#3d73ff] px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110"
             >
               Schedule Free Consultation
             </Link>

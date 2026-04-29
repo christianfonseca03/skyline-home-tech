@@ -3,13 +3,12 @@
 import products from "../../../../products.json";
 import Header from "../../components/Header";
 import { Categories } from "../../types/categoriesType";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { useCart } from "../../components/utils/useCart";
 import { useDatabaseUser } from "../../components/utils/useDatabaseUser";
 import { useState } from "react";
-import Check from "../../../../public/assets/check.png";
+import { ArrowRight, CalendarCheck2, ShoppingCart } from "lucide-react";
 
 interface ProductProps {
   params: {
@@ -67,12 +66,12 @@ export default function ProductPage({ params }: ProductProps) {
       ? parseFloat(product.non_member_price)
       : product.non_member_price;
   const currentPrice = databaseUser?.member ? memberPrice : nonMemberPrice;
-  const savings = nonMemberPrice - memberPrice;
+  const savings =
+    Number.isFinite(memberPrice) && Number.isFinite(nonMemberPrice)
+      ? nonMemberPrice - memberPrice
+      : 0;
 
-  const displayPrice = (
-    price: number | string,
-    isConsultation: boolean | undefined
-  ) => {
+  const displayPrice = (price: number | string, isConsultation?: boolean) => {
     if (isConsultation) {
       return "Needs Consultation";
     }
@@ -82,168 +81,131 @@ export default function ProductPage({ params }: ProductProps) {
     return price === 0 ? "FREE" : `$${Number(price).toFixed(2)}`;
   };
 
+  const currentPriceLabel = product.consultation
+    ? "Schedule Consultation"
+    : `Add to Cart - ${displayPrice(currentPrice, false)}`;
+
   return (
     <>
       <Header />
-      <main className="relative pt-20 min-h-screen bg-homePageGray-100 text-white">
+      <main className="relative min-h-screen bg-homePageGray-100 pt-20 text-white">
         <div className="absolute inset-0 -z-10 bg-gradient-radial from-accent/20 via-transparent to-transparent opacity-70" />
-        <nav className="px-8 lg:px-16 py-4">
-          <div className="flex items-center space-x-2 text-sm">
-            <Link href="/" className="text-white hover:text-white transition-colors">
+
+        <nav className="px-4 py-4 sm:px-6 lg:px-12">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 text-xs text-secondary-content/80 sm:text-sm">
+            <Link href="/" className="transition-colors hover:text-white">
               Home
             </Link>
-            <span className="text-gray-400">›</span>
-            <Link href={`/${params.slug}`} className="text-white hover:text-white transition-colors">
+            <span>›</span>
+            <Link href={`/${params.slug}`} className="transition-colors hover:text-white">
               {selectedCategory.category_name}
             </Link>
-            <span className="text-gray-400">›</span>
-            <span className="text-gray-300">{product.name}</span>
+            <span>›</span>
+            <span className="text-accent">{product.name}</span>
           </div>
         </nav>
 
-        <div className="px-8 lg:px-16 pb-16">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div className="flex justify-center items-center">
-                <div className="relative w-80 h-80 lg:w-96 lg:h-96">
-                  <Image
-                    src={`/assets/${selectedCategory.img}.svg`}
-                    alt={`${product.name} service`}
-                    fill
-                    priority
-                    className="object-contain"
-                  />
+        <div className="px-4 pb-14 sm:px-6 sm:pb-16 lg:px-12">
+          <div className="mx-auto max-w-7xl">
+            <section className="grid grid-cols-1 gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+              <div>
+                <h1 className="text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
+                  {product.name}
+                </h1>
+                <p className="mt-3 text-xs uppercase tracking-[0.2em] text-accent/90">
+                  {selectedCategory.category_name}
+                </p>
+                <p className="mt-3 text-base text-secondary-content/90 sm:text-lg">
+                  Expected Duration:{" "}
+                  <span className="font-medium text-accent">
+                    {product.duration} hour{product.duration !== 1 ? "s" : ""}
+                  </span>
+                </p>
+
+                <div className="mt-5 rounded-2xl border border-secondary/40 bg-[#0a1629]/90 p-4 sm:mt-6 sm:p-5">
+                  <h2 className="text-2xl font-semibold sm:text-3xl">What&apos;s Included</h2>
+                  <ul className="mt-3 space-y-2 text-secondary-content/90">
+                    {product.description?.map((desc, index) => (
+                      <li key={index} className="flex items-start gap-3">
+                        <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent" />
+                        <span>{desc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {product.notes && (
+                    <p className="mt-4 rounded-lg border border-accent/25 bg-accent/10 px-3 py-2 text-sm text-secondary-content">
+                      <strong>Important Note:</strong> {product.notes}
+                    </p>
+                  )}
                 </div>
               </div>
 
-              <div className="space-y-8">
-                <div>
-                  <h1 className="text-3xl lg:text-4xl font-bold mb-4">{product.name}</h1>
-                  <div className="flex items-center space-x-4 mb-6">
-                    <span className="px-3 py-1 rounded-full text-sm border border-info text-info">
-                      {selectedCategory.category_name}
-                    </span>
-                    <span className="text-gray-300">
-                      Expected Duration: {product.duration} hour{product.duration !== 1 ? "s" : ""}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="bg-secondary/30 rounded-2xl p-6 border border-secondary/30">
-                  <h3 className="text-xl font-semibold mb-4">Pricing</h3>
-                  {product.consultation ? (
-                    <div className="text-center">
-                      <span className="text-2xl font-bold text-accent">Needs Consultation</span>
+              <div className="rounded-2xl border border-accent/35 bg-[#0a1629]/95 p-4 sm:p-6">
+                {product.consultation ? (
+                  <div className="space-y-5">
+                    <div>
+                      <p className="text-sm text-secondary-content/80">Service Type</p>
+                      <p className="mt-1 text-2xl font-semibold text-accent sm:text-3xl">
+                        Needs Consultation
+                      </p>
                     </div>
-                  ) : (
-                    <div className="space-y-4">
-                      <div className="flex justify-between items-center">
-                        <span className="text-gray-300">Member Price:</span>
-                        <span className="text-2xl font-bold text-accent">
-                          {displayPrice(memberPrice, product.consultation)}
-                        </span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-gray-300">Non-Member Price:</span>
-                        <span className="text-xl text-gray-200">
-                          {displayPrice(nonMemberPrice, product.consultation)}
-                        </span>
-                      </div>
-                      {savings > 0 && (
-                        <div className="pt-2 border-t border-secondary/40">
-                          <p className="text-sm text-yellow-200">💡 Save ${Number(savings).toFixed(2)} with membership!</p>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                <div className="space-y-4">
-                  {product.consultation ? (
                     <Link
                       href="/consultation"
-                      className="w-full bg-info text-white font-bold py-4 px-8 rounded-lg transition-colors hover:brightness-110 hover:saturate-125 flex items-center justify-center space-x-2 shadow"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0f6ea5] to-[#3d73ff] px-5 py-3 text-base font-semibold text-white transition-all hover:brightness-110 sm:px-6 sm:py-3.5 sm:text-lg"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                      </svg>
-                      <span>Schedule Consultation</span>
+                      <CalendarCheck2 className="h-5 w-5" />
+                      {currentPriceLabel}
                     </Link>
-                  ) : (
+                  </div>
+                ) : (
+                  <div className="space-y-5">
+                    <div className="border-b border-secondary/35 pb-4">
+                      <p className="text-sm text-secondary-content/80">Member Price</p>
+                      <p className="mt-1 text-4xl font-semibold leading-none text-accent sm:text-5xl">
+                        {displayPrice(memberPrice, false)}
+                      </p>
+                    </div>
+
+                    <div className="border-b border-secondary/35 pb-4">
+                      <p className="text-sm text-secondary-content/80">Non-Member Price</p>
+                      <p className="mt-1 text-4xl font-semibold leading-none text-white sm:text-5xl">
+                        {displayPrice(nonMemberPrice, false)}
+                      </p>
+                    </div>
+
+                    {savings > 0 && (
+                      <div className="rounded-lg border border-accent/30 bg-accent/10 px-4 py-3 text-center text-base font-semibold text-accent sm:text-xl">
+                        Save ${Number(savings).toFixed(2)} with membership
+                      </div>
+                    )}
+
                     <button
                       onClick={handleAddToCart}
                       disabled={isAdding}
-                      className="w-full bg-info text-white font-bold py-4 px-8 rounded-lg transition-colors hover:brightness-110 hover:saturate-125 disabled:bg-gray-600 flex items-center justify-center space-x-2 shadow"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0f6ea5] to-[#3d73ff] px-5 py-3 text-base font-semibold text-white transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:px-6 sm:py-3.5 sm:text-lg"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                      </svg>
-                      <span>{isAdding ? "Adding..." : `Add to Cart - $${Number(currentPrice).toFixed(2)}`}</span>
+                      <ShoppingCart className="h-5 w-5" />
+                      {isAdding ? "Adding..." : currentPriceLabel}
                     </button>
-                  )}
-
-                  <p className="text-sm text-gray-300 text-center">
-                    {databaseUser?.member ? "✅ Member pricing applied" : "💡 Sign up for membership to save money!"}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-12">
-              <div className="bg-secondary/30 rounded-2xl p-8 border border-secondary/30">
-                <h3 className="text-2xl font-bold mb-6 flex items-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-info" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  What&apos;s Included
-                </h3>
-                <ul className="space-y-3">
-                  {product.description && product.description.map((desc, index) => (
-                    <li key={index} className="flex items-start">
-                      <Image src={Check} alt="Check" width={16} height={16} className="mr-3 mt-1 flex-shrink-0" />
-                      <span className="text-gray-200">{desc}</span>
-                    </li>
-                  ))}
-                </ul>
-                {product.notes && (
-                  <div className="mt-6 p-4 bg-yellow-500/20 border border-yellow-500/30 rounded-lg">
-                    <p className="text-yellow-200 text-sm">
-                      <strong>Important Note:</strong> {product.notes}
-                    </p>
                   </div>
                 )}
-              </div>
 
-              <div className="bg-secondary/30 rounded-2xl p-8 border border-secondary/30">
-                <h3 className="text-2xl font-bold mb-6 flex items-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-info" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  Service Details
-                </h3>
-                <div className="space-y-4">
-                  <div className="flex justify-between">
-                    <span className="text-gray-300">Expected Duration:</span>
-                    <span className="text-white font-medium">{product.duration} hour{product.duration !== 1 ? "s" : ""}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-300">Category:</span>
-                    <span className="text-white font-medium">{selectedCategory.category_name}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-300">Service Type:</span>
-                    <span className="text-white font-medium">{product.consultation ? "Consultation Required" : "Direct Service"}</span>
-                  </div>
-                  <div className="pt-4 border-t border-secondary/40">
-                    <p className="text-sm text-gray-300">All services include professional setup, testing, and basic training on usage.</p>
-                  </div>
-                </div>
+                <p className="mt-4 text-center text-sm text-secondary-content/80">
+                  {databaseUser?.member
+                    ? "Member pricing applied"
+                    : "Sign up for membership to save money"}
+                </p>
               </div>
-            </div>
+            </section>
 
-            <div className="mt-16">
-              <h3 className="text-2xl font-bold mb-8 text-center">Other {selectedCategory.category_name} Services</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <section className="mt-12 sm:mt-14">
+              <p className="text-center text-xs uppercase tracking-[0.2em] text-accent/90">
+                Services
+              </p>
+              <h3 className="mt-2 text-center text-2xl font-semibold sm:text-3xl lg:text-4xl">
+                Other {selectedCategory.category_name} Services
+              </h3>
+              <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
                 {selectedCategory.products
                   .filter((p) => p.id !== product.id)
                   .slice(0, 3)
@@ -253,18 +215,30 @@ export default function ProductPage({ params }: ProductProps) {
                       href={`/${params.slug}/${slugify(relatedProduct.name)}`}
                       className="group"
                     >
-                      <div className="bg-secondary/30 rounded-2xl p-6 h-full transition-all duration-300 hover:bg-secondary/40 hover:scale-105 border border-secondary/30">
-                        <h4 className="text-lg font-semibold mb-3 group-hover:text-info transition-colors">{relatedProduct.name}</h4>
-                        <p className="text-sm text-gray-300 mb-4">Expected Duration: {relatedProduct.duration} hour{relatedProduct.duration !== 1 ? "s" : ""}</p>
-                        <div className="flex justify-between items-center">
-                          <span className="text-accent font-bold">${relatedProduct.member_price === 0 ? "FREE" : Number(relatedProduct.member_price).toFixed(2)}</span>
-                          <span className="text-info text-sm group-hover:text-white transition-colors">View Details →</span>
-                        </div>
+                      <div className="h-full rounded-2xl border border-secondary/40 bg-[#0a1629]/90 p-4 sm:p-5 transition-colors hover:border-accent/60">
+                        <h4 className="text-2xl font-medium leading-tight text-white sm:text-3xl">
+                          {relatedProduct.name}
+                        </h4>
+                        <p className="mt-2 text-sm text-secondary-content/80">
+                          {selectedCategory.category_name} •{" "}
+                          {relatedProduct.consultation
+                            ? "Consultation"
+                            : "Installation"}{" "}
+                          • {relatedProduct.duration} hour
+                          {relatedProduct.duration !== 1 ? "s" : ""}
+                        </p>
+                        <p className="mt-4 text-3xl font-semibold text-accent sm:text-4xl">
+                          {displayPrice(relatedProduct.member_price, relatedProduct.consultation)}
+                        </p>
+                        <span className="mt-3 inline-flex items-center gap-2 text-base font-medium text-accent">
+                          View Details
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </span>
                       </div>
                     </Link>
                   ))}
               </div>
-            </div>
+            </section>
           </div>
         </div>
       </main>
