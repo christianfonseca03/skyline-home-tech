@@ -35,7 +35,7 @@ export const businessFaqItems: FAQItem[] = [
   {
     question: "What is the average cost of IT support for a small business?",
     answer:
-      "Most small businesses pay anywhere from $100 to $300 per hour for traditional IT contract services. Skyline offers a simpler and more affordable option starting at $200 per month.",
+      "Most small businesses pay anywhere from $100 to $300 per hour for traditional IT contract services. Skyline offers a simpler and more affordable option starting at $50 per month.",
   },
   {
     question: "Do you offer on-site IT support in Salt Lake City?",

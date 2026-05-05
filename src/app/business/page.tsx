@@ -36,7 +36,7 @@ const businessHeroHighlights = [
   },
   {
     title: "Simple Monthly Model",
-    description: "Predictable pricing starting at $200 per month.",
+    description: "Predictable pricing starting at $50 per month.",
     icon: CalendarCheck2,
   },
 ];
@@ -114,7 +114,7 @@ export default function BusinessPage() {
               Salt Lake City + Park City Business Support
             </span>
             <h1 className="mt-4 sm:mt-5 text-3xl lg:text-5xl font-light leading-tight text-base-content">
-              Affordable, On-Call Tech Support Starting at $200/Month
+              Affordable, On-Call Tech Support Starting at $50/Month
             </h1>
             <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {businessHeroHighlights.map((item) => (
@@ -197,7 +197,7 @@ export default function BusinessPage() {
               <div className="mt-5 sm:mt-6 rounded-xl border border-accent/40 bg-accent/10 p-4">
                 <p className="text-xs sm:text-sm text-secondary-content/80">Pricing</p>
                 <p className="mt-1 font-medium text-base text-base-content">
-                  Business memberships start at $200 per month with one-year
+                  Business memberships start at $50 per month with one-year
                   agreements and a 40-day trial period.
                 </p>
               </div>
